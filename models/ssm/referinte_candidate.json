@@ -1,0 +1,7123 @@
+[
+ {
+  "id": "A0295",
+  "arcada_stanga_mm": 60.9679562382832,
+  "arcada_dreapta_mm": 61.692877466084255,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 1.8791314624914284,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0257",
+  "arcada_stanga_mm": 59.02386262020021,
+  "arcada_dreapta_mm": 60.577545471210854,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9192148778962803,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0069",
+  "arcada_stanga_mm": 59.01874941967664,
+  "arcada_dreapta_mm": 58.90334698194431,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9249370561099164,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0064",
+  "arcada_stanga_mm": 59.58876938060475,
+  "arcada_dreapta_mm": 59.765365990335354,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 1.8660138390039054,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0081",
+  "arcada_stanga_mm": 62.11410727599218,
+  "arcada_dreapta_mm": 58.67946361764812,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.8434759085538766,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0312",
+  "arcada_stanga_mm": 60.48646346614951,
+  "arcada_dreapta_mm": 58.29015018335518,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9429225390276428,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0150",
+  "arcada_stanga_mm": 49.991632817595644,
+  "arcada_dreapta_mm": 59.40736686898879,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 1.9742966897182441,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0176",
+  "arcada_stanga_mm": 59.57479704135439,
+  "arcada_dreapta_mm": 62.47579362473223,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9542829414374652,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0034",
+  "arcada_stanga_mm": 59.770568902506575,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": false,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 1.870832939362322,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "lipsă unilaterală: lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0212",
+  "arcada_stanga_mm": 61.05583827644098,
+  "arcada_dreapta_mm": 59.37476794606061,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 1.934507483116825,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0097",
+  "arcada_stanga_mm": 57.24761096873306,
+  "arcada_dreapta_mm": 57.03552065182451,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 1.9295272652304618,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga"
+  ]
+ },
+ {
+  "id": "A0407",
+  "arcada_stanga_mm": 61.93325794227266,
+  "arcada_dreapta_mm": 60.00615618579744,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 1.9214769097641924,
+  "probleme": [
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0320",
+  "arcada_stanga_mm": 62.52874166825078,
+  "arcada_dreapta_mm": 64.47231304026704,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 1.9055070776242529,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0021",
+  "arcada_stanga_mm": 62.626884072757925,
+  "arcada_dreapta_mm": 63.74033777567729,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 1.9349424445703278,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0179",
+  "arcada_stanga_mm": 54.620756048352334,
+  "arcada_dreapta_mm": 60.152116949735706,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.8951733496206327,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0013",
+  "arcada_stanga_mm": 62.28707743702747,
+  "arcada_dreapta_mm": 63.929362982999265,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9600260435150487,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0083",
+  "arcada_stanga_mm": 61.654050765327064,
+  "arcada_dreapta_mm": 55.11990300018404,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.017566419380684,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0330",
+  "arcada_stanga_mm": 59.56345438007286,
+  "arcada_dreapta_mm": 59.48764353956204,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 1.9346378686928634,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0209",
+  "arcada_stanga_mm": 57.11086265933098,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 1.8867399422006643,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0043",
+  "arcada_stanga_mm": 61.28540258198034,
+  "arcada_dreapta_mm": 58.52994128994893,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9573953443558239,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0244",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 1.9642575368276718,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0044",
+  "arcada_stanga_mm": 60.637205588081635,
+  "arcada_dreapta_mm": 59.868823910258165,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.031732656927146,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0218",
+  "arcada_stanga_mm": 57.68582180263833,
+  "arcada_dreapta_mm": 57.53324561220761,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 1.9246396854799714,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0107",
+  "arcada_stanga_mm": 61.21821869994157,
+  "arcada_dreapta_mm": 60.165465717709296,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9530253505942594,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0205",
+  "arcada_stanga_mm": 59.38456018413208,
+  "arcada_dreapta_mm": 59.582170484880194,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9409641827640418,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0185",
+  "arcada_stanga_mm": 59.4912649276219,
+  "arcada_dreapta_mm": 60.402500098965994,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 1.9923466732847712,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0111",
+  "arcada_stanga_mm": 61.233786096870425,
+  "arcada_dreapta_mm": 55.79935070526547,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 1.9628854651332017,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0225",
+  "arcada_stanga_mm": 64.81854654202714,
+  "arcada_dreapta_mm": 63.17074007112702,
+  "mandibula": false,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0451900686516824,
+  "probleme": []
+ },
+ {
+  "id": "A0115",
+  "arcada_stanga_mm": 61.286541077941436,
+  "arcada_dreapta_mm": 60.52764476093648,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.93678638150878,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0161",
+  "arcada_stanga_mm": 63.247025557141896,
+  "arcada_dreapta_mm": 62.35821378597815,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0036562529914894,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0091",
+  "arcada_stanga_mm": 62.10369016528085,
+  "arcada_dreapta_mm": 63.00807908120929,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.990864390486069,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0151",
+  "arcada_stanga_mm": 62.04918575722375,
+  "arcada_dreapta_mm": 59.62020732870935,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 1.9691718755323895,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0146",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 57.45524799589747,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga"
+  ],
+  "potrivire_specimen_mm": 1.971973355398052,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital stânga"
+  ]
+ },
+ {
+  "id": "A0350",
+  "arcada_stanga_mm": 63.04071058670934,
+  "arcada_dreapta_mm": 57.733495196123016,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0109280146621833,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0291",
+  "arcada_stanga_mm": 56.983458574421256,
+  "arcada_dreapta_mm": 57.554417225053456,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.03439070836765,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0301",
+  "arcada_stanga_mm": 57.483981536346704,
+  "arcada_dreapta_mm": 56.395843751614166,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9979283940883286,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0368",
+  "arcada_stanga_mm": 63.48382641429646,
+  "arcada_dreapta_mm": 61.96579736643061,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.010764418278541,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0079",
+  "arcada_stanga_mm": 60.50063801148994,
+  "arcada_dreapta_mm": 66.23339600937,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.994683443006334,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0416",
+  "arcada_stanga_mm": 58.05524728984723,
+  "arcada_dreapta_mm": 60.73433262982499,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 1.9748325567818918,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0403",
+  "arcada_stanga_mm": 58.73832503302506,
+  "arcada_dreapta_mm": 61.61680175511169,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 1.955889671116704,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0482",
+  "arcada_stanga_mm": 64.57160392116697,
+  "arcada_dreapta_mm": 62.08938046372984,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0878788205369645,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0349",
+  "arcada_stanga_mm": 59.84294846354124,
+  "arcada_dreapta_mm": 61.66475327816833,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 1.9757629328353192,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0147",
+  "arcada_stanga_mm": 60.91176746840342,
+  "arcada_dreapta_mm": 62.273182738087,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0448566452257873,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0264",
+  "arcada_stanga_mm": 61.76115529121783,
+  "arcada_dreapta_mm": 62.22282429432755,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9856240339535953,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0022",
+  "arcada_stanga_mm": 61.65448850487878,
+  "arcada_dreapta_mm": 59.331857833951155,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0542738996513403,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0373",
+  "arcada_stanga_mm": 60.51888051519818,
+  "arcada_dreapta_mm": 58.443847203565056,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0067950222780992,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0142",
+  "arcada_stanga_mm": 61.08544820985458,
+  "arcada_dreapta_mm": 61.38174434125505,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 1.980045965465485,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0162",
+  "arcada_stanga_mm": 61.807866323722536,
+  "arcada_dreapta_mm": 62.32979804272834,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.947098662147722,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0007",
+  "arcada_stanga_mm": 62.59994859698071,
+  "arcada_dreapta_mm": 58.07776450826995,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.050629448986108,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0494",
+  "arcada_stanga_mm": 71.28686839510011,
+  "arcada_dreapta_mm": 57.67068707224734,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.406337919860567,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0121",
+  "arcada_stanga_mm": 60.61158880888697,
+  "arcada_dreapta_mm": 59.61477010063011,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.0220213751424554,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0075",
+  "arcada_stanga_mm": 58.816257240255645,
+  "arcada_dreapta_mm": 60.27711443729415,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.051324141945164,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0055",
+  "arcada_stanga_mm": 62.27513618831533,
+  "arcada_dreapta_mm": 60.530019095596,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0374003702978225,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0215",
+  "arcada_stanga_mm": 60.14004286597608,
+  "arcada_dreapta_mm": 58.015691050130556,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.0045948951157757,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0277",
+  "arcada_stanga_mm": 61.18508539450539,
+  "arcada_dreapta_mm": 65.5465619284008,
+  "mandibula": false,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0005828910242758,
+  "probleme": []
+ },
+ {
+  "id": "A0040",
+  "arcada_stanga_mm": 59.409277112650315,
+  "arcada_dreapta_mm": 61.300822940249724,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.033055908463637,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0017",
+  "arcada_stanga_mm": 62.526049880128056,
+  "arcada_dreapta_mm": 62.42034248191729,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0576485727954066,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0276",
+  "arcada_stanga_mm": 62.73912818874063,
+  "arcada_dreapta_mm": 62.22524611946945,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 1.9811289930175762,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0210",
+  "arcada_stanga_mm": 60.5366648590765,
+  "arcada_dreapta_mm": 61.249835658158624,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.056679576472308,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0172",
+  "arcada_stanga_mm": 62.312679611223686,
+  "arcada_dreapta_mm": 60.31284068290545,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0497620964575525,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0164",
+  "arcada_stanga_mm": 58.58748052135796,
+  "arcada_dreapta_mm": 60.6518127692273,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0440706820448877,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0101",
+  "arcada_stanga_mm": 61.295084558051315,
+  "arcada_dreapta_mm": 57.64238630037357,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.041513800301855,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0178",
+  "arcada_stanga_mm": 62.49318748785869,
+  "arcada_dreapta_mm": 63.885923938120996,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.054550284132114,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0260",
+  "arcada_stanga_mm": 61.61532629981933,
+  "arcada_dreapta_mm": 59.30287138478631,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "lateral dreapta stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.038176643320248,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: lateral dreapta stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0313",
+  "arcada_stanga_mm": 62.05196567828795,
+  "arcada_dreapta_mm": 60.3513547084537,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0985228705632086,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0048",
+  "arcada_stanga_mm": 56.64801889912819,
+  "arcada_dreapta_mm": 55.038270512541104,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.036618705721327,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0262",
+  "arcada_stanga_mm": 48.23217049381731,
+  "arcada_dreapta_mm": 58.542777658052344,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral dreapta stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.014816150791953,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral dreapta stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0082",
+  "arcada_stanga_mm": 61.01778346581817,
+  "arcada_dreapta_mm": 59.821793550597576,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.109411628266261,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0204",
+  "arcada_stanga_mm": 57.91415609257222,
+  "arcada_dreapta_mm": 61.840887511519064,
+  "mandibula": false,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.051917813244948,
+  "probleme": [
+   "arcadă zigomatică întreruptă"
+  ]
+ },
+ {
+  "id": "A0292",
+  "arcada_stanga_mm": 64.22200807142757,
+  "arcada_dreapta_mm": 64.4407880582697,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.113242755186417,
+  "probleme": [
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0345",
+  "arcada_stanga_mm": 60.64769748640671,
+  "arcada_dreapta_mm": 61.98727508841812,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0784181329337277,
+  "probleme": [
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0038",
+  "arcada_stanga_mm": 55.69002232052529,
+  "arcada_dreapta_mm": 56.82760682439752,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0924343915010586,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0221",
+  "arcada_stanga_mm": 66.026945564124,
+  "arcada_dreapta_mm": 64.24605978661612,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1722916473578042,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0084",
+  "arcada_stanga_mm": 62.92374724933507,
+  "arcada_dreapta_mm": 61.62228593609437,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga"
+  ],
+  "potrivire_specimen_mm": 2.071295445388863,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral stânga dreapta, lateral dreapta stânga, occipital stânga"
+  ]
+ },
+ {
+  "id": "A0370",
+  "arcada_stanga_mm": 62.3218955767913,
+  "arcada_dreapta_mm": 61.95473355636022,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.079750057425824,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0307",
+  "arcada_stanga_mm": 61.20019904053098,
+  "arcada_dreapta_mm": 58.58790561487432,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.089796790037232,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0271",
+  "arcada_stanga_mm": 61.69454928500642,
+  "arcada_dreapta_mm": 59.02854734828287,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0670886871303753,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0259",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 62.139632372742405,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral dreapta stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1519392084488933,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral dreapta stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0386",
+  "arcada_stanga_mm": 61.425925039273864,
+  "arcada_dreapta_mm": 56.71492709564974,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1520127037337806,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0106",
+  "arcada_stanga_mm": 66.50830099340229,
+  "arcada_dreapta_mm": 64.90188865181065,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0756981403168693,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0216",
+  "arcada_stanga_mm": 63.891385851596965,
+  "arcada_dreapta_mm": 60.01185848368135,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0268918408943537,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0363",
+  "arcada_stanga_mm": 55.91612258587952,
+  "arcada_dreapta_mm": 58.47948268880733,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0198720022772427,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0052",
+  "arcada_stanga_mm": 60.55975816965008,
+  "arcada_dreapta_mm": 56.20664904366939,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.059067170263148,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0309",
+  "arcada_stanga_mm": 64.17081969488116,
+  "arcada_dreapta_mm": 58.53026166622891,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0126539499401805,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0398",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0491837925723226,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0145",
+  "arcada_stanga_mm": 59.663147291830406,
+  "arcada_dreapta_mm": 60.10358871720931,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0881134652574964,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0241",
+  "arcada_stanga_mm": 58.32799389317516,
+  "arcada_dreapta_mm": 60.076672733495904,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.055881122688033,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0068",
+  "arcada_stanga_mm": 61.884195817831674,
+  "arcada_dreapta_mm": 61.34241739886852,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.07981779283439,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0365",
+  "arcada_stanga_mm": 59.4193400236288,
+  "arcada_dreapta_mm": 54.34462426634088,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.0715902238874913,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0233",
+  "arcada_stanga_mm": 64.11071480093324,
+  "arcada_dreapta_mm": 63.58667287242008,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.089286995304529,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0273",
+  "arcada_stanga_mm": 60.43764381373228,
+  "arcada_dreapta_mm": 63.64551394219102,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.076448961151333,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0070",
+  "arcada_stanga_mm": 60.09192544496406,
+  "arcada_dreapta_mm": 54.91018788496359,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.0947420654785263,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0012",
+  "arcada_stanga_mm": 33.08010333491098,
+  "arcada_dreapta_mm": 62.218638230672966,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 2.0143561440211415,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0166",
+  "arcada_stanga_mm": 61.56816785316951,
+  "arcada_dreapta_mm": 60.54412551573884,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.0762819157681536,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0009",
+  "arcada_stanga_mm": 60.562040834353624,
+  "arcada_dreapta_mm": 59.62473699942572,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.056525097678945,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0094",
+  "arcada_stanga_mm": 59.94585173573547,
+  "arcada_dreapta_mm": 61.52639889684688,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.127726428702297,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0251",
+  "arcada_stanga_mm": 59.29148857554687,
+  "arcada_dreapta_mm": 60.88277892747406,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.029589271399063,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0118",
+  "arcada_stanga_mm": 62.35970355264384,
+  "arcada_dreapta_mm": 65.03626328164569,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.057991590218871,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0005",
+  "arcada_stanga_mm": 58.46009917665364,
+  "arcada_dreapta_mm": 59.19734258318879,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.094370647706667,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0154",
+  "arcada_stanga_mm": 59.417049831875616,
+  "arcada_dreapta_mm": 63.3574218874829,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.138307267852824,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0249",
+  "arcada_stanga_mm": 59.97162694107294,
+  "arcada_dreapta_mm": 64.46287453062138,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.068549824862618,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0256",
+  "arcada_stanga_mm": 60.151318856513655,
+  "arcada_dreapta_mm": 58.79791323211092,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.07069126303534,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0321",
+  "arcada_stanga_mm": 61.356293453043975,
+  "arcada_dreapta_mm": 62.14573566304481,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1129210709291093,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0096",
+  "arcada_stanga_mm": 59.33682812250559,
+  "arcada_dreapta_mm": 55.224875371453095,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.0693808031419616,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0171",
+  "arcada_stanga_mm": 62.79108117710396,
+  "arcada_dreapta_mm": 59.63018143127109,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1577268265808445,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0269",
+  "arcada_stanga_mm": 63.52333813500948,
+  "arcada_dreapta_mm": 60.497698270332016,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1503563979262403,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0018",
+  "arcada_stanga_mm": 56.61981187792895,
+  "arcada_dreapta_mm": 58.631827008985994,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.071322812572831,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0108",
+  "arcada_stanga_mm": 62.108953565519386,
+  "arcada_dreapta_mm": 62.45299888012671,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.0288025345888863,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0186",
+  "arcada_stanga_mm": 57.24612721617082,
+  "arcada_dreapta_mm": 63.977362808198336,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.0891291796038396,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0285",
+  "arcada_stanga_mm": 63.15224714773689,
+  "arcada_dreapta_mm": 62.233550093806386,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.171075373995513,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0180",
+  "arcada_stanga_mm": 63.9832641509911,
+  "arcada_dreapta_mm": 65.20112457267247,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0507842158045233,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0188",
+  "arcada_stanga_mm": 66.07320113288587,
+  "arcada_dreapta_mm": 58.12575883139476,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.052447599640978,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0408",
+  "arcada_stanga_mm": 61.05348933720747,
+  "arcada_dreapta_mm": 56.332048048514615,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1800737517551663,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0336",
+  "arcada_stanga_mm": 59.93397602142444,
+  "arcada_dreapta_mm": 61.645395928852906,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1225251031990147,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0299",
+  "arcada_stanga_mm": 67.04238508810757,
+  "arcada_dreapta_mm": 64.50396320785211,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.17482478509662,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0475",
+  "arcada_stanga_mm": 62.18248848176509,
+  "arcada_dreapta_mm": 59.583926145788176,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.078137753588859,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0311",
+  "arcada_stanga_mm": 61.802434611390154,
+  "arcada_dreapta_mm": 57.814887108088826,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1143823570572944,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0207",
+  "arcada_stanga_mm": 62.06228972170375,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.10396592298599,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0061",
+  "arcada_stanga_mm": 59.48343525340559,
+  "arcada_dreapta_mm": 59.555538895956076,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1191175146509544,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0006",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.0918353165580905,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, bază stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0396",
+  "arcada_stanga_mm": 63.91360544102525,
+  "arcada_dreapta_mm": 57.27904138590816,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1831466379996503,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0263",
+  "arcada_stanga_mm": 59.23629698298497,
+  "arcada_dreapta_mm": 61.212741507965916,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.0149075843740487,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0060",
+  "arcada_stanga_mm": 60.44416001517176,
+  "arcada_dreapta_mm": 62.19749956663876,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1541305215709836,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0032",
+  "arcada_stanga_mm": 60.7057235680559,
+  "arcada_dreapta_mm": 61.29277590393522,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.0937652626736902,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0030",
+  "arcada_stanga_mm": 60.87435370416864,
+  "arcada_dreapta_mm": 57.31153259305039,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0871370340578084,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0247",
+  "arcada_stanga_mm": 63.36827700692974,
+  "arcada_dreapta_mm": 64.46644316954348,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.174584995171223,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0105",
+  "arcada_stanga_mm": 62.42493141289819,
+  "arcada_dreapta_mm": 62.10311893388694,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.029663286548494,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0372",
+  "arcada_stanga_mm": 62.354225363640595,
+  "arcada_dreapta_mm": 64.5070284222697,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.192796404222515,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0031",
+  "arcada_stanga_mm": 59.71808378883547,
+  "arcada_dreapta_mm": 60.52512964253387,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.171785565561475,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0400",
+  "arcada_stanga_mm": 59.558443795154375,
+  "arcada_dreapta_mm": 67.3140218168018,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1239106201425964,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0156",
+  "arcada_stanga_mm": 65.04492673575596,
+  "arcada_dreapta_mm": 55.99665076431182,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.056888442428448,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0275",
+  "arcada_stanga_mm": 59.11259789578662,
+  "arcada_dreapta_mm": 62.26272474642738,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.0872457384667324,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0353",
+  "arcada_stanga_mm": 66.41668723210626,
+  "arcada_dreapta_mm": 62.72643700729923,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.119721564091205,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0001",
+  "arcada_stanga_mm": 56.9067518720975,
+  "arcada_dreapta_mm": 57.16381354188438,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.14856040500626,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0258",
+  "arcada_stanga_mm": 60.174169166330884,
+  "arcada_dreapta_mm": 57.84210208396874,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1009718327446043,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0355",
+  "arcada_stanga_mm": 59.35845451355699,
+  "arcada_dreapta_mm": 55.10515286007088,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.057090893701052,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0116",
+  "arcada_stanga_mm": 62.387704721492256,
+  "arcada_dreapta_mm": 62.1792592848124,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.12348975761405,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0110",
+  "arcada_stanga_mm": 57.586033880944214,
+  "arcada_dreapta_mm": 59.737293736398705,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.152554182231205,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0169",
+  "arcada_stanga_mm": 62.297324172973,
+  "arcada_dreapta_mm": 62.6100219410384,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.167894151779497,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0045",
+  "arcada_stanga_mm": 62.08620237783339,
+  "arcada_dreapta_mm": 60.703884976224984,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.148904143885765,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0300",
+  "arcada_stanga_mm": 58.763864192570814,
+  "arcada_dreapta_mm": 59.969100409377525,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.050097665817296,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0315",
+  "arcada_stanga_mm": 60.88999837997015,
+  "arcada_dreapta_mm": 64.0565115801222,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga"
+  ],
+  "potrivire_specimen_mm": 2.1917246201190994,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital stânga"
+  ]
+ },
+ {
+  "id": "A0240",
+  "arcada_stanga_mm": 62.531663841293465,
+  "arcada_dreapta_mm": 61.39450568769095,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0934981408437534,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0220",
+  "arcada_stanga_mm": 56.834409922194,
+  "arcada_dreapta_mm": 59.168429700145026,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1292787136716593,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0078",
+  "arcada_stanga_mm": 63.67401723674919,
+  "arcada_dreapta_mm": 63.53412601532002,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1486690611709887,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0026",
+  "arcada_stanga_mm": 60.03565424763218,
+  "arcada_dreapta_mm": 64.14375835288338,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1675391724074125,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0065",
+  "arcada_stanga_mm": 64.54597810637465,
+  "arcada_dreapta_mm": 59.951699604773665,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.114646282139011,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0222",
+  "arcada_stanga_mm": 59.80760751049954,
+  "arcada_dreapta_mm": 61.50887341059499,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1597699909965944,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0391",
+  "arcada_stanga_mm": 60.73067371380388,
+  "arcada_dreapta_mm": 58.8980043380316,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.199547218991962,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0327",
+  "arcada_stanga_mm": 56.96008203575873,
+  "arcada_dreapta_mm": 63.34613413739056,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.112736436345145,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0329",
+  "arcada_stanga_mm": 59.131800351349895,
+  "arcada_dreapta_mm": 62.61449248825531,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.08671391383735,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0229",
+  "arcada_stanga_mm": 62.19089349582773,
+  "arcada_dreapta_mm": 66.69246469617005,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2002281643358708,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0479",
+  "arcada_stanga_mm": 60.81223618905237,
+  "arcada_dreapta_mm": 61.8062906433314,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.0931511982811153,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0393",
+  "arcada_stanga_mm": 66.84837356526276,
+  "arcada_dreapta_mm": 59.22644751153673,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1600069933731603,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0157",
+  "arcada_stanga_mm": 68.45895537808605,
+  "arcada_dreapta_mm": 64.61585835649721,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.181702039343107,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0297",
+  "arcada_stanga_mm": 64.01845954129138,
+  "arcada_dreapta_mm": 63.274758767996616,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.1567926530751667,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0288",
+  "arcada_stanga_mm": 61.16375246707208,
+  "arcada_dreapta_mm": 60.71424144700275,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.168320595207661,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0397",
+  "arcada_stanga_mm": 59.430937757026314,
+  "arcada_dreapta_mm": 59.04504528408228,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2130152412582307,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0028",
+  "arcada_stanga_mm": 60.747491463081616,
+  "arcada_dreapta_mm": 62.00110395602527,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2349096301650895,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0230",
+  "arcada_stanga_mm": 61.47373828895598,
+  "arcada_dreapta_mm": 59.692770616123,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2145520633442084,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0242",
+  "arcada_stanga_mm": 61.33341653345161,
+  "arcada_dreapta_mm": 62.13671118995349,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1431655714153215,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0235",
+  "arcada_stanga_mm": 65.1962879935995,
+  "arcada_dreapta_mm": 65.18353596291317,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1604917901642926,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0388",
+  "arcada_stanga_mm": 58.91103183725426,
+  "arcada_dreapta_mm": 62.80865907260104,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1605530115084504,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0035",
+  "arcada_stanga_mm": 57.681152366439974,
+  "arcada_dreapta_mm": 58.009790711152284,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1471500205054643,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, bază stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0155",
+  "arcada_stanga_mm": 62.9145814079786,
+  "arcada_dreapta_mm": 58.15520688557929,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.186476412895886,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0253",
+  "arcada_stanga_mm": 65.77626843747547,
+  "arcada_dreapta_mm": 66.29769199417285,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2260074989999254,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0056",
+  "arcada_stanga_mm": 63.17959284842477,
+  "arcada_dreapta_mm": 57.177701563419134,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.0508921226867085,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0063",
+  "arcada_stanga_mm": 67.5098029487773,
+  "arcada_dreapta_mm": 67.21720201895275,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.212219693346284,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0002",
+  "arcada_stanga_mm": 61.338955150952316,
+  "arcada_dreapta_mm": 60.96394503777202,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.1190175318042437,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0104",
+  "arcada_stanga_mm": 60.76917290717737,
+  "arcada_dreapta_mm": 56.227160996160414,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1321787663804286,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0344",
+  "arcada_stanga_mm": 62.43184935913837,
+  "arcada_dreapta_mm": 63.69960323866989,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.110778810252617,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga"
+  ]
+ },
+ {
+  "id": "A0328",
+  "arcada_stanga_mm": 62.21446222265643,
+  "arcada_dreapta_mm": 58.10110139196308,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.133012300468383,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0102",
+  "arcada_stanga_mm": 63.29169275657867,
+  "arcada_dreapta_mm": 63.63882672108858,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1516301224303334,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0128",
+  "arcada_stanga_mm": 68.2221824993076,
+  "arcada_dreapta_mm": 68.29669660776946,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.2264321385211474,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0224",
+  "arcada_stanga_mm": 61.913378693695975,
+  "arcada_dreapta_mm": 61.55071123284593,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.201333407521081,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0187",
+  "arcada_stanga_mm": 60.01979978097375,
+  "arcada_dreapta_mm": 62.06628682102422,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1959514858606575,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0175",
+  "arcada_stanga_mm": 56.506872166449305,
+  "arcada_dreapta_mm": 61.41266126724905,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1946947548226268,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0098",
+  "arcada_stanga_mm": 61.30185322744754,
+  "arcada_dreapta_mm": 60.61454965053069,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.118810229917399,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0265",
+  "arcada_stanga_mm": 61.40550643000643,
+  "arcada_dreapta_mm": 58.38570620398501,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.1798442809686405,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0014",
+  "arcada_stanga_mm": 60.135524011313834,
+  "arcada_dreapta_mm": 57.89607195034091,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1120372148070055,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0004",
+  "arcada_stanga_mm": 64.07227891373192,
+  "arcada_dreapta_mm": 63.79743985941564,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1735471964901727,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0080",
+  "arcada_stanga_mm": 59.84505979024901,
+  "arcada_dreapta_mm": 59.284417345750796,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1759772443605105,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0286",
+  "arcada_stanga_mm": 64.64415371362588,
+  "arcada_dreapta_mm": 62.41502341213277,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2118115126266917,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0270",
+  "arcada_stanga_mm": 61.48266562679804,
+  "arcada_dreapta_mm": 63.021692747481,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.2007392507160555,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0492",
+  "arcada_stanga_mm": 65.24078167194654,
+  "arcada_dreapta_mm": 66.40990405643954,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.212349855755517,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0062",
+  "arcada_stanga_mm": 54.17776292881854,
+  "arcada_dreapta_mm": 61.84731765871123,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1516502565816955,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0113",
+  "arcada_stanga_mm": 61.497921426405526,
+  "arcada_dreapta_mm": 58.99702854499692,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2001235716773007,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0023",
+  "arcada_stanga_mm": 61.36786932021141,
+  "arcada_dreapta_mm": 67.25882635960473,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1589441012125716,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0165",
+  "arcada_stanga_mm": 34.513722268019606,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": false,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1310424643720762,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0103",
+  "arcada_stanga_mm": 58.78150486700139,
+  "arcada_dreapta_mm": 58.304276344603565,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.133540532477266,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0184",
+  "arcada_stanga_mm": 59.63873630032682,
+  "arcada_dreapta_mm": 61.20904983788442,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1582719052714086,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0117",
+  "arcada_stanga_mm": 59.56722327683508,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2129835796968207,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0227",
+  "arcada_stanga_mm": 61.57370578674269,
+  "arcada_dreapta_mm": 60.88419679205415,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.0808391006413713,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0033",
+  "arcada_stanga_mm": 63.578599527617975,
+  "arcada_dreapta_mm": 66.17722242474636,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.1789057209301985,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0246",
+  "arcada_stanga_mm": 58.065361251917025,
+  "arcada_dreapta_mm": 61.27673833741932,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2076149090518307,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0058",
+  "arcada_stanga_mm": 64.18446637457997,
+  "arcada_dreapta_mm": 63.02115695545724,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.216834096966724,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0361",
+  "arcada_stanga_mm": 69.95926557687767,
+  "arcada_dreapta_mm": 62.75919176065726,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.266670160519605,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0024",
+  "arcada_stanga_mm": 59.91883131208273,
+  "arcada_dreapta_mm": 61.37014721002394,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.179939097148252,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0093",
+  "arcada_stanga_mm": 57.84976513608765,
+  "arcada_dreapta_mm": 65.16941984715369,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.195254032064011,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0427",
+  "arcada_stanga_mm": 64.90959350845193,
+  "arcada_dreapta_mm": 63.12349672300705,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2882076010697032,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0129",
+  "arcada_stanga_mm": 61.12853305999321,
+  "arcada_dreapta_mm": 59.36841669071276,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1379647883232695,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0120",
+  "arcada_stanga_mm": 58.029647408225166,
+  "arcada_dreapta_mm": 54.8154692954755,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.196758065300878,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0015",
+  "arcada_stanga_mm": 64.54073164518445,
+  "arcada_dreapta_mm": 61.77424974434737,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.219799859292501,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0119",
+  "arcada_stanga_mm": 62.49082493920886,
+  "arcada_dreapta_mm": 60.3820616284048,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.196497574133695,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0003",
+  "arcada_stanga_mm": 57.405324681101646,
+  "arcada_dreapta_mm": 52.76912255821948,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.2290145016483662,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0243",
+  "arcada_stanga_mm": 62.630481763056295,
+  "arcada_dreapta_mm": 63.20427714483803,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1943037620088424,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0217",
+  "arcada_stanga_mm": 57.57390703864815,
+  "arcada_dreapta_mm": 55.630955915480996,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1924162243968253,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0203",
+  "arcada_stanga_mm": 62.11961311736864,
+  "arcada_dreapta_mm": 63.432551793298266,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.235069838568353,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0152",
+  "arcada_stanga_mm": 59.97327273217373,
+  "arcada_dreapta_mm": 60.26527956812018,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2138644319515968,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0025",
+  "arcada_stanga_mm": 66.2191097024074,
+  "arcada_dreapta_mm": 56.12031962788207,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1526329057963642,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0042",
+  "arcada_stanga_mm": 62.19732587522461,
+  "arcada_dreapta_mm": 61.9760649569486,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.231132832541879,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0046",
+  "arcada_stanga_mm": 59.818150545262384,
+  "arcada_dreapta_mm": 64.57901315152303,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.205745862776749,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0348",
+  "arcada_stanga_mm": 63.544403043904836,
+  "arcada_dreapta_mm": 65.45835999477247,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1279236286084893,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0319",
+  "arcada_stanga_mm": 60.37217370876485,
+  "arcada_dreapta_mm": 58.48702350001061,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1615038490901775,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0086",
+  "arcada_stanga_mm": 52.59853048704179,
+  "arcada_dreapta_mm": 61.99020579768184,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.2370063730917003,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0087",
+  "arcada_stanga_mm": 59.53231981063693,
+  "arcada_dreapta_mm": 59.58419293496499,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.232407880631924,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0036",
+  "arcada_stanga_mm": 59.43785678080739,
+  "arcada_dreapta_mm": 62.64874353107655,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.1790743895335662,
+  "probleme": [
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0324",
+  "arcada_stanga_mm": 62.53742580152183,
+  "arcada_dreapta_mm": 55.73499827935559,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.164817866521141,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0356",
+  "arcada_stanga_mm": 66.44766878677456,
+  "arcada_dreapta_mm": 64.17104814993783,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2718256232614706,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0206",
+  "arcada_stanga_mm": 63.84789662426033,
+  "arcada_dreapta_mm": 65.8959932910428,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2561486520115843,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral stânga dreapta, lateral dreapta stânga, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0389",
+  "arcada_stanga_mm": 61.28161601077748,
+  "arcada_dreapta_mm": 56.94633710769985,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.207443903142207,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0163",
+  "arcada_stanga_mm": 65.91813383504147,
+  "arcada_dreapta_mm": 67.78873410221593,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2574614324281215,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0245",
+  "arcada_stanga_mm": 63.7872674264603,
+  "arcada_dreapta_mm": 64.96514125254421,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.248422163995681,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0072",
+  "arcada_stanga_mm": 63.11858666925654,
+  "arcada_dreapta_mm": 62.32349824040381,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 2.193587687219923,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0352",
+  "arcada_stanga_mm": 65.42470943559067,
+  "arcada_dreapta_mm": 66.22966563085356,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.262921415913828,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0237",
+  "arcada_stanga_mm": 58.028874486142186,
+  "arcada_dreapta_mm": 61.844434201403345,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.221863852100182,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral stânga dreapta, lateral dreapta stânga, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0441",
+  "arcada_stanga_mm": 67.42123945847337,
+  "arcada_dreapta_mm": 59.6940427615775,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.299554385941738,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0272",
+  "arcada_stanga_mm": 62.259169646136876,
+  "arcada_dreapta_mm": 63.98119507383782,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "calotă stânga",
+   "calotă dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.189414872071793,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: calotă stânga, calotă dreapta, lateral stânga dreapta, lateral dreapta stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0139",
+  "arcada_stanga_mm": 63.27436980376504,
+  "arcada_dreapta_mm": 66.70537474664344,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2744598076922973,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: lateral stânga dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0302",
+  "arcada_stanga_mm": 61.93433862420995,
+  "arcada_dreapta_mm": 62.4974091077125,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2338952562952046,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0436",
+  "arcada_stanga_mm": 66.97000427963823,
+  "arcada_dreapta_mm": 37.43487601995152,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 2.304473284349828,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0402",
+  "arcada_stanga_mm": 61.16038885694714,
+  "arcada_dreapta_mm": 61.84472959745099,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.264789280232128,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, bază stânga, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0314",
+  "arcada_stanga_mm": 60.314827856532744,
+  "arcada_dreapta_mm": 62.999109828572145,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2937654369238127,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0342",
+  "arcada_stanga_mm": 63.02547245418366,
+  "arcada_dreapta_mm": 64.43283860654854,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.21963076080253,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0208",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 40.78494247038577,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral dreapta stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.217023711166825,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral dreapta stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0130",
+  "arcada_stanga_mm": 63.8628070775019,
+  "arcada_dreapta_mm": 64.99380897333658,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2786204926715135,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0478",
+  "arcada_stanga_mm": 61.02860801795383,
+  "arcada_dreapta_mm": 59.00163241999008,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3238914253304426,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0351",
+  "arcada_stanga_mm": 64.98787062311096,
+  "arcada_dreapta_mm": 67.62256650172212,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3055670328329656,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0177",
+  "arcada_stanga_mm": 60.74386768719711,
+  "arcada_dreapta_mm": 59.99141691628273,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1880806144765788,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0095",
+  "arcada_stanga_mm": 62.04230928828707,
+  "arcada_dreapta_mm": 57.65606935535906,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2847178381705016,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0359",
+  "arcada_stanga_mm": 63.12075984368122,
+  "arcada_dreapta_mm": 63.8638785495253,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.270810245671189,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0236",
+  "arcada_stanga_mm": 61.755148934131725,
+  "arcada_dreapta_mm": 60.02409385577249,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.253523955479808,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0173",
+  "arcada_stanga_mm": 63.50504257138148,
+  "arcada_dreapta_mm": 63.83875698519085,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2455487604861237,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0335",
+  "arcada_stanga_mm": 65.75386751302132,
+  "arcada_dreapta_mm": 62.74970204828465,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2258687400156973,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0213",
+  "arcada_stanga_mm": 63.45313346560026,
+  "arcada_dreapta_mm": 62.43081911131924,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.257365752693695,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0354",
+  "arcada_stanga_mm": 64.8492042595967,
+  "arcada_dreapta_mm": 59.64145580763378,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.218097316463028,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0100",
+  "arcada_stanga_mm": 61.20947458623144,
+  "arcada_dreapta_mm": 63.0268462836216,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2629278216644417,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0378",
+  "arcada_stanga_mm": 65.01942081318902,
+  "arcada_dreapta_mm": 63.1336489788154,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.1973176798912735,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0089",
+  "arcada_stanga_mm": 62.363105162830195,
+  "arcada_dreapta_mm": 66.09130156986069,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2425069075128516,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0050",
+  "arcada_stanga_mm": 60.39909090523738,
+  "arcada_dreapta_mm": 63.09179700096969,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3297892102260374,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0340",
+  "arcada_stanga_mm": 65.04739495713582,
+  "arcada_dreapta_mm": 54.869802760614405,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.215252383425147,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0261",
+  "arcada_stanga_mm": 69.3566323565704,
+  "arcada_dreapta_mm": 64.96122942478411,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.30500741921984,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0191",
+  "arcada_stanga_mm": 58.803474029243546,
+  "arcada_dreapta_mm": 62.649210491651615,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.234374686418866,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0037",
+  "arcada_stanga_mm": 63.858933147377655,
+  "arcada_dreapta_mm": 63.35742016322991,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.27610933803049,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0453",
+  "arcada_stanga_mm": 64.02630040252265,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4011885248215887,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0228",
+  "arcada_stanga_mm": 62.22838128191414,
+  "arcada_dreapta_mm": 58.38476384480307,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2457808646983897,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0308",
+  "arcada_stanga_mm": 58.69621680965242,
+  "arcada_dreapta_mm": 61.54723032880118,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3106775109401942,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0395",
+  "arcada_stanga_mm": 57.06329552661532,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": false,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2486006138999777,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0041",
+  "arcada_stanga_mm": 65.07703412831951,
+  "arcada_dreapta_mm": 63.39166299204939,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2423074899470055,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0109",
+  "arcada_stanga_mm": 63.08892549701828,
+  "arcada_dreapta_mm": 59.909065655689005,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.279130218015919,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0092",
+  "arcada_stanga_mm": 63.15372699451173,
+  "arcada_dreapta_mm": 62.71140988730677,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2316213449610203,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0429",
+  "arcada_stanga_mm": 63.3770920129621,
+  "arcada_dreapta_mm": 62.417295452269464,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3475547263438523,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0011",
+  "arcada_stanga_mm": 56.243415546630516,
+  "arcada_dreapta_mm": 57.19490574882315,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2406447114881827,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0114",
+  "arcada_stanga_mm": 56.02625244879172,
+  "arcada_dreapta_mm": 57.07224676184765,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2855862064469736,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0053",
+  "arcada_stanga_mm": 62.61036288067317,
+  "arcada_dreapta_mm": 62.563081651801674,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.281099271861639,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0143",
+  "arcada_stanga_mm": 65.27065308543176,
+  "arcada_dreapta_mm": 53.566904881565456,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.207457675566578,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0280",
+  "arcada_stanga_mm": 61.22972170337708,
+  "arcada_dreapta_mm": 64.11538048120096,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2234747370156147,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0433",
+  "arcada_stanga_mm": 62.104405582391,
+  "arcada_dreapta_mm": 62.11690953826516,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3269246948707276,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0181",
+  "arcada_stanga_mm": 59.26850776023217,
+  "arcada_dreapta_mm": 62.59222721152623,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.233959688166387,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0495",
+  "arcada_stanga_mm": 62.73847768430807,
+  "arcada_dreapta_mm": 61.421074534344456,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2253927156346283,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0067",
+  "arcada_stanga_mm": 67.43360518939463,
+  "arcada_dreapta_mm": 60.9432129921818,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.285819430201263,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0421",
+  "arcada_stanga_mm": 64.79515466015937,
+  "arcada_dreapta_mm": 65.34198972863743,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.34194295994513,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0459",
+  "arcada_stanga_mm": 65.46535444877304,
+  "arcada_dreapta_mm": 67.13757963454498,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3152163376828585,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0049",
+  "arcada_stanga_mm": 58.82123943002123,
+  "arcada_dreapta_mm": 57.66069263506786,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.22661796073442,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0223",
+  "arcada_stanga_mm": 62.446763726507875,
+  "arcada_dreapta_mm": 64.96239180753547,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2578973428896014,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0339",
+  "arcada_stanga_mm": 60.518595318462395,
+  "arcada_dreapta_mm": 68.84858216271422,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.328566966522358,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0399",
+  "arcada_stanga_mm": 60.580173267957285,
+  "arcada_dreapta_mm": 65.19054960371571,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.276465316468257,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0435",
+  "arcada_stanga_mm": 71.61426269964625,
+  "arcada_dreapta_mm": 70.70570596550819,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3161164470704945,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0428",
+  "arcada_stanga_mm": 65.67992591377259,
+  "arcada_dreapta_mm": 66.28201926599044,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.388057280585973,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0298",
+  "arcada_stanga_mm": 59.29759752253039,
+  "arcada_dreapta_mm": 61.479460326200645,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.244660042016332,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0337",
+  "arcada_stanga_mm": 64.98697184990445,
+  "arcada_dreapta_mm": 59.37447306385245,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2842169791455285,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0322",
+  "arcada_stanga_mm": 61.74524121818,
+  "arcada_dreapta_mm": 60.88097359656537,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.267475279650021,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0303",
+  "arcada_stanga_mm": 67.15474149765876,
+  "arcada_dreapta_mm": 66.2776124808407,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.366551004057537,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0073",
+  "arcada_stanga_mm": 56.02881570131075,
+  "arcada_dreapta_mm": 59.135274400979405,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.258326988364391,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0189",
+  "arcada_stanga_mm": 62.76881325780555,
+  "arcada_dreapta_mm": 57.748495261632165,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral dreapta stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.2108125072176206,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral dreapta stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0317",
+  "arcada_stanga_mm": 62.47181378115401,
+  "arcada_dreapta_mm": 63.540673344440776,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.331489078824782,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0214",
+  "arcada_stanga_mm": 58.72578467320986,
+  "arcada_dreapta_mm": 61.91488918722399,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază dreapta",
+   "occipital stânga"
+  ],
+  "potrivire_specimen_mm": 2.2800041822672763,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază dreapta, occipital stânga"
+  ]
+ },
+ {
+  "id": "A0219",
+  "arcada_stanga_mm": 49.88446727150647,
+  "arcada_dreapta_mm": 55.97450478426042,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.248505108980971,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, bază stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0287",
+  "arcada_stanga_mm": 64.96202616960596,
+  "arcada_dreapta_mm": 62.8320030616747,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.246946299135772,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0027",
+  "arcada_stanga_mm": 63.57498831727131,
+  "arcada_dreapta_mm": 56.20671856982922,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.2609042446979557,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0326",
+  "arcada_stanga_mm": 59.7537421743502,
+  "arcada_dreapta_mm": 58.56229733638512,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.343876304432576,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0252",
+  "arcada_stanga_mm": 63.53127662546362,
+  "arcada_dreapta_mm": 62.0490672634775,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.339840005632129,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0054",
+  "arcada_stanga_mm": 61.50613863336036,
+  "arcada_dreapta_mm": 60.78608748862361,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital stânga"
+  ],
+  "potrivire_specimen_mm": 2.2854564764663072,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital stânga"
+  ]
+ },
+ {
+  "id": "A0417",
+  "arcada_stanga_mm": 63.2284079902055,
+  "arcada_dreapta_mm": 65.96155672038626,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3475562063284983,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0367",
+  "arcada_stanga_mm": 46.79507928833735,
+  "arcada_dreapta_mm": 65.71771087201508,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.287113094009444,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0066",
+  "arcada_stanga_mm": 63.41103836752435,
+  "arcada_dreapta_mm": 62.71665586277712,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.324445219458778,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0434",
+  "arcada_stanga_mm": 76.1805286763575,
+  "arcada_dreapta_mm": 56.917785142612374,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3665847987859947,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0250",
+  "arcada_stanga_mm": 61.52612425324827,
+  "arcada_dreapta_mm": 68.62010053460455,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.2609768992492767,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0085",
+  "arcada_stanga_mm": 62.15436905065148,
+  "arcada_dreapta_mm": 63.04090978607239,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.287522700487443,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0267",
+  "arcada_stanga_mm": 57.61320093518084,
+  "arcada_dreapta_mm": 55.7730182345693,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.2487043396354185,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0231",
+  "arcada_stanga_mm": 59.29760541650105,
+  "arcada_dreapta_mm": 65.86320147934751,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2912849642631476,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0059",
+  "arcada_stanga_mm": 63.19940118336191,
+  "arcada_dreapta_mm": 63.39155863364779,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.2561950375812074,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0020",
+  "arcada_stanga_mm": 62.96331891450518,
+  "arcada_dreapta_mm": 63.089110644755266,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.247336976321176,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0477",
+  "arcada_stanga_mm": 69.77961058838642,
+  "arcada_dreapta_mm": 66.21395637798796,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.380261805331659,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, bază stânga"
+  ]
+ },
+ {
+  "id": "A0369",
+  "arcada_stanga_mm": 60.96423991251393,
+  "arcada_dreapta_mm": 63.20387751663357,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.2603356827908088,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0310",
+  "arcada_stanga_mm": 59.939876223495105,
+  "arcada_dreapta_mm": 65.90443281111371,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.307392293264662,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0168",
+  "arcada_stanga_mm": 60.5831650221028,
+  "arcada_dreapta_mm": 65.28972547287381,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.296330451696004,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0448",
+  "arcada_stanga_mm": 60.532965279371695,
+  "arcada_dreapta_mm": 63.523782681871104,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.385466677021666,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0410",
+  "arcada_stanga_mm": 69.36405228105652,
+  "arcada_dreapta_mm": 56.562147577842886,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.340092485795764,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0254",
+  "arcada_stanga_mm": 62.111039958237754,
+  "arcada_dreapta_mm": 63.52984807935405,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3273914055743687,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0323",
+  "arcada_stanga_mm": 65.8897167669507,
+  "arcada_dreapta_mm": 66.19022929804468,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.269455322421164,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0182",
+  "arcada_stanga_mm": 60.42382869419697,
+  "arcada_dreapta_mm": 66.35405120070766,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.3850281615633584,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga"
+  ]
+ },
+ {
+  "id": "A0183",
+  "arcada_stanga_mm": 65.33633358747483,
+  "arcada_dreapta_mm": 61.48305420366041,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.330488866634704,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0380",
+  "arcada_stanga_mm": 61.41133112271968,
+  "arcada_dreapta_mm": 64.03782626446468,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.2919227887355644,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0122",
+  "arcada_stanga_mm": 56.74070707592963,
+  "arcada_dreapta_mm": 56.40021245167796,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3568387981499033,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0437",
+  "arcada_stanga_mm": 61.25562968459103,
+  "arcada_dreapta_mm": 69.97613454112002,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.335324741472798,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0346",
+  "arcada_stanga_mm": 67.27917305871313,
+  "arcada_dreapta_mm": 66.87495519341508,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.385231395425584,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0010",
+  "arcada_stanga_mm": 63.831197632817485,
+  "arcada_dreapta_mm": 58.860896454987184,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.313298996102323,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0074",
+  "arcada_stanga_mm": 60.67869569609053,
+  "arcada_dreapta_mm": 60.9799925504004,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3311218127896134,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0485",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 67.0797134887081,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.3294593608882637,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0384",
+  "arcada_stanga_mm": 60.112274587088955,
+  "arcada_dreapta_mm": 54.884613980502124,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3202633253688747,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0148",
+  "arcada_stanga_mm": 67.03629694209562,
+  "arcada_dreapta_mm": 64.98579497294571,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3172415340057,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0432",
+  "arcada_stanga_mm": 70.72326487693623,
+  "arcada_dreapta_mm": 53.68406336565035,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3993495656266313,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0409",
+  "arcada_stanga_mm": 69.51884311710445,
+  "arcada_dreapta_mm": 59.367584267612614,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3810491981497477,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0331",
+  "arcada_stanga_mm": 65.3658582636811,
+  "arcada_dreapta_mm": 54.57447309024887,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.246507993377436,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0381",
+  "arcada_stanga_mm": 62.879095433784606,
+  "arcada_dreapta_mm": 59.0583176168818,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3873340717385503,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0488",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 61.778678998083144,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.3918522388747956,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0174",
+  "arcada_stanga_mm": 61.91278545135185,
+  "arcada_dreapta_mm": 59.55601712070039,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.3494537096027073,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0304",
+  "arcada_stanga_mm": 63.228816985709706,
+  "arcada_dreapta_mm": 62.379620426372774,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.428452539806937,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0452",
+  "arcada_stanga_mm": 71.59866588129782,
+  "arcada_dreapta_mm": 66.24001327546998,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.432997252099704,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0364",
+  "arcada_stanga_mm": 65.34703265033568,
+  "arcada_dreapta_mm": 63.21768380718896,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3917729757870574,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0127",
+  "arcada_stanga_mm": 60.04260984467713,
+  "arcada_dreapta_mm": 65.98363407398061,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază dreapta",
+   "occipital stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3491717919443915,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, bază dreapta, occipital stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0255",
+  "arcada_stanga_mm": 62.345157420445304,
+  "arcada_dreapta_mm": 62.01868738145149,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4193477794174334,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0387",
+  "arcada_stanga_mm": 62.35914126101552,
+  "arcada_dreapta_mm": 71.71903758999173,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral dreapta stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3950115322928025,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral dreapta stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0201",
+  "arcada_stanga_mm": 63.52804760919819,
+  "arcada_dreapta_mm": 60.23448853746798,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.420651834085776,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0362",
+  "arcada_stanga_mm": 59.562028271633004,
+  "arcada_dreapta_mm": 60.29153092388411,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3709878947439016,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0159",
+  "arcada_stanga_mm": 62.42847384291816,
+  "arcada_dreapta_mm": 60.52876136736043,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.336259417876349,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0457",
+  "arcada_stanga_mm": 61.02266297030551,
+  "arcada_dreapta_mm": 72.10395986100511,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4048091707473587,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0422",
+  "arcada_stanga_mm": 48.62334860966433,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.427618249230485,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0385",
+  "arcada_stanga_mm": 59.21853721550027,
+  "arcada_dreapta_mm": 62.53924661501446,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4096005091596466,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0088",
+  "arcada_stanga_mm": 59.20858855443554,
+  "arcada_dreapta_mm": 56.77628907358955,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3300567502346143,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0476",
+  "arcada_stanga_mm": 61.53546266657591,
+  "arcada_dreapta_mm": 61.20570952350796,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.404890049949706,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0039",
+  "arcada_stanga_mm": 58.859798168147634,
+  "arcada_dreapta_mm": 54.12288926420372,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.304160687314171,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0274",
+  "arcada_stanga_mm": 58.85163599413167,
+  "arcada_dreapta_mm": 61.72325048900436,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3456155034450834,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0442",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4293540042050585,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0076",
+  "arcada_stanga_mm": 60.89363993777971,
+  "arcada_dreapta_mm": 61.433994344735794,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.348598511510962,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0077",
+  "arcada_stanga_mm": 65.90049302459434,
+  "arcada_dreapta_mm": 66.20167657819516,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.4128193109345495,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0439",
+  "arcada_stanga_mm": 66.26579874456382,
+  "arcada_dreapta_mm": 59.462821322497575,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.406019703597298,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0431",
+  "arcada_stanga_mm": 62.414921739428095,
+  "arcada_dreapta_mm": 65.45358201007872,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4465774656560093,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0456",
+  "arcada_stanga_mm": 69.4735377426085,
+  "arcada_dreapta_mm": 68.25715458770118,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.47995282512241,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0458",
+  "arcada_stanga_mm": 66.95087840958426,
+  "arcada_dreapta_mm": 70.70001506916451,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.4667940654587595,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0420",
+  "arcada_stanga_mm": 57.22326474249939,
+  "arcada_dreapta_mm": 68.3801782447793,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.413066198577157,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0071",
+  "arcada_stanga_mm": 63.432292508722185,
+  "arcada_dreapta_mm": 59.91933239134501,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3236400142685403,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0266",
+  "arcada_stanga_mm": 60.378387790461595,
+  "arcada_dreapta_mm": 59.149320459088344,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3182869224246576,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0090",
+  "arcada_stanga_mm": 67.71597013395592,
+  "arcada_dreapta_mm": 62.62184603657103,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3901771509619785,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0412",
+  "arcada_stanga_mm": 72.04765390416676,
+  "arcada_dreapta_mm": 65.579500597622,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.45391503195164,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0126",
+  "arcada_stanga_mm": 65.49309347793859,
+  "arcada_dreapta_mm": 58.60301388418681,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.402929857404473,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0404",
+  "arcada_stanga_mm": 58.42834916871648,
+  "arcada_dreapta_mm": 60.28389712219685,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3600033066842045,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0112",
+  "arcada_stanga_mm": 60.05432450935363,
+  "arcada_dreapta_mm": 59.41704183045536,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.299756941830862,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0463",
+  "arcada_stanga_mm": 72.4553493146512,
+  "arcada_dreapta_mm": 55.674464434198455,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.506169516392377,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0406",
+  "arcada_stanga_mm": 68.0164304398993,
+  "arcada_dreapta_mm": 56.09205993638715,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.369167581098766,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0284",
+  "arcada_stanga_mm": 67.01456559316316,
+  "arcada_dreapta_mm": 65.06097523340871,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.4227284734217083,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0234",
+  "arcada_stanga_mm": 68.34428302550084,
+  "arcada_dreapta_mm": 63.834863576460734,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.4123620174040927,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0160",
+  "arcada_stanga_mm": 56.11913264986609,
+  "arcada_dreapta_mm": 60.63307647454252,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "occipital stânga"
+  ],
+  "potrivire_specimen_mm": 2.3479558847247364,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: occipital stânga"
+  ]
+ },
+ {
+  "id": "A0358",
+  "arcada_stanga_mm": 65.35116703501711,
+  "arcada_dreapta_mm": 62.58520264547428,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.371192666054912,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0343",
+  "arcada_stanga_mm": 57.84735964113933,
+  "arcada_dreapta_mm": 45.98636906129693,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.392229923972414,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0124",
+  "arcada_stanga_mm": 70.99959423049806,
+  "arcada_dreapta_mm": 69.42735264763903,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4869158726482468,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0472",
+  "arcada_stanga_mm": 65.42819020855299,
+  "arcada_dreapta_mm": 66.1238661234156,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.409191747488683,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0379",
+  "arcada_stanga_mm": 60.66676047913882,
+  "arcada_dreapta_mm": 68.93246613050094,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.397951856045687,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0490",
+  "arcada_stanga_mm": 65.81119072128374,
+  "arcada_dreapta_mm": 63.68483774450996,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.5117985759116226,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0366",
+  "arcada_stanga_mm": 60.910223037217406,
+  "arcada_dreapta_mm": 70.45607749740515,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.509340827584068,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0449",
+  "arcada_stanga_mm": 66.49154905652944,
+  "arcada_dreapta_mm": 64.26841510750947,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4555428384458318,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0211",
+  "arcada_stanga_mm": 58.7736086445401,
+  "arcada_dreapta_mm": 61.116517166698586,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.4557928389290784,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0461",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 63.74094909412968,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4290395618032066,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0226",
+  "arcada_stanga_mm": 75.29148627046152,
+  "arcada_dreapta_mm": 50.73344034408977,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "calotă stânga",
+   "calotă dreapta",
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "occipital stânga"
+  ],
+  "potrivire_specimen_mm": 2.8879137822211236,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: calotă stânga, calotă dreapta, față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază stânga, occipital stânga"
+  ]
+ },
+ {
+  "id": "A0418",
+  "arcada_stanga_mm": 71.64790091020126,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5107326275636144,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0394",
+  "arcada_stanga_mm": 69.8166856417453,
+  "arcada_dreapta_mm": 60.775242110028756,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.418101939618774,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0413",
+  "arcada_stanga_mm": 67.43583316233845,
+  "arcada_dreapta_mm": 66.95791256859066,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.504002195861479,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0401",
+  "arcada_stanga_mm": 75.91550966097395,
+  "arcada_dreapta_mm": 54.888690429112216,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "calotă stânga",
+   "calotă dreapta",
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.447473120008614,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: calotă stânga, calotă dreapta, față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0318",
+  "arcada_stanga_mm": 62.856962209003854,
+  "arcada_dreapta_mm": 67.68166515677649,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.4528531833147023,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0470",
+  "arcada_stanga_mm": 57.05004422888429,
+  "arcada_dreapta_mm": 60.03966429672413,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.484324407144463,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0496",
+  "arcada_stanga_mm": 66.87984247607974,
+  "arcada_dreapta_mm": 64.55485831065133,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3516522283255386,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0153",
+  "arcada_stanga_mm": 60.825927510425245,
+  "arcada_dreapta_mm": 58.971774683573656,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.405157234340848,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral stânga dreapta, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0374",
+  "arcada_stanga_mm": 54.40545438146207,
+  "arcada_dreapta_mm": 72.62935332392112,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 2.50981233340082,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0047",
+  "arcada_stanga_mm": 59.406513534648816,
+  "arcada_dreapta_mm": 63.12433471100089,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.3793354426166844,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0279",
+  "arcada_stanga_mm": 69.50974185456566,
+  "arcada_dreapta_mm": 68.45865491634446,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.58097241073288,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0099",
+  "arcada_stanga_mm": 63.40209106277578,
+  "arcada_dreapta_mm": 61.05675500811409,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3909285722924807,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0376",
+  "arcada_stanga_mm": 65.40338415383462,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.402943650019202,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0486",
+  "arcada_stanga_mm": 57.14597522005672,
+  "arcada_dreapta_mm": 61.12155551335692,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 2.4654234571900955,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral stânga dreapta, lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0290",
+  "arcada_stanga_mm": 55.71846575275967,
+  "arcada_dreapta_mm": 59.40479994667852,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.3527167078394844,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0029",
+  "arcada_stanga_mm": 64.20011270564606,
+  "arcada_dreapta_mm": 54.9968435757641,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.432600181703021,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0487",
+  "arcada_stanga_mm": 61.076160247978855,
+  "arcada_dreapta_mm": 59.245930305234324,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4688173473705213,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0426",
+  "arcada_stanga_mm": 64.4552467017831,
+  "arcada_dreapta_mm": 50.626753825072,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.47852161079767,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0444",
+  "arcada_stanga_mm": 67.17170920090231,
+  "arcada_dreapta_mm": 62.268579003578026,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5384967822902555,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0202",
+  "arcada_stanga_mm": 61.97281523078912,
+  "arcada_dreapta_mm": 64.7397339579161,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.4515124725264714,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga"
+  ]
+ },
+ {
+  "id": "A0498",
+  "arcada_stanga_mm": 71.319447458415,
+  "arcada_dreapta_mm": 69.16850587245233,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.522668338224947,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0467",
+  "arcada_stanga_mm": 72.17463314883337,
+  "arcada_dreapta_mm": 57.16184875798785,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5549969420274823,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0484",
+  "arcada_stanga_mm": 65.75412729650819,
+  "arcada_dreapta_mm": 58.724908050336126,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4957012102037273,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0008",
+  "arcada_stanga_mm": 55.751332830584644,
+  "arcada_dreapta_mm": 54.9827781672451,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "lateral stânga dreapta"
+  ],
+  "potrivire_specimen_mm": 2.4494273800251247,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite dreapta, lateral stânga dreapta"
+  ]
+ },
+ {
+  "id": "A0158",
+  "arcada_stanga_mm": 63.651622599716916,
+  "arcada_dreapta_mm": 65.72899402713887,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.418554296666465,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0464",
+  "arcada_stanga_mm": 67.60498434568429,
+  "arcada_dreapta_mm": 67.22792994884217,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.6058995544979924,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga"
+  ]
+ },
+ {
+  "id": "A0282",
+  "arcada_stanga_mm": 69.47678678391533,
+  "arcada_dreapta_mm": 55.29757648930616,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.586933718336552,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0296",
+  "arcada_stanga_mm": 52.16623435646035,
+  "arcada_dreapta_mm": 75.13703649911523,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 2.4787280596491033,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0316",
+  "arcada_stanga_mm": 65.5405434922364,
+  "arcada_dreapta_mm": 64.40129695144236,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.5982547075541245,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0497",
+  "arcada_stanga_mm": 45.26092996766294,
+  "arcada_dreapta_mm": 65.7574452033733,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5353055390428056,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0414",
+  "arcada_stanga_mm": 70.22171387297789,
+  "arcada_dreapta_mm": 69.00184388646456,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.563773114006998,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0455",
+  "arcada_stanga_mm": 58.66652734536281,
+  "arcada_dreapta_mm": 34.090805689088874,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "calotă dreapta",
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.6380776576567797,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: calotă dreapta, față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0392",
+  "arcada_stanga_mm": 67.97632555500299,
+  "arcada_dreapta_mm": 70.41190625564066,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5895510729652047,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0474",
+  "arcada_stanga_mm": 66.99690346886119,
+  "arcada_dreapta_mm": 63.85171369439331,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.468094772680131,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0357",
+  "arcada_stanga_mm": 60.76070714097469,
+  "arcada_dreapta_mm": 60.17198432711176,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5064744547584175,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0419",
+  "arcada_stanga_mm": 72.19906949117072,
+  "arcada_dreapta_mm": 58.71129996092228,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.5493637247547327,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0466",
+  "arcada_stanga_mm": 62.28191273711918,
+  "arcada_dreapta_mm": 67.39442555594802,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta"
+  ],
+  "potrivire_specimen_mm": 2.6140795143601063,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta"
+  ]
+ },
+ {
+  "id": "A0382",
+  "arcada_stanga_mm": 65.51450030561509,
+  "arcada_dreapta_mm": 62.074314229690195,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.5670172252790935,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0332",
+  "arcada_stanga_mm": 58.758757111231375,
+  "arcada_dreapta_mm": 62.193562529036384,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.492617749797023,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0480",
+  "arcada_stanga_mm": 60.217176046312716,
+  "arcada_dreapta_mm": 66.4056552982042,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.6259664038073085,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0306",
+  "arcada_stanga_mm": 55.567792010590104,
+  "arcada_dreapta_mm": 69.12593158879363,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.504863065020584,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0462",
+  "arcada_stanga_mm": 67.95457271167786,
+  "arcada_dreapta_mm": 71.12351874828818,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.579524460045832,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0443",
+  "arcada_stanga_mm": 55.13270113668627,
+  "arcada_dreapta_mm": 71.82834376878758,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "calotă stânga",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.575498606407912,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: calotă stânga, lateral stânga dreapta, lateral dreapta stânga, bază stânga, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0051",
+  "arcada_stanga_mm": 64.45522798937401,
+  "arcada_dreapta_mm": 61.23443129817778,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.5249562758703687,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0341",
+  "arcada_stanga_mm": 68.67714372685336,
+  "arcada_dreapta_mm": 56.13067344779287,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.4993872983793155,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0141",
+  "arcada_stanga_mm": 62.5620153093713,
+  "arcada_dreapta_mm": 64.41225136753265,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5302339605747646,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0016",
+  "arcada_stanga_mm": 63.83667445219983,
+  "arcada_dreapta_mm": 57.79378888205886,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5603493224748495,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0493",
+  "arcada_stanga_mm": 64.52795162545587,
+  "arcada_dreapta_mm": 65.24741179508457,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5068969145984843,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0483",
+  "arcada_stanga_mm": 72.75132631219478,
+  "arcada_dreapta_mm": 69.4665366835174,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.634945126535043,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0283",
+  "arcada_stanga_mm": 61.038556520839904,
+  "arcada_dreapta_mm": 53.42155819953883,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.5537498958837093,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0454",
+  "arcada_stanga_mm": 65.89965734164373,
+  "arcada_dreapta_mm": 56.10436649511921,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "calotă stânga",
+   "lateral dreapta stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.672536342165485,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: calotă stânga, lateral dreapta stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0019",
+  "arcada_stanga_mm": 64.87796493082072,
+  "arcada_dreapta_mm": 64.63560951056141,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.5641238995557174,
+  "probleme": [
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0170",
+  "arcada_stanga_mm": 67.91538952323997,
+  "arcada_dreapta_mm": 51.01212698949924,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.475093255755493,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată"
+  ]
+ },
+ {
+  "id": "A0451",
+  "arcada_stanga_mm": 58.888538702037266,
+  "arcada_dreapta_mm": 57.2646406016207,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.593690175695569,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0377",
+  "arcada_stanga_mm": 47.526330980019075,
+  "arcada_dreapta_mm": 72.78425679047544,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 2.694567052098601,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0481",
+  "arcada_stanga_mm": 72.51777943200571,
+  "arcada_dreapta_mm": 70.884795012981,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.696664209270746,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0232",
+  "arcada_stanga_mm": 67.16844973304597,
+  "arcada_dreapta_mm": 64.05430589457325,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.5823703117010077,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0248",
+  "arcada_stanga_mm": 65.65852315811804,
+  "arcada_dreapta_mm": 51.83090276797047,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.610422707346315,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0294",
+  "arcada_stanga_mm": 58.614411155292565,
+  "arcada_dreapta_mm": 64.19982575046231,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.6557708756677116,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0489",
+  "arcada_stanga_mm": 64.6544238762019,
+  "arcada_dreapta_mm": 61.656222929425304,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.674955906998365,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0333",
+  "arcada_stanga_mm": 71.4589690147743,
+  "arcada_dreapta_mm": 68.71598443449368,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral stânga dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.614916432574918,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral stânga dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0411",
+  "arcada_stanga_mm": 63.99791385438162,
+  "arcada_dreapta_mm": 73.44099366552689,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.6451983408454947,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0491",
+  "arcada_stanga_mm": 66.29850105645811,
+  "arcada_dreapta_mm": 62.001693617108145,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.6676265564491546,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga"
+  ]
+ },
+ {
+  "id": "A0334",
+  "arcada_stanga_mm": 58.44355036841754,
+  "arcada_dreapta_mm": 58.73657603022761,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.5915678030865563,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0447",
+  "arcada_stanga_mm": 53.71347771055132,
+  "arcada_dreapta_mm": 69.39612575046989,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.6837376351609303,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0305",
+  "arcada_stanga_mm": 60.81708270766906,
+  "arcada_dreapta_mm": 69.12788187691137,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.7447723019358676,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0375",
+  "arcada_stanga_mm": 69.3024541704876,
+  "arcada_dreapta_mm": 67.14037959605028,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "calotă stânga",
+   "calotă dreapta",
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta",
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.756287934333566,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: calotă stânga, calotă dreapta, față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază stânga, bază dreapta, occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0469",
+  "arcada_stanga_mm": 65.07642173125001,
+  "arcada_dreapta_mm": 68.0350946346391,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.709805699810781,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0390",
+  "arcada_stanga_mm": 58.09999713359216,
+  "arcada_dreapta_mm": 55.86465625229534,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.7052325933843107,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0371",
+  "arcada_stanga_mm": 55.5804076552005,
+  "arcada_dreapta_mm": 69.69339617379177,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.7097432753420265,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0440",
+  "arcada_stanga_mm": 65.1305054863231,
+  "arcada_dreapta_mm": 66.18269764040504,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.7446351092091144,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0360",
+  "arcada_stanga_mm": 59.98062820947736,
+  "arcada_dreapta_mm": 61.83940065022096,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "occipital dreapta"
+  ],
+  "potrivire_specimen_mm": 2.6717650365023013,
+  "probleme": [
+   "mandibulă atașată",
+   "lipsă unilaterală: occipital dreapta"
+  ]
+ },
+ {
+  "id": "A0471",
+  "arcada_stanga_mm": 63.82408111301433,
+  "arcada_dreapta_mm": 62.679759974141746,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.67400750875558,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0281",
+  "arcada_stanga_mm": 51.58372939478912,
+  "arcada_dreapta_mm": 70.04071709375984,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "calotă stânga",
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga"
+  ],
+  "potrivire_specimen_mm": 2.7071334462537373,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: calotă stânga, față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază stânga"
+  ]
+ },
+ {
+  "id": "A0057",
+  "arcada_stanga_mm": 65.78678992180065,
+  "arcada_dreapta_mm": 65.90118867440746,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.757701701856705,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0383",
+  "arcada_stanga_mm": 67.79132700159411,
+  "arcada_dreapta_mm": 65.83712646247491,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.782263153359552,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0499",
+  "arcada_stanga_mm": 75.09621605559491,
+  "arcada_dreapta_mm": 68.34481773281769,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.824320621726617,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0167",
+  "arcada_stanga_mm": 83.28567498755348,
+  "arcada_dreapta_mm": 53.65267132499823,
+  "mandibula": true,
+  "coloana": false,
+  "lipsuri_unilaterale": [
+   "calotă stânga",
+   "calotă dreapta",
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.7942541917011687,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "lipsă unilaterală: calotă stânga, calotă dreapta, față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0347",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 2.8131371056649157,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral dreapta stânga"
+  ]
+ },
+ {
+  "id": "A0239",
+  "arcada_stanga_mm": 66.58537345565034,
+  "arcada_dreapta_mm": 59.86619777260981,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga"
+  ],
+  "potrivire_specimen_mm": 2.8354110913624915,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga"
+  ]
+ },
+ {
+  "id": "A0123",
+  "arcada_stanga_mm": 69.95782830297259,
+  "arcada_dreapta_mm": 60.570214550677946,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral stânga dreapta",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.8386372294798794,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral stânga dreapta, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0430",
+  "arcada_stanga_mm": 61.59548359410989,
+  "arcada_dreapta_mm": 72.10612401934841,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.8399703341142306,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0460",
+  "arcada_stanga_mm": 49.536243135698285,
+  "arcada_dreapta_mm": 58.86663472661696,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.8622169456988282,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: bază dreapta"
+  ]
+ },
+ {
+  "id": "A0446",
+  "arcada_stanga_mm": 59.908614879582586,
+  "arcada_dreapta_mm": 66.89180142690316,
+  "mandibula": false,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "lateral dreapta stânga",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.9674982090039985,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, lateral dreapta stânga, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0438",
+  "arcada_stanga_mm": 60.769284593816714,
+  "arcada_dreapta_mm": 65.96649027581945,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 2.960655199741801,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0278",
+  "arcada_stanga_mm": 59.61286808029117,
+  "arcada_dreapta_mm": 77.73288627164428,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "lateral dreapta stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.8748115795854106,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, lateral dreapta stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0325",
+  "arcada_stanga_mm": 58.51628532755,
+  "arcada_dreapta_mm": 59.05079275007439,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "față / orbite stânga",
+   "față / orbite dreapta",
+   "lateral stânga dreapta",
+   "bază stânga",
+   "bază dreapta"
+  ],
+  "potrivire_specimen_mm": 2.938390678038549,
+  "probleme": [
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: față / orbite stânga, față / orbite dreapta, lateral stânga dreapta, bază stânga, bază dreapta"
+  ]
+ },
+ {
+  "id": "A0450",
+  "arcada_stanga_mm": 0.0,
+  "arcada_dreapta_mm": 0.0,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [],
+  "potrivire_specimen_mm": 3.127834715647165,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată"
+  ]
+ },
+ {
+  "id": "A0415",
+  "arcada_stanga_mm": 60.2805780147767,
+  "arcada_dreapta_mm": 69.74460320920308,
+  "mandibula": true,
+  "coloana": true,
+  "lipsuri_unilaterale": [
+   "lateral dreapta stânga"
+  ],
+  "potrivire_specimen_mm": 3.2330034406080586,
+  "probleme": [
+   "arcadă zigomatică întreruptă",
+   "mandibulă atașată",
+   "coloană atașată",
+   "lipsă unilaterală: lateral dreapta stânga"
+  ]
+ }
+]

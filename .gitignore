@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# everything the program produces for your specimens
+results/
+
+# local, not redistributable
+third_party/osteoware/*
+!third_party/osteoware/README.md
+data/mug500_library/
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,220 @@
+{
+  "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+  "archive_bytes": 142903898,
+  "version": "4.0, 99% polygon reduction",
+  "license_source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html",
+  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "concepts": [
+    {
+      "concept id": "FMA9613",
+      "name": "parietal bone",
+      "element file id": "FJ3274"
+    },
+    {
+      "concept id": "FMA9613",
+      "name": "parietal bone",
+      "element file id": "FJ3380"
+    },
+    {
+      "concept id": "FMA9710",
+      "name": "vomer",
+      "element file id": "FJ3395"
+    },
+    {
+      "concept id": "FMA9711",
+      "name": "maxilla",
+      "element file id": "FJ3269"
+    },
+    {
+      "concept id": "FMA9711",
+      "name": "maxilla",
+      "element file id": "FJ3375"
+    },
+    {
+      "concept id": "FMA52734",
+      "name": "frontal bone",
+      "element file id": "FJ3200"
+    },
+    {
+      "concept id": "FMA52735",
+      "name": "occipital bone",
+      "element file id": "FJ3309"
+    },
+    {
+      "concept id": "FMA52736",
+      "name": "sphenoid bone",
+      "element file id": "FJ3394"
+    },
+    {
+      "concept id": "FMA52737",
+      "name": "temporal bone",
+      "element file id": "FJ3281"
+    },
+    {
+      "concept id": "FMA52737",
+      "name": "temporal bone",
+      "element file id": "FJ3386"
+    },
+    {
+      "concept id": "FMA52741",
+      "name": "lacrimal bone",
+      "element file id": "FJ3265"
+    },
+    {
+      "concept id": "FMA52741",
+      "name": "lacrimal bone",
+      "element file id": "FJ3371"
+    },
+    {
+      "concept id": "FMA52745",
+      "name": "nasal bone",
+      "element file id": "FJ3272"
+    },
+    {
+      "concept id": "FMA52745",
+      "name": "nasal bone",
+      "element file id": "FJ3378"
+    },
+    {
+      "concept id": "FMA52746",
+      "name": "palatine bone",
+      "element file id": "FJ3273"
+    },
+    {
+      "concept id": "FMA52746",
+      "name": "palatine bone",
+      "element file id": "FJ3379"
+    },
+    {
+      "concept id": "FMA52747",
+      "name": "zygomatic bone",
+      "element file id": "FJ3287"
+    },
+    {
+      "concept id": "FMA52747",
+      "name": "zygomatic bone",
+      "element file id": "FJ3392"
+    },
+    {
+      "concept id": "FMA52892",
+      "name": "right zygomatic bone",
+      "element file id": "FJ3392"
+    },
+    {
+      "concept id": "FMA52893",
+      "name": "left zygomatic bone",
+      "element file id": "FJ3287"
+    }
+  ],
+  "files": [
+    {
+      "id": "FJ3200",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3200.obj",
+      "bytes": 1005988,
+      "sha256": "48583dbbeab8ae243aa4c266b44ca5b26b9c4e1e79976819cfdf5dcb59ec5772"
+    },
+    {
+      "id": "FJ3265",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3265.obj",
+      "bytes": 39999,
+      "sha256": "28320fa6801ecb66f9316b1da0db475d5e3e32468c368946f2af27bd9f5a9528"
+    },
+    {
+      "id": "FJ3269",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3269.obj",
+      "bytes": 384814,
+      "sha256": "ba97a37d471d6db65bca375a6413fd09e69e102017fb8a104d07255212d1b576"
+    },
+    {
+      "id": "FJ3272",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3272.obj",
+      "bytes": 28143,
+      "sha256": "43a73088376ae4179e8edd2f5d296d5c573cd1078379a0e3e8eeb90920ba9dc5"
+    },
+    {
+      "id": "FJ3273",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3273.obj",
+      "bytes": 126157,
+      "sha256": "0524313ac30c3301754fc3ee37853e3d65bb5a2adeae4aee6ec87ac4b9f801d6"
+    },
+    {
+      "id": "FJ3274",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3274.obj",
+      "bytes": 956856,
+      "sha256": "45ab8d9b21c1854c9ea744137560020004e694eba3217a0a3fa0876d02207f65"
+    },
+    {
+      "id": "FJ3281",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3281.obj",
+      "bytes": 341129,
+      "sha256": "0dd858a59e8f4f004871f55411f4048bd6a69e4ec55cf6daa08ae34a5dbd974a"
+    },
+    {
+      "id": "FJ3287",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3287.obj",
+      "bytes": 96708,
+      "sha256": "eb4176b5641daa0f68da7190b1d3e3c26716cdb3b4337b2c8ecd39dfd47618a1"
+    },
+    {
+      "id": "FJ3309",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3309.obj",
+      "bytes": 843673,
+      "sha256": "c0262a08591e48504c8a53302525377e0c4ad1c165456475f3bb80aab6202d44"
+    },
+    {
+      "id": "FJ3371",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3371.obj",
+      "bytes": 44177,
+      "sha256": "f9f3b356cd8fb0f3adb0966c780f4a40cad5752bd52188f8029be202dc1b1028"
+    },
+    {
+      "id": "FJ3375",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3375.obj",
+      "bytes": 388578,
+      "sha256": "99fde288184e5d9ccb08ff5547fc1a693b2ef0d6a12a80e47b711f51bd3f7906"
+    },
+    {
+      "id": "FJ3378",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3378.obj",
+      "bytes": 27681,
+      "sha256": "933e8c8de3b4eaa2a4d784862388cac53da48309a29fd3ae04e9ac10da543c5f"
+    },
+    {
+      "id": "FJ3379",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3379.obj",
+      "bytes": 119249,
+      "sha256": "8f5817a92b519d8e1abf2e987a3987e64206b3d9071df2a8db520f74318462f3"
+    },
+    {
+      "id": "FJ3380",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3380.obj",
+      "bytes": 928866,
+      "sha256": "b6874589f3ddcbeae7153c2d499c23d0083eb18e95d139759529c901384758c8"
+    },
+    {
+      "id": "FJ3386",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3386.obj",
+      "bytes": 349968,
+      "sha256": "b008c86a55b1e7743a56060b4d9cb8f8abcac71d83810f66fc50847181b7fa75"
+    },
+    {
+      "id": "FJ3392",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3392.obj",
+      "bytes": 101099,
+      "sha256": "bda976acce1517ed5349e8a0ad8d71922c148b95bdde18381a5d808f690c3c0f"
+    },
+    {
+      "id": "FJ3394",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3394.obj",
+      "bytes": 573595,
+      "sha256": "127f537eb70e6ad4b036a535550ab7a681ce06dbdc1efda85956d910c54d6285"
+    },
+    {
+      "id": "FJ3395",
+      "archive_member": "isa_BP3D_4.0_obj_99/FJ3395.obj",
+      "bytes": 465969,
+      "sha256": "6eaf47a63ac9ca5f310bf43e136070a684a35c170b4d6e3dbdb8c03c300995e2"
+    }
+  ],
+  "note": "Single reference anatomy; not a statistical population model."
+}

@@ -1,0 +1,21 @@
+craniorecon
+Copyright 2026 The craniorecon authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or is derived from the following third-party data, which remain under their own licenses
+(details in THIRD_PARTY_LICENSES.md):
+
+* MUG500+ (Li, Krall, Trummer, Memon, Pepe, Gsaxner et al., 2021), CC BY 4.0
+  https://doi.org/10.6084/m9.figshare.9616319
+  - models/ssm/ref_A0225/*: a statistical shape model built from 440 MUG500+ skulls (derived data).
+  - examples/demo_cranium_MUG500_A0277.ply: MUG500+ skull A0277, with regions removed to simulate a fragmentary
+    specimen (modified).
+
+* BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  - data/bodyparts3d/skull/*.obj: skull bones (unmodified files), used to label the bones of the shape model.
+
+Osteoware (Smithsonian Institution, National Museum of Natural History) is NOT included. craniorecon reads the
+pathology code tables of a local Osteoware installation and writes CSV files with Osteoware field names; the code
+labels shown by the program come from those tables.

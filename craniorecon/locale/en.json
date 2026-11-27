@@ -1,0 +1,1833 @@
+{
+"exact": {
+"craniu": "cranium",
+"stânga": "left",
+"cel mai proeminent punct median al frunții, între arcadele sprâncenare": "most prominent midline point of the forehead, between the brow ridges",
+"intersecția suturii frontonazale cu planul median": "intersection of the frontonasal suture with the midsagittal plane",
+"intersecția suturilor coronală și sagitală": "intersection of the coronal and sagittal sutures",
+"intersecția suturilor sagitală și lambdoidă": "intersection of the sagittal and lambdoid sutures",
+"punctul median al calotei cel mai depărtat de glabella": "midline point of the vault farthest from glabella",
+"punctul median al marginii posterioare a foramenului magnum": "midline point of the posterior margin of the foramen magnum",
+"punctul median al marginii anterioare a foramenului magnum": "midline point of the anterior margin of the foramen magnum",
+"cel mai jos punct al marginii aperturii nazale, pe linia mediană": "lowest point of the nasal aperture margin, on the midline",
+"punctul alveolar median cel mai anterior, între incisivii centrali superiori": "most anterior midline alveolar point, between the upper central incisors",
+"punctul cel mai lateral al neurocraniului (lățimea maximă)": "most lateral point of the neurocranium (maximum breadth)",
+"punctul cel mai medial al liniei temporale pe frontal (lățimea frontală minimă)": "most medial point of the temporal line on the frontal bone (minimum frontal breadth)",
+"punctul cel mai lateral al arcadei zigomatice": "most lateral point of the zygomatic arch",
+"punctul de pe peretele medial al orbitei unde se întâlnesc frontalul, lacrimalul și maxilarul": "point on the medial orbital wall where frontal, lacrimal and maxilla meet",
+"punctul cel mai lateral al marginii orbitei, pe linia lățimii orbitale": "most lateral point of the orbital margin, on the orbital breadth line",
+"Orbită – margine superioară": "Orbit – upper margin",
+"marginea superioară a orbitei, perpendicular pe lățimea orbitei": "upper margin of the orbit, perpendicular to the orbital breadth",
+"Orbită – margine inferioară": "Orbit – lower margin",
+"marginea inferioară a orbitei, opus punctului superior": "lower margin of the orbit, opposite the upper point",
+"punctul cel mai lateral al marginii aperturii nazale": "most lateral point of the nasal aperture margin",
+"punctul cel mai lateral al crestei alveolare (de obicei la M2)": "most lateral point of the alveolar crest (usually at M2)",
+"lungimea maximă a craniului (g–op)": "maximum cranial length (g–op)",
+"lățimea maximă a craniului (eu–eu)": "maximum cranial breadth (eu–eu)",
+"lățimea bizigomatică (zy–zy)": "bizygomatic breadth (zy–zy)",
+"lățimea frontală minimă (ft–ft)": "minimum frontal breadth (ft–ft)",
+"înălțimea basion–bregma": "basion–bregma height",
+"lungimea bazei craniului (ba–n)": "cranial base length (ba–n)",
+"lungimea basion–prosthion": "basion–prosthion length",
+"înălțimea feței superioare (n–pr)": "upper facial height (n–pr)",
+"înălțimea nazală (n–ns)": "nasal height (n–ns)",
+"lățimea nazală (al–al)": "nasal breadth (al–al)",
+"înălțimea orbitei": "orbital height",
+"lățimea orbitei (d–ec)": "orbital breadth (d–ec)",
+"lățimea maxilo-alveolară (ecm–ecm)": "maxillo-alveolar breadth (ecm–ecm)",
+"coarda frontală (n–b)": "frontal chord (n–b)",
+"arcul frontal (n–b, pe suprafață)": "frontal arc (n–b, on the surface)",
+"coarda parietală (b–l)": "parietal chord (b–l)",
+"arcul parietal (b–l, pe suprafață)": "parietal arc (b–l, on the surface)",
+"coarda occipitală (l–o)": "occipital chord (l–o)",
+"arcul occipital (l–o, pe suprafață)": "occipital arc (l–o, on the surface)",
+"facial superior": "upper facial",
+"Axe invalide pentru cadrul anatomic": "Invalid axes for the anatomical frame",
+"QWidget { font-size: 10pt; }": "QWidget { font-size: 10pt; }",
+"QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }": "QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }",
+"QTabWidget::pane { border: none; }": "QTabWidget::pane { border: none; }",
+"QPlainTextEdit { font-family: Consolas, monospace; font-size: 9pt; }": "QPlainTextEdit { font-family: Consolas, monospace; font-size: 9pt; }",
+": cuspizi în contact (": ": cusps in contact (",
+"Referința activă:": "Active reference:",
+". Toate craniile bibliotecii se aduc în corespondență pe forma referinței, deci": ". All library skulls are brought into correspondence on the reference shape, so",
+"ce lipsește din referință, modelul nu poate reconstrui": "what the reference lacks, the model can never reconstruct",
+"(ex.: o arcadă zigomatică ruptă în CT), iar ce are în plus (mandibulă, vertebre) modelul prezice și el. Alege un craniu fără probleme; verifică-l vizual (clic pe rând). Modelul se construiește o singură dată pe referință (~45 min, în fundal) și apoi se reutilizează pentru orice specimen.": "(e.g. a zygomatic arch broken in the CT), and what it has in excess (mandible, vertebrae) the model predicts as well. Choose a skull without problems; check it visually (click a row). The model is built once per reference (~45 min, in the background) and then reused for any specimen.",
+"Model statistic: referința": "Statistical model: reference",
+"Fișiere: craniu =": "Files: cranium =",
+"mandibulă =": "mandible =",
+"luminoasă": "light",
+"întunecată": "dark",
+"închidere (rotație în condil)": "closing (rotation about the condyle)",
+"ruliu: stânga jos (+) / dreapta jos (−)": "roll: left down (+) / right down (−)",
+"anterior (+) / posterior (−)": "anterior (+) / posterior (−)",
+"sus (+) / jos (−)": "up (+) / down (−)",
+"dreapta (+) / stânga (−)": "right (+) / left (−)",
+"nealiniat sau necunoscut: aliniază automat (recomandat)": "not aligned or unknown: align automatically (recommended)",
+"deja aliniat anatomic, LPS: x = stânga, y = posterior, z = sus (ca CRANIU-ALINIAT.PLY)": "already anatomically aligned, LPS: x = left, y = posterior, z = up (like CRANIU-ALINIAT.PLY)",
+"deja aliniat anatomic, RAS: x = dreapta, y = anterior, z = sus": "already anatomically aligned, RAS: x = right, y = anterior, z = up",
+"Craniu": "Cranium",
+"Mandibulă": "Mandible",
+"Mod clic-dreapta": "Right-click mode",
+"Doar navigare": "Navigation only",
+"Plasează marker": "Place marker",
+"Zonă de excludere": "Exclusion zone",
+"Plan de simetrie": "Symmetry plane",
+"regularizare spre planul inițial": "regularise towards the initial plane",
+"Calculează planul din markeri": "Compute the plane from markers",
+"Resetează planul": "Reset the plane",
+"plan inițial": "initial plane",
+"arată planul": "show the plane",
+"arată imaginea în oglindă (albastru)": "show the mirror image (blue)",
+"Zone de excludere (os oglindit NU se adaugă aici)": "Exclusion zones (mirrored bone is NOT added here)",
+"Șterge zona": "Delete zone",
+"Șterge toate": "Delete all",
+"os oglindit mai aproape de atât de osul original e considerat asimetrie, nu lipsă": "mirrored bone closer than this to the original bone counts as asymmetry, not as missing",
+"filtru radial: respinge os oglindit dacă există os original pe aceeași rază (0 = oprit)": "radial filter: reject mirrored bone if there is original bone on the same ray (0 = off)",
+"închide fante până la 2× această valoare între osul original și cel adăugat, lângă planul median (0 = oprit)": "close gaps up to 2× this value between the original and the added bone, near the midsagittal plane (0 = off)",
+"▶ Rulează oglindirea": "▶ Run the mirroring",
+"arată rezultatul (bej = original, albastru = adăugat)": "show the result (beige = original, blue = added)",
+"Salvează markeri": "Save markers",
+"JSON (*.json)": "JSON (*.json)",
+"Încarcă markeri": "Load markers",
+"Ajustare manuală (în cadrul craniului)": "Manual adjustment (in the cranial frame)",
+"Aplică ajustarea": "Apply the adjustment",
+"mandibula aliniată cu planul craniului": "mandible aligned with the cranial plane",
+"închidere automată": "automatic closing",
+"închidere automată (~3 min)…": "automatic closing (~3 min)…",
+"ajustare manuală mandibulă": "manual mandible adjustment",
+"poziția mandibulei resetată": "mandible position reset",
+"evaluare ocluzie…": "evaluating the occlusion…",
+"Referința modelului statistic de formă": "Reference of the statistical shape model",
+"doar fără probleme": "only without problems",
+"Evaluează biblioteca (~3 min)": "Evaluate the library (~3 min)",
+"Folosește referința selectată": "Use the selected reference",
+"Construiește modelul (~45 min, în fundal)": "Build the model (~45 min, in the background)",
+"evaluarea craniilor ca referință (~3 min)…": "evaluating the skulls as references (~3 min)…",
+"Referința modelului…": "Model reference…",
+"1. Clasează biblioteca": "1. Rank the library",
+"Încarcă clasamentul anterior": "Load the previous ranking",
+"Formă = potrivirea înainte de deformare (asemănarea reală de formă, criteriul principal); După def. = potrivirea după deformare; Deformare = cât a trebuit deformat șablonul": "Shape = fit before deformation (the real shape similarity, the main criterion); After def. = fit after deformation; Deformation = how much the template had to be deformed",
+"Bifează primele K": "Check the first K",
+"fracțiunea minimă de șabloane care trebuie să aibă os într-un voxel": "minimum fraction of templates that must have bone in a voxel",
+"Sursa geometriei.": "Source of the geometry.",
+"Model statistic: forma cea mai probabilă dintre variațiile reale ale celor ~450 de cranii, potrivită doar pe osul tău; nu cere clasarea; incertitudinea = eroarea așteptată din validare.": "Statistical model: the most probable shape among the real variations of the ~450 skulls, fitted only to your bone; needs no ranking; uncertainty = expected error from the validation.",
+"Medoid/selectat: un singur șablon deformat liber (CPD); votul poate pierde oasele subțiri. Pentru șabloane, incertitudinea vine din toate șabloanele bifate.": "Medoid/selected: a single freely deformed template (CPD); the vote can lose thin bones. For templates, the uncertainty comes from all checked templates.",
+"punte pe linia mediană a calotei: închide fante până la 2× valoarea": "bridge on the vault midline: closes gaps up to 2× the value",
+"Șterge zonele": "Delete the zones",
+"arată rezultatul (verde = din șabloane)": "show the result (green = from templates)",
+"hartă de incertitudine": "uncertainty map",
+"previzualizare șablon": "template preview",
+"model statistic: completează integral – tot craniul, și lângă mandibulă (recomandat)": "statistical model: complete integrally – the whole cranium, also next to the mandible (recommended)",
+"Mandibula față de craniul completat": "Mandible against the completed cranium",
+"hartă de conflicte pe mandibulă": "conflict map on the mandible",
+"intră în os peste marja de eroare": "enters the bone beyond the error margin",
+"intră în os, în marja de eroare": "enters the bone, within the error margin",
+"contact (": "contact (",
+"1 mm)": "1 mm)",
+"Aplică și reevaluează": "Apply and re-evaluate",
+"Reevaluează": "Re-evaluate",
+"clasare bibliotecă (~5–10 min)…": "ranking the library (~5–10 min)…",
+"zonă de excludere (completare)": "exclusion zone (completion)",
+"zone de excludere șterse (completare)": "exclusion zones deleted (completion)",
+"completare cu modelul statistic de formă (~2–3 min)…": "completion with the statistical shape model (~2–3 min)…",
+"ajustare mandibulă (completare)": "mandible adjustment (completion)",
+"hartă de conflicte mandibulă – craniu completat…": "conflict map mandible – completed cranium…",
+"Notă": "Note",
+"Pensulă": "Brush",
+"Radieră": "Eraser",
+"Linie pe sutură": "Line on suture",
+"arată segmentele": "show the segments",
+"Oasele din atlasul BodyParts3D, potrivit pe modelul statistic și pe specimen. Înlocuiește segmentele existente ale piesei (se poate anula).": "Bones from the BodyParts3D atlas, fitted to the statistical model and to the specimen. Replaces the existing segments of the part (can be undone).",
+"Tot osul = un segment": "Whole bone = one segment",
+"Unealta (clic-dreapta pe os)": "Tool (right-click on the bone)",
+"lasou: doar suprafața vizibilă": "lasso: visible surface only",
+"tot osul = un segment": "whole bone = one segment",
+"segmentare automată": "automatic segmentation",
+"segmentare automată a oaselor (atlas pe modelul statistic, ~1 min)…": "automatic bone segmentation (atlas on the statistical model, ~1 min)…",
+"candidați numerotați": "numbered candidates",
+"Inventar (coduri Osteoware: 1 > 75%, 2 = 25–75%, 3 < 25%, 0 absent)": "Inventory (Osteoware codes: 1 > 75%, 2 = 25–75%, 3 < 25%, 0 absent)",
+"Păstrat = cât din os acoperă scanarea; „seg.” = calculat din segmentele tale (pasul Segmente), altfel din atlas": "Preserved = how much of the bone the scan covers; „seg.” = computed from your segments (Segments step), otherwise from the atlas",
+"↻ Inventar din segmente": "↻ Inventory from segments",
+"recalculează inventarul din segmentele de tip os (rapid)": "recompute the inventory from the bone segments (fast)",
+"dentiție: dinți prezenți / pierduți antemortem / postmortem…": "dentition: teeth present / lost antemortem / postmortem…",
+"Patologii – candidați semnalați automat": "Pathology – automatically flagged candidates",
+"Selectează un candidat: camera se duce la el.": "Select a candidate: the camera goes to it.",
+"observația ta (aspect, margini, vindecare…)": "your observation (aspect, margins, healing…)",
+"Cod Osteoware": "Osteoware code",
+"Următorul ▸": "Next ▸",
+"Craniometrie (landmark-uri și măsurători de bază)": "Craniometry (landmarks and basic measurements)",
+"clic-dreapta pe craniu plasează landmark-ul selectat": "right-click on the cranium places the selected landmark",
+"Selectează un rând, apoi clic-dreapta pe reper; selecția trece la următorul neplasat": "Select a row, then right-click on the landmark; the selection moves to the next unplaced one",
+"Intemperizare (Behrensmeyer)": "Weathering (Behrensmeyer)",
+"Culoarea osului": "Bone colour",
+"comentarii tafonomie": "taphonomy comments",
+"💾 Salvează evaluarea": "💾 Save the assessment",
+"deschide folderul raportului": "open the report folder",
+"analiză antropologică pe osul original (~2 min)…": "anthropological analysis on the original bone (~2 min)…",
+"export raport (randări)…": "exporting the report (renderings)…",
+"raport exportat": "report exported",
+"Reconstrucție și analiză craniană. Începe cu un craniu: fișierul de suprafață al specimenului (.ply, .obj, .stl), în orice orientare și unitate (mm, cm sau m – se detectează). Un fișier nealiniat se orientează automat după modelul statistic; verifică apoi orientarea și reglează planul cu markerii.": "Cranial reconstruction and analysis. Start with a cranium: the specimen's surface file (.ply, .obj, .stl), in any orientation and unit (mm, cm or m – detected). An unaligned file is oriented automatically on the statistical model; then check the orientation and adjust the plane with the markers.",
+"Specimen nou": "New specimen",
+"craniul (obligatoriu)": "cranium (required)",
+"mandibula (opțional)": "mandible (optional)",
+"📂 Deschide o sesiune salvată…": "📂 Open a saved session…",
+"Completează câmpurile": "Fill in the fields",
+"copiază fișierele în formularul de sus": "copy the files into the form above",
+"Scoate din listă": "Remove from the list",
+"↩ Înapoi la specimenul deschis": "↩ Back to the open specimen",
+"Alege fișierul": "Choose the file",
+"Mesh-uri (*.ply *.obj *.stl *.off);;Toate fișierele (*)": "Meshes (*.ply *.obj *.stl *.off);;All files (*)",
+"Stânga": "Left",
+"craniorecon – reconstrucție și analiză craniană": "craniorecon – cranial reconstruction and analysis",
+"niciun specimen deschis": "no specimen open",
+"Fișiere și vederi": "Files and views",
+"📥 Craniu…": "📥 Cranium…",
+"Importă craniul din alt fișier": "Import the cranium from another file",
+"📥 Mandibulă…": "📥 Mandible…",
+"Importă mandibula din alt fișier": "Import the mandible from another file",
+"📂 Sesiune…": "📂 Session…",
+"Încarcă o sesiune salvată": "Load a saved session",
+"💾 Salvează": "💾 Save",
+"Salvează tot în results/03_gui": "Save everything to results/03_gui",
+"↶ Anulează": "↶ Undo",
+"Anulează ultima modificare": "Undo the last change",
+"↷ Refă": "↷ Redo",
+"Refă": "Redo",
+"⤢ Încadrează": "⤢ Fit",
+"Încadrează tot": "Fit everything",
+"🌓 Temă": "🌓 Theme",
+"Temă luminoasă / întunecată": "Light / dark theme",
+"⌨ Scurtături": "⌨ Shortcuts",
+"Lista scurtăturilor de tastatură": "List of keyboard shortcuts",
+"Afișare și mutare": "Display and moving",
+"mandibulă": "mandible",
+"etichete markeri": "marker labels",
+"cât de transparent e osul marcat „transparent”": "how transparent the bone marked „transparent” is",
+"✋ Mută cu mouse-ul": "✋ Move with the mouse",
+"Activ: clic-stânga + trage mută osul ales (rotirea camerei e oprită; rotița = zoom). Esc iese din mod. (Ctrl+M)": "Active: left-click + drag moves the chosen bone (camera rotation is off; wheel = zoom). Esc leaves the mode. (Ctrl+M)",
+"📜 Jurnal": "📜 Log",
+"arată / ascunde jurnalul (Ctrl+J)": "show / hide the log (Ctrl+J)",
+"se încarcă datele…": "loading the data…",
+"⏹ Oprește": "⏹ Stop",
+"Oprește operația în curs (se oprește la următorul pas sigur)": "Stop the running operation (it stops at the next safe step)",
+"Scurtături": "Shortcuts",
+"Markeri, plan de simetrie și oglindirea craniului": "Markers, symmetry plane and mirroring of the cranium",
+"Markeri, plan de simetrie și oglindirea mandibulei": "Markers, symmetry plane and mirroring of the mandible",
+"Poziția mandibulei: aliniere, închidere, ajustare": "Mandible position: alignment, closing, adjustment",
+"Zonele care lipsesc pe ambele părți (model statistic)": "Regions missing on both sides (statistical model)",
+"Oase pe suturi, leziuni, deteriorări: pensulă, lasou, linie + umplere": "Bones along the sutures, lesions, damage: brush, lasso, line + fill",
+"Inventar, patologii, tafonomie și raportul antropologic": "Inventory, pathology, taphonomy and the anthropological report",
+"leziune test": "test lesion",
+"deteriorare test": "test damage",
+"SEGMENTE IN RAPORT": "SEGMENTS IN REPORT",
+"SELFTEST OK": "SELFTEST OK",
+"autotest gata": "self-test done",
+"Orientarea fișierului": "File orientation",
+"mutare cu mouse-ul": "move with the mouse",
+"Folder cu sesiune salvată": "Folder with a saved session",
+"detalii ▾": "details ▾",
+"Plasează markerii pe repere, calculează": "Place the markers on the landmarks, compute the",
+"planul de simetrie": "symmetry plane",
+", apoi": ", then",
+"Sugerează automat": "Suggest automatically",
+"pune markeri pe profilul planului curent (doar punct de plecare).": "places markers on the profile of the current plane (a starting point only).",
+"2) Selectează un marker în tabel, alege modul": "2) Select a marker in the table, choose the mode",
+"și dă": "and",
+"pe reperul anatomic real. Debifează markerii nesiguri.": "on the real anatomical landmark. Uncheck uncertain markers.",
+"Calculează planul": "Compute the plane",
+", verifică imaginea în oglindă (albastru), adaugă": ", check the mirror image (blue), add",
+"zone de excludere": "exclusion zones",
+"unde oglinda ar dubla os existent (ex. dinți), apoi": "where the mirror would duplicate existing bone (e.g. teeth), then",
+"Rulează oglindirea": "Run the mirroring",
+"Orice modificare de markeri, plan sau zone se poate anula cu": "Any change of markers, plane or zones can be undone with",
+"Sursă": "Source",
+"Rezid. mm": "Resid. mm",
+"Șterge poziția": "Clear position",
+"Încarcă markeri…": "Load markers…",
+"Salvează markeri…": "Save markers…",
+"rază:": "radius:",
+"prag lipsă:": "missing threshold:",
+"filtru radial:": "radial filter:",
+"voxel (mm):": "voxel (mm):",
+"punte linie mediană:": "midline bridge:",
+"Selectează întâi un marker în tabel.": "Select a marker in the table first.",
+"Aliniază mandibula cu craniul, închide automat până la contactul dinților, apoi ajustează fin.": "Align the mandible with the cranium, close automatically until the teeth touch, then fine-tune.",
+"Recomandat: oglindește întâi craniul și mandibula (pașii 1–2).": "Recommended: mirror the cranium and the mandible first (steps 1–2).",
+"Aliniază planul mandibulei cu planul craniului (fixează poziția laterală, ruliul, girația).": "Align the mandible's plane with the cranial plane (fixes the lateral position, roll, yaw).",
+"Închidere automată: rotație în jurul condilului + retragerea condilului, până la contactul dinților.": "Automatic closing: rotation about the condyle + condyle retraction, until the teeth touch.",
+"Ajustează manual (sau cu ✋ Mută cu mouse-ul) și urmărește valorile de contact/penetrare. Fiecare mutare se poate anula cu": "Adjust manually (or with ✋ Move with the mouse) and watch the contact/penetration values. Every move can be undone with",
+"1. Aliniază planul mandibulei cu planul craniului": "1. Align the mandible's plane with the cranial plane",
+"2. Închidere automată (ocluzie)": "2. Automatic closing (occlusion)",
+"Evaluează ocluzia": "Evaluate the occlusion",
+"Resetează poziția mandibulei (din fișier)": "Reset the mandible position (from the file)",
+"Potrivire mm": "Fit mm",
+"Arcadă st. mm": "Left arch mm",
+"Arcadă dr. mm": "Right arch mm",
+"Biblioteca nu e evaluată încă: apasă „Evaluează biblioteca”.": "The library is not evaluated yet: press „Evaluate the library”.",
+"Previzualizare poziționată pe specimenul proiectului (aproximativ pentru specimenul deschis).": "Preview positioned on the project's specimen (approximate for the open specimen).",
+"Completează zonele care lipsesc pe": "Complete the regions missing on",
+"părți cu modelul statistic de formă: apasă": "sides with the statistical shape model: press",
+"▶ Completează": "▶ Complete",
+"(~2–3 min).": "(~2–3 min).",
+"Arcade zigomatice, temporale, orbite, bază – din craniile MUG500+, potrivite pe osul tău existent (original + oglindit).": "Zygomatic arches, temporals, orbits, base – from the MUG500+ skulls, fitted to your existing bone (original + mirrored).",
+"Alternativ, din șabloane:": "Alternatively, from templates:",
+"1. Clasează biblioteca (~5–10 min); 2. verifică șabloanele (clic pe rând = previzualizare verde) și bifează-le; 3. alege geometria și completează.": "1. Rank the library (~5–10 min); 2. check the templates (click a row = green preview) and tick them; 3. choose the geometry and complete.",
+"Corectează cu zone de excludere (clic-dreapta). Harta de conflicte arată unde mandibula intră în craniul completat.": "Correct with exclusion zones (right-click). The conflict map shows where the mandible enters the completed cranium.",
+"Șablon": "Template",
+"Formă mm": "Shape mm",
+"După def. mm": "After def. mm",
+"Deformare mm": "Deformation mm",
+"Scară": "Scale",
+"Înclinare °": "Tilt °",
+"model statistic de formă (toată biblioteca) – recomandat": "statistical shape model (whole library) – recommended",
+"șablonul central (medoid) dintre cele bifate": "central template (medoid) of the checked ones",
+"șablonul selectat în tabel": "template selected in the table",
+"vot majoritar al celor bifate": "majority vote of the checked ones",
+"voxel mm:": "voxel mm:",
+"punte calotă:": "vault bridge:",
+"Debifat: os nou doar până la 30 mm de osul existent și la ≥ 3–12 mm de mandibulă.": "Unchecked: new bone only up to 30 mm from the existing bone and ≥ 3–12 mm from the mandible.",
+"O construcție de model rulează deja.": "A model build is already running.",
+"Atenție: craniul nu e oglindit; se folosește osul original (încarcă sesiunea 04 sau rulează oglindirea).": "Warning: the cranium is not mirrored; the original bone is used (load session 04 or run the mirroring).",
+"Nu există un clasament salvat pentru specimenul deschis: apasă „1. Clasează biblioteca”.": "There is no saved ranking for the open specimen: press „1. Rank the library”.",
+"Clasează biblioteca și bifează cel puțin un șablon.": "Rank the library and check at least one template.",
+"Clasamentul încărcat e al altui specimen: clasează biblioteca pentru specimenul deschis.": "The loaded ranking belongs to another specimen: rank the library for the open specimen.",
+"Atenție: craniul nu e oglindit; se folosește osul original (rulează oglindirea în pasul 1).": "Warning: the cranium is not mirrored; the original bone is used (run the mirroring in step 1).",
+"eroare așteptată din validare (p95 pe regiune)": "expected error from the validation (p95 per region)",
+"abatere posterioară a modelului": "model posterior deviation",
+"Specimenul nu are mandibulă: harta de conflicte nu se poate calcula.": "The specimen has no mandible: the conflict map cannot be computed.",
+"Completează întâi craniul (▶ Completează); harta se calculează față de craniul completat.": "Complete the cranium first (▶ Complete); the map is computed against the completed cranium.",
+"conflicte mandibulă:": "mandible conflicts:",
+"Nu există încă un rezultat de completare.": "There is no completion result yet.",
+"Segment": "Segment",
+"Segment nou": "New segment",
+"Împarte suprafața în": "Divide the surface into",
+"(pe suturi) sau": "(along the sutures) or",
+"(leziuni, deteriorări). Pornește de la segmentarea automată și corectează: alege un segment în tabel, o unealtă, apoi": "(lesions, damage). Start from the automatic segmentation and correct it: choose a segment in the table, a tool, then",
+"pe os.": "on the bone.",
+"Pensulă / Radieră": "Brush / Eraser",
+": clic-dreapta + trage; raza se reglează.": ": right-click + drag; the radius is adjustable.",
+": clic-dreapta + trage un contur pe ecran; se iau fețele din contur (implicit doar cele vizibile).": ": right-click + drag an outline on the screen; the faces inside are taken (by default only the visible ones).",
+": clic-dreapta pe puncte succesive de-a lungul suturii; între ele se trasează drumul cel mai scurt pe os.": ": right-click on successive points along the suture; the shortest path on the bone is drawn between them.",
+"Închide": "Close",
+"unește ultimul punct cu primul;": "joins the last point to the first;",
+"Linie nouă": "New line",
+"începe alta.": "starts another one.",
+": clic-dreapta într-o regiune: se colorează tot ce e legat de punct, are aceeași etichetă și nu trece peste linii – așa împarți un segment pe o sutură (ex. parietal / occipital pe lambdoidă).": ": right-click inside a region: everything connected to the point, with the same label and not crossing the lines, is coloured – this is how you split a segment along a suture (e.g. parietal / occipital along the lambdoid).",
+"Clic-stânga rotește în continuare imaginea. Totul se anulează cu": "Left-click still rotates the view. Everything can be undone with",
+"▶ Segmentare automată a oaselor (~1 min)": "▶ Automatic bone segmentation (~1 min)",
+"Os / latura": "Bone / side",
+"Arie cm²": "Area cm²",
+"+ Segment…": "+ Segment…",
+"Editează…": "Edit…",
+"Golește": "Empty",
+"Șterge": "Delete",
+"rază pensulă:": "brush radius:",
+"Închide linia": "Close the line",
+"↶ ultimul punct": "↶ last point",
+"Șterge liniile": "Delete the lines",
+"Niciun segment: pornește cu segmentarea automată sau „+ Segment…”.": "No segments: start with the automatic segmentation or „+ Segment…”.",
+"segment nou": "new segment",
+"segment modificat": "segment changed",
+"segment golit": "segment emptied",
+"segment șters": "segment deleted",
+"craniu (tot)": "cranium (whole)",
+"Segmentarea automată e pentru craniu; pentru mandibulă folosește „Tot osul = un segment”.": "The automatic segmentation is for the cranium; for the mandible use „Whole bone = one segment”.",
+"Alege întâi un segment în tabel (sau creează unul cu „+ Segment…”).": "Choose a segment in the table first (or create one with „+ Segment…”).",
+"Inventarul, patologiile și tafonomia,": "Inventory, pathology and taphonomy,",
+"doar pe osul original": "on the original bone only",
+". Programul semnalează, tu decizi: confirmi sau respingi fiecare candidat, ajustezi codurile, apoi exporți raportul.": ". The program flags, you decide: confirm or reject each candidate, adjust the codes, then export the report.",
+"Analiza automată": "Automatic analysis",
+"(~2 min): oasele se identifică prin atlasul BodyParts3D potrivit pe modelul statistic; inventarul = cât din fiecare os acoperă scanarea; pe calotă se caută depresiuni, elevații, zone rugoase, îngroșări și marginile de fractură (lungime, grosime, unghi, rugozitate).": "(~2 min): the bones are identified with the BodyParts3D atlas fitted to the statistical model; inventory = how much of each bone the scan covers; on the vault it looks for depressions, elevations, rough areas, thickenings and fracture margins (length, thickness, angle, roughness).",
+"scanarea nu are culoare, deci colorațiile, arderea și colorația marginilor (criteriul principal peri- vs postmortem) le evaluezi tu pe os. Candidații sunt semnalări, nu diagnostice.": "the scan has no colour, so staining, burning and the colour of the margins (the main peri- vs postmortem criterion) are assessed by you on the bone. Candidates are flags, not diagnoses.",
+"– raport.html, raport.pdf și CSV-uri cu numele de câmp Osteoware (se introduc manual în Osteoware).": "– raport.html, raport.pdf and CSV files with the Osteoware field names (entered manually into Osteoware).",
+"Cod specimen": "Specimen code",
+"ex. M12-C3": "e.g. M12-C3",
+"ex. A": "e.g. A",
+"Observator (inițiale)": "Observer (initials)",
+"Sit / context": "Site / context",
+"ex. necropola …, mormântul …": "e.g. cemetery …, grave …",
+"estimarea ta": "your estimate",
+"Vârstă": "Age",
+"Observații": "Observations",
+"▶ Analizează osul original (~2 min)": "▶ Analyse the original bone (~2 min)",
+"Hartă pe craniu:": "Map on the cranium:",
+"Păstrat": "Preserved",
+"✓ Confirmă": "✓ Confirm",
+"✕ Respinge": "✕ Reject",
+"Sugerează (g, op, eu, zy)": "Suggest (g, op, eu, zy)",
+"propuneri automate pe suprafața de măsurare – verifică-le": "automatic proposals on the measuring surface – check them",
+"Preia din markerii planului": "Take from the plane markers",
+"g, n, b, l, op, pr din pasul 1": "g, n, b, l, op, pr from step 1",
+"Măsurătoare": "Measurement",
+"Bone weathering": "Bone weathering",
+"Bone color": "Bone color",
+"📄 Exportă raportul (HTML + PDF + CSV)": "📄 Export the report (HTML + PDF + CSV)",
+"craniul completat (pasul 4)": "the completed cranium (step 4)",
+"craniul deschis": "the open cranium",
+"Suprafața de măsurare: craniul completat (pasul 4), dacă există, altfel craniul deschis.": "Measuring surface: the completed cranium (step 4) if there is one, otherwise the open cranium.",
+"Selectează întâi un landmark în tabel.": "Select a landmark in the table first.",
+"mediană": "midline",
+"Rulează întâi analiza (▶ Analizează osul original).": "Run the analysis first (▶ Analyse the original bone).",
+"▶ Deschide specimenul": "▶ Open the specimen",
+"fără mandibulă": "without mandible",
+"Alege fișierul craniului.": "Choose the cranium file.",
+"Fișierul mandibulei nu există.": "The mandible file does not exist.",
+"Niciun specimen deschis.": "No specimen open.",
+"Alege craniul în panoul din dreapta.": "Choose the cranium in the panel on the right.",
+"O operație rulează deja; așteaptă să se termine.": "An operation is already running; wait for it to finish.",
+"(~1 min)…": "(~1 min)…",
+"transparență": "transparency",
+"doar stânga–dreapta": "left–right only",
+"doar sus–jos": "up–down only",
+"doar anterior–posterior": "anterior–posterior only",
+"liber (în planul ecranului)": "free (in the screen plane)",
+"Ctrl+1 … Ctrl+6": "Ctrl+1 … Ctrl+6",
+"vederi: anterior, dreapta, stânga, superior, inferior, posterior": "views: anterior, right, left, superior, inferior, posterior",
+"încadrează tot": "fit everything",
+"Alt+1 … Alt+6": "Alt+1 … Alt+6",
+"pașii 1–6": "steps 1–6",
+"Ctrl+Z / Ctrl+Y": "Ctrl+Z / Ctrl+Y",
+"anulează / refă (markeri, plane, zone, poziția mandibulei)": "undo / redo (markers, planes, zones, mandible position)",
+"Ctrl+T / Ctrl+Shift+T": "Ctrl+T / Ctrl+Shift+T",
+"craniu / mandibulă transparent": "cranium / mandible transparent",
+"Ctrl+M, Esc": "Ctrl+M, Esc",
+"mută cu mouse-ul / ieși din mod": "move with the mouse / leave the mode",
+"Ctrl+I / Ctrl+Shift+I": "Ctrl+I / Ctrl+Shift+I",
+"importă craniu / mandibulă": "import cranium / mandible",
+"Ctrl+O / Ctrl+S": "Ctrl+O / Ctrl+S",
+"încarcă sesiune / salvează tot": "load session / save everything",
+"temă luminoasă / întunecată": "light / dark theme",
+"clic-stânga + trage": "left-click + drag",
+"rotește (sau mută osul, în modul ✋)": "rotate (or move the bone, in ✋ mode)",
+"Shift + clic-stânga": "Shift + left-click",
+"deplasează imaginea": "pan the view",
+"rotița": "wheel",
+"clic-dreapta pe os": "right-click on the bone",
+"acțiunea modului curent (marker, zonă de excludere)": "action of the current mode (marker, exclusion zone)",
+"eroare – detalii în jurnal": "error – details in the log",
+"operație oprită de utilizator": "operation stopped by the user",
+"se oprește…": "stopping…",
+"Nimic de anulat": "Nothing to undo",
+"Nimic de refăcut": "Nothing to redo",
+"Oglindirea mandibulei": "Mirroring of the mandible",
+". Cadru de lucru: RAS (x = dreapta, y = anterior, z = superior).": ". Working frame: RAS (x = right, y = anterior, z = superior).",
+"FARA ANALIZA": "NO ANALYSIS",
+"leziune (segment)": "lesion (segment)",
+"Zone deteriorate": "Damaged zones",
+"parietal stâng": "left parietal",
+"pensulă": "brush",
+"zonă test": "test zone",
+"cm² (cercul de 18 mm: ~10 cm²)": "cm² (18 mm circle: ~10 cm²)",
+"lasou test": "test lasso",
+"ANULARE lasou ->": "UNDO lasso ->",
+"segmente, etichete identice:": "segments, identical labels:",
+"CRANIU SINGUR": "CRANIUM ONLY",
+"MANDIBULA ADAUGATA": "MANDIBLE ADDED",
+"mutare activă:": "move active:",
+"SURSE SALVATE": "SAVED SOURCES",
+"📥 Importă mandibula…": "📥 Import the mandible…",
+"mandibula fata de craniu (dr, ant, sus):": "mandible relative to cranium (r, ant, up):",
+"afișate; selectat": "shown; selected",
+"aceleași coordonate ca specimenul deschis (același scanner / export)": "the same coordinates as the open specimen (same scanner / export)",
+"Deschide întâi un craniu (mandibula se poate alege în același formular).": "Open a cranium first (the mandible can be chosen in the same form).",
+"clic-stânga + trage pe ecran": "left-click + drag on the screen",
+"Folderul sesiunii (se salvează aici de acum)": "Session folder (saved here from now on)",
+"Fișierul conține markeri pentru altă structură.": "The file contains markers for another structure.",
+"– se folosește osul original (ocluzia se evaluează pe dentiția incompletă).": "– the original bone is used (the occlusion is evaluated on the incomplete dentition).",
+"Tot ce lipsește, oricât de departe de osul existent (ex. calota întreagă), independent de poziția mandibulei, deci conflictele cu mandibula devin vizibile. Zonele îndepărtate au incertitudine mare (harta de incertitudine).": "Everything that is missing, however far from the existing bone (e.g. the whole vault), independent of the mandible position, so conflicts with the mandible become visible. Distant regions have a large uncertainty (uncertainty map).",
+"modelul nu e construit": "the model is not built",
+"Selectează un rând în tabel (șablonul folosit pentru geometrie).": "Select a row in the table (the template used for the geometry).",
+"(probabil un defect al referinței; alege altă referință din „Referința modelului…”).": "(probably a defect of the reference; choose another reference in „Model reference…”).",
+"— (median / nepereche)": "— (midline / unpaired)",
+"segment": "segment",
+"pensulă: clic-dreapta + trage": "brush: right-click + drag",
+"radieră: clic-dreapta + trage": "eraser: right-click + drag",
+"lasou: clic-dreapta + trage conturul": "lasso: right-click + drag the outline",
+"linie: clic-dreapta pe puncte": "line: right-click on points",
+"umple: clic-dreapta în regiune": "fill: right-click inside the region",
+"Nu există segmente pe această piesă: creează unul cu „+ Segment…” sau segmentarea automată.": "There are no segments on this part: create one with „+ Segment…” or the automatic segmentation.",
+"din reconstrucție": "from the reconstruction",
+"— (lipsesc măsurătorile)": "— (measurements missing)",
+"eroare la export": "export error",
+"EXPORT SEGMENTE": "EXPORT SEGMENTS",
+"autotest: sesiune": "self-test: session",
+"Un specimen nou": "A new specimen",
+"O versiune a craniului deschis (ex. completat)": "A version of the open cranium (e.g. completed)",
+"Renunță": "Cancel",
+"Sesiunea nu spune din ce fișiere a fost făcută (lipsește sesiune.json). Deschide întâi craniul, apoi sesiunea.": "The session does not say which files it was made from (sesiune.json is missing). Open the cranium first, then the session.",
+"Încărcat:": "Loaded:",
+"~3–5 min": "~3–5 min",
+"Atenție: nu există încă rezultat oglindit pentru": "Warning: there is no mirrored result yet for",
+"ATENȚIE: modelul are os doar pe o parte în:": "WARNING: the model has bone on one side only in:",
+"niciunul nou": "none new",
+"(fără mandibulă)": "(without mandible)",
+". Mandibula e afișată exact unde o pune fișierul.": ". The mandible is shown exactly where the file puts it.",
+"din sesiune": "from session",
+"ascunde ▴": "hide ▴",
+", cu culori": ", with colours",
+"cel mai proeminent punct median al frunții, deasupra suturii frontonazale": "most prominent midline point of the forehead, above the frontonasal suture",
+"punctul median cel mai posterior al calotei": "most posterior midline point of the vault",
+"protuberanța occipitală externă": "external occipital protuberance",
+"Spina nazală anterioară": "Anterior nasal spine",
+"vârful spinei nazale anterioare": "tip of the anterior nasal spine",
+"punctul alveolar median între incisivii centrali superiori": "midline alveolar point between the upper central incisors",
+"Foramen incisiv": "Incisive foramen",
+"foramenul incisiv (palatal), pe linia mediană": "incisive (palatal) foramen, on the midline",
+"Staphylion / spina nazală post.": "Staphylion / posterior nasal spine",
+"punctul median posterior al palatului dur": "posterior midline point of the hard palate",
+"cel mai jos punct al marginii infraorbitare": "lowest point of the infraorbital margin",
+"Frontomalare temporale": "Frontomalare temporale",
+"cel mai lateral punct al suturii frontozigomatice": "most lateral point of the frontozygomatic suture",
+"punctul cel mai lateral al crestei alveolare (la M2)": "most lateral point of the alveolar crest (at M2)",
+"Cuspid mezio-vestibular M1 sup.": "Mesiobuccal cusp of upper M1",
+"vârful cuspidului mezio-vestibular al primului molar superior": "tip of the mesiobuccal cusp of the first upper molar",
+"creasta alveolară mediană între incisivii centrali inferiori": "midline alveolar crest between the lower central incisors",
+"punctul cel mai anterior al bărbiei pe linia mediană": "most anterior point of the chin on the midline",
+"punctul median antero-inferior al simfizei": "antero-inferior midline point of the symphysis",
+"cel mai jos punct al simfizei": "lowest point of the symphysis",
+"Spina mentalis (tuberculi genieni)": "Mental spine (genial tubercles)",
+"pe fața linguală a simfizei, pe linia mediană": "on the lingual face of the symphysis, on the midline",
+"Foramen mentonier": "Mental foramen",
+"centrul foramenului mentonier": "centre of the mental foramen",
+"Cuspid mezio-vestibular M1 inf.": "Mesiobuccal cusp of lower M1",
+"vârful cuspidului mezio-vestibular al primului molar inferior": "tip of the mesiobuccal cusp of the first lower molar",
+"punctul cel mai lateral-inferior-posterior al unghiului mandibulei": "most lateral-inferior-posterior point of the mandibular angle",
+"RAS (x=dreapta, y=anterior, z=superior), mm, cadrul CRANIU-ALINIAT convertit": "RAS (x=right, y=anterior, z=superior), mm, the CRANIU-ALINIAT frame converted",
+"# Markups fiducial file version = 4.11": "# Markups fiducial file version = 4.11",
+"# CoordinateSystem = RAS": "# CoordinateSystem = RAS",
+"# columns = id,x,y,z,ow,ox,oy,oz,vis,sel,lock,label,desc,associatedNodeID": "# columns = id,x,y,z,ow,ox,oy,oz,vis,sel,lock,label,desc,associatedNodeID",
+"Sunt necesare cel puțin 3 puncte mediane (sau 2 + o pereche) fără plan anterior": "At least 3 midline points (or 2 + a pair) are needed without a prior plane",
+"(unghi °)": "(angle °)",
+"space directions": "space directions",
+"space origin": "space origin",
+"regenerează mesh-urile de calitate (250k fețe) din măști": "regenerate the quality meshes (250k faces) from the masks",
+"EROARE": "ERROR",
+"componente (volum cm³, raport contact, păstrat):": "components (volume cm³, contact ratio, kept):",
+"RESOURCES/Osteoware 240-37/Osteoware": "RESOURCES/Osteoware 240-37/Osteoware",
+"complet (> 75%)": "complete (> 75%)",
+"parțial (25–75%)": "partial (25–75%)",
+"slab (< 25%)": "poor (< 25%)",
+"linia mediană": "midline",
+"necunoscută": "unknown",
+"suprafața superioară / tabla externă": "superior surface / outer table",
+"suprafața inferioară / tabla internă": "inferior surface / inner table",
+"dorsal / posterior": "dorsal / posterior",
+"ventral / anterior": "ventral / anterior",
+"circumferențial": "circumferential",
+"Formă anormală": "Abnormal shape",
+"Dimensiune anormală": "Abnormal size",
+"Pierdere osoasă (leziuni litice)": "Bone loss (lytic lesions)",
+"Formare osoasă anormală": "Abnormal bone formation",
+"Traumatism / fractură": "Trauma / fracture",
+"Leziuni poroase craniene (hiperostoză poroasă, cribra orbitalia)": "Porous cranial lesions (porotic hyperostosis, cribra orbitalia)",
+"Articulații / degenerativ": "Joints / degenerative",
+"Colorații": "Staining",
+"Aderențe": "Adherents",
+"Modificări culturale / de curatoriat": "Cultural / curation modifications",
+"Deteriorări naturale": "Natural damage",
+"0 – fără fisuri": "0 – no cracking",
+"1 – fisuri longitudinale": "1 – longitudinal cracking",
+"2 – exfoliere": "2 – flaking",
+"3 – suprafață fibroasă": "3 – fibrous surface",
+"4 – os fibros, aspru": "4 – coarsely fibrous, rough",
+"5 – se fragmentează": "5 – falling apart",
+"alb / crem": "white / cream",
+"galben / bej": "yellow / beige",
+"maro deschis": "light brown",
+"maro închis": "dark brown",
+"negru / cenușiu": "black / grey",
+"altă": "other",
+"Frontal stâng": "Left frontal",
+"Frontal drept": "Right frontal",
+"Parietal stâng": "Left parietal",
+"Parietal drept": "Right parietal",
+"Temporal stâng": "Left temporal",
+"Temporal drept": "Right temporal",
+"Fosa mandibulară (ATM) stângă": "Left mandibular fossa (TMJ)",
+"Fosa mandibulară (ATM) dreaptă": "Right mandibular fossa (TMJ)",
+"Zigomatic stâng": "Left zygomatic",
+"Zigomatic drept": "Right zygomatic",
+"Maxilar stâng": "Left maxilla",
+"Maxilar drept": "Right maxilla",
+"Palatin stâng": "Left palatine",
+"Palatin drept": "Right palatine",
+"Condil mandibular stâng": "Left mandibular condyle",
+"Mandibulă (corp + ramuri)": "Mandible (body + rami)",
+"Condil mandibular drept": "Right mandibular condyle",
+"verde (cupru)": "green (copper)",
+"roșie": "red",
+"neagră": "black",
+"pătată": "mottled",
+"rădăcini": "roots",
+"altă colorație": "other staining",
+"adipoceară": "adipocere",
+"țesut": "tissue",
+"fluide uscate": "dried fluids",
+"păr": "hair",
+"amprentă textilă": "textile impression",
+"altă aderență": "other adherent",
+"urme de tăiere": "cut marks",
+"fractură intenționată": "intentional fracture",
+"găurire / tăiere postmortem": "postmortem drilling / cutting",
+"deteriorare la săpătură": "excavation damage",
+"urme de laborator": "laboratory marks",
+"albire / curățare": "bleaching / cleaning",
+"elemente de montaj": "hardware",
+"consolidant / adeziv": "consolidant / glue",
+"reconstrucție cu ipsos": "plaster reconstruction",
+"eșantionat": "sampled",
+"altă modificare de curatoriat": "other curation modification",
+"albire solară": "sun bleaching",
+"plante / rădăcini": "plants / roots",
+"rozătoare": "rodents",
+"animal neidentificat": "unidentified animal",
+"abraziune / eroziune": "abrasion / erosion",
+"eroziune corticală": "cortical erosion",
+"altă deteriorare": "other damage",
+"frontal bone": "frontal bone",
+"parietal bone": "parietal bone",
+"occipital bone": "occipital bone",
+"temporal bone": "temporal bone",
+"sphenoid bone": "sphenoid bone",
+"zygomatic bone": "zygomatic bone",
+"palatine bone": "palatine bone",
+"nasal bone": "nasal bone",
+"lacrimal bone": "lacrimal bone",
+"atlas BodyParts3D: deformare nerigidă pe forma medie a modelului…": "BodyParts3D atlas: non-rigid deformation onto the model's mean shape…",
+"potrivirea modelului statistic pe specimen…": "fitting the statistical model to the specimen…",
+"screening pe calotă (abateri locale, rugozitate, margini de fractură)…": "vault screening (local deviations, roughness, fracture margins)…",
+"analiza e mai veche: rulează din nou ▶ Analizează": "the analysis is older: run ▶ Analyse again",
+"aspect de fractură postmortem (os uscat): margine dreaptă, neregulată": "postmortem fracture appearance (dry bone): straight, irregular margin",
+"fără mandibulă: câmpurile mandibulei și ale fosei mandibulare rămân necompletate": "no mandible: the fields of the mandible and the mandibular fossa stay empty",
+"element file id": "element file id",
+"inventar din segmente:": "inventory from segments:",
+"compatibil cu fractură perimortem (os proaspăt): margine oblică, netedă – de verificat": "compatible with a perimortem fracture (fresh bone): oblique, smooth margin – to be checked",
+"Zonă rugoasă / poroasă": "Rough / porous area",
+"Șanț / linie îngustă": "Groove / narrow line",
+"probabil fisură sau linie de reconstituire (tafonomic); exclude vase / impresiuni": "probably a crack or a reconstruction line (taphonomic); rule out vessels / impressions",
+"Calotă îngroșată": "Thickened vault",
+"Depresiune circumscrisă": "Circumscribed depression",
+"posibil traumatism vindecat (fractură depresivă a tablei externe) sau leziune litică": "possible healed trauma (depressed fracture of the outer table) or lytic lesion",
+"Elevație rotunjită": "Rounded elevation",
+"posibil osteom în buton; exclude protuberanțe anatomice (tubercul parietal, inion)": "possible button osteoma; rule out anatomical protuberances (parietal tuber, inion)",
+"Acoperiș orbitar rugos": "Rough orbital roof",
+"tabla externă (ectocranian)": "outer table (ectocranial)",
+"tabla internă (endocranian)": "inner table (endocranial)",
+"[1] încărcare": "[1] loading",
+"[2] plan mediosagital (ICP pe imaginea în oglindă, multi-start)": "[2] midsagittal plane (ICP on the mirror image, multi-start)",
+"[3] completare prin simetrie": "[3] completion by symmetry",
+"[4] extragere suprafețe": "[4] surface extraction",
+"[5] randări + hartă de asimetrie": "[5] renderings + asymmetry map",
+"Original (cadru anatomic)": "Original (anatomical frame)",
+"Asimetrie față de imaginea în oglindă: albastru = os mai jos/lipsă pe această parte (-4 mm), roșu = mai proeminent (+4 mm), gri = fără corespondent": "Asymmetry against the mirror image: blue = bone lower/missing on this side (-4 mm), red = more prominent (+4 mm), grey = no counterpart",
+"După oglindire: bej = os original, albastru = os adăugat prin simetrie": "After mirroring: beige = original bone, blue = bone added by symmetry",
+"Cadru anatomic: x=dreapta (normala planului mediosagital), y=anterior, z=superior; origine pe planul mediosagital. Unități mm.": "Anatomical frame: x=right (normal of the midsagittal plane), y=anterior, z=superior; origin on the midsagittal plane. Units mm.",
+"axa fișierului care arată anterior (cadru aliniat: -y)": "file axis pointing anterior (aligned frame: -y)",
+"axa fișierului care arată superior (cadru aliniat: +z)": "file axis pointing superior (aligned frame: +z)",
+"corecția maximă (grade) a planului din aliniere": "maximum correction (degrees) of the plane from the alignment",
+"[1] articularea existentă (din fișierul aliniat)": "[1] existing articulation (from the aligned file)",
+"simfiză:": "symphysis:",
+"[2] închiderea constrânsă a mandibulei (inversul deschiderii gurii)": "[2] constrained closing of the mandible (the inverse of mouth opening)",
+"rotație în jurul condilului + deplasarea condilului înapoi/în sus; obiectiv: ocluzie bilaterală fără penetrare": "rotation about the condyle + condyle displacement backwards/upwards; objective: bilateral occlusion without penetration",
+"[3] oglindire mandibulă față de planul mediosagital (x = 0)": "[3] mirroring of the mandible about the midsagittal plane (x = 0)",
+"[4] randări": "[4] renderings",
+"Articularea existentă (mov = mandibula)": "Existing articulation (purple = mandible)",
+"Mandibula închisă (rotație în jurul condilului + retropoziționare), ocluzie bilaterală": "Closed mandible (rotation about the condyle + retroposition), bilateral occlusion",
+"Craniu + mandibulă după oglindire (bej = original, albastru = simetrie)": "Cranium + mandible after mirroring (beige = original, blue = symmetry)",
+"gata ->": "done ->",
+"[0] transformarea CRANIU.ply -> CRANIU-ALINIAT.PLY": "[0] transformation CRANIU.ply -> CRANIU-ALINIAT.PLY",
+"[1] craniu fără mandibulă -> cadrul aliniat": "[1] cranium without mandible -> aligned frame",
+"[2] mandibula: înregistrare MANDIBULA.obj pe copia din CRANIU-ALINIAT.PLY": "[2] mandible: registration of MANDIBULA.obj on the copy in CRANIU-ALINIAT.PLY",
+"CRANIU.ply și CRANIU-ALINIAT.PLY nu au aceiași vertecși": "CRANIU.ply and CRANIU-ALINIAT.PLY do not have the same vertices",
+"x = stânga subiectului, y = posterior, z = superior (LPS), mm": "x = subject's left, y = posterior, z = superior (LPS), mm",
+"CRANIU.ply": "CRANIU.ply",
+"CRANIU-ALINIAT.PLY": "CRANIU-ALINIAT.PLY",
+"(doar tabla externă a calotei, la ≥ 7 mm de margini)": "(outer table of the vault only, ≥ 7 mm from margins)",
+"(grosimea totală a calotei)": "(total vault thickness)",
+"2. Material și metodă": "2. Material and method",
+"doar osul original": "the original bone only",
+"Candidații de mai jos sunt": "The candidates below are",
+"semnalări geometrice pentru observator": "geometric flags for the observer",
+", nu diagnostice. Fără culoare și textură, criteriile cromatice (colorația marginilor de fractură, colorații, ardere) nu pot fi evaluate automat; porii mai mici de ~2× rezoluția scanării nu sunt detectabili.": ", not diagnoses. Without colour and texture, the chromatic criteria (colour of the fracture margins, staining, burning) cannot be assessed automatically; pores smaller than ~2× the scan resolution are not detectable.",
+"4. Patologii": "4. Pathology",
+"observată": "observed",
+"doar dacă toate punctele ei (și, la arcuri, tot drumul) stau pe os original; altfel provine din reconstrucție și are incertitudinea acesteia.": "only if all its points (and, for arcs, the whole path) lie on original bone; otherwise it comes from the reconstruction and carries its uncertainty.",
+"body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1d1d1b;max-width:1100px;margin:24px auto;padding:0 16px}": "body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1d1d1b;max-width:1100px;margin:24px auto;padding:0 16px}",
+"h1{font-size:18pt;margin-bottom:2px} h2{font-size:13pt;margin-top:22px;border-bottom:1px solid #ccc;padding-bottom:3px}": "h1{font-size:18pt;margin-bottom:2px} h2{font-size:13pt;margin-top:22px;border-bottom:1px solid #ccc;padding-bottom:3px}",
+"table{border-collapse:collapse;margin:6px 0} th{background:#f0efec;text-align:left} td,th{font-size:9.5pt;border:1px solid #bbb}": "table{border-collapse:collapse;margin:6px 0} th{background:#f0efec;text-align:left} td,th{font-size:9.5pt;border:1px solid #bbb}",
+".muted{color:#5b5a56} .note{background:#faf6ea;border-left:3px solid #eda100;padding:6px 10px}": ".muted{color:#5b5a56} .note{background:#faf6ea;border-left:3px solid #eda100;padding:6px 10px}",
+"aspect postmortem (margine dreaptă, neregulată)": "postmortem appearance (straight, irregular margin)",
+"posibil perimortem (oblică, netedă) – de verificat": "possibly perimortem (oblique, smooth) – to be checked",
+"elevație": "elevation",
+"zonă poroasă": "porous area",
+"calotă îngroșată": "thickened vault",
+"acoperiș orbitar": "orbital roof",
+"șanț / linie": "groove / line",
+"deteriorare (segment)": "damage (segment)",
+"oase (inventar)": "bones (inventory)",
+"abateri locale (mm)": "local deviations (mm)",
+"margini de fractură": "fracture margins",
+"grosimea calotei (mm)": "vault thickness (mm)",
+"● confirmat": "● confirmed",
+"◆ necontrolat": "◆ unchecked",
+"✕ respins": "✕ rejected",
+"Semnalare automată": "Automatic flag",
+"Notă observator": "Observer's note",
+"CSV cu numele de câmp Osteoware (pentru introducere manuală în Osteoware):": "CSV with the Osteoware field names (for manual entry into Osteoware):",
+". Analiza completă:": ". Full analysis:",
+"1. Identificare": "1. Identification",
+"Zone deteriorate delimitate de observator": "Damaged zones delimited by the observer",
+"max-width:1100px;margin:24px auto;padding:0 16px": "max-width:1100px;margin:24px auto;padding:0 16px",
+"depresiune −2 mm": "depression −2 mm",
+"elevație +2 mm": "elevation +2 mm",
+"1× mediana calotei": "1× the vault median",
+"2 mm": "2 mm",
+"6 mm": "6 mm",
+"≥ 10 mm": "≥ 10 mm",
+"Câmp": "Field",
+"Abateri locale de la suprafața netedă": "Local deviations from the smooth surface",
+"Zonă": "Zone",
+"Segmente (delimitate de observator)": "Segments (delimited by the observer)",
+"Regiuni ale suprafeței originale: oase pe suturi, leziuni, deteriorări. Inventarul folosește segmentele de tip os acolo unde există.": "Regions of the original surface: bones along the sutures, lesions, damage. The inventory uses the bone segments where they exist.",
+"6. Reconstrucția (informativ)": "6. The reconstruction (informative)",
+"alte oase / necunoscut": "other bones / unknown",
+"Cod specimen (Catkey)": "Specimen code (Catkey)",
+"Sex (estimat de observator)": "Sex (observer's estimate)",
+"Vârstă (estimată de observator)": "Age (observer's estimate)",
+"Observații generale": "General observations",
+"3. Inventar (coduri Osteoware / Buikstra": "3. Inventory (Osteoware codes / Buikstra",
+"Procentul = fracțiunea suprafeței osului (în modelul potrivit pe specimen) acoperită de os original.": "Percentage = fraction of the bone's surface (in the model fitted to the specimen) covered by original bone.",
+"Nicio patologie confirmată.": "No pathology confirmed.",
+"Semnalate automat, încă necontrolate": "Flagged automatically, not yet checked",
+"Confirmate de observator": "Confirmed by the observer",
+"Nicio măsurătoare.": "No measurement.",
+"din reconstrucție:": "from the reconstruction:",
+"Câmp Osteoware": "Osteoware field",
+"Păstrat (automat)": "Preserved (automatic)",
+"5. Tafonomie": "5. Taphonomy",
+"Abatere de la 90°": "Deviation from 90°",
+"Modificări observate": "Observed modifications",
+"niciuna marcată": "none marked",
+"Oglindire cu markerii tăi (bej = original, albastru = adăugat)": "Mirroring with your markers (beige = original, blue = added)",
+"Dentiția maxilară după oglindire": "Maxillary dentition after mirroring",
+"Mandibula după oglindire – zona simfizei": "Mandible after mirroring – symphysis region",
+"Ocluzie (craniu + mandibulă)": "Occlusion (cranium + mandible)",
+"== articulare": "== articulation",
+"aliniere plane:": "plane alignment:",
+"înainte de închidere:": "before closing:",
+"după:": "after:",
+"== randări": "== renderings",
+"nu rula închiderea automată": "do not run the automatic closing",
+"Ocluzal (inferior)": "Occlusal (inferior)",
+"Antero-lateral dreapta": "Antero-lateral right",
+"Lateral dreapta": "Lateral right",
+"Lateral stânga": "Lateral left",
+"leziune / patologie": "lesion / pathology",
+"deteriorare tafonomică": "taphonomic damage",
+"altă zonă": "other zone",
+"stâng": "left",
+"fosa mandibulară (ATM)": "mandibular fossa (TMJ)",
+"mandibulă (corp + ramuri)": "mandible (body + rami)",
+"condil mandibular": "mandibular condyle",
+"– NESIGURĂ, verifică orientarea": "– UNCERTAIN, check the orientation",
+"lipsește craniul": "the cranium is missing",
+"poza mandibulei": "mandible pose",
+"arcadă zigomatică întreruptă": "broken zygomatic arch",
+"mandibulă atașată": "mandible attached",
+"coloană atașată": "spine attached",
+"doar aceste cranii (virgulă)": "only these skulls (comma)",
+"implicit results/07_validare_ssm_": "default results/07_validare_ssm_",
+"craniul de referință (implicit cel activ)": "reference skull (default the active one)",
+"lipsă unilaterală:": "one-sided gap:",
+"– probabil un defect al craniului de referință; alege altă referință": "– probably a defect of the reference skull; choose another reference",
+"model statistic de formă": "statistical shape model",
+"ATENȚIE: modelul nu are os pe o singură parte în:": "WARNING: the model has bone on one side only in:",
+"restul mandibulei (ram, corp, dinți)": "rest of the mandible (ramus, body, teeth)",
+"os existent (original + oglindit)": "existing bone (original + mirrored)",
+"os prezis de model": "bone predicted by the model",
+"mandibula articulată": "articulated mandible",
+"← stânga    dreapta →  (mm)": "← left    right →  (mm)",
+"← posterior    anterior →  (mm)": "← posterior    anterior →  (mm)",
+"lower center": "lower center",
+"fără conflict": "no conflict",
+"conflict în marja de eroare a modelului": "conflict within the model's error margin",
+"conflict peste marja de eroare a modelului": "conflict beyond the model's error margin",
+"calotă": "vault",
+"față / orbite": "face / orbits",
+"lateral stânga": "lateral left",
+"lateral dreapta": "lateral right",
+"bază": "base",
+"Eroarea reconstrucției pe regiuni (cranii de test)": "Reconstruction error by region (test skulls)",
+"incertitudine prezisă (mm)": "predicted uncertainty (mm)",
+"eroare reală mediană (mm)": "real median error (mm)",
+"clasarea specimenului": "specimen ranking",
+"câte cranii de test": "how many test skulls",
+"câți candidați se clasează pentru fiecare caz": "how many candidates are ranked for each case",
+"excluderea sub condil (mm); implicit cea din make_roi": "exclusion below the condyle (mm); default the one in make_roi",
+"ID-uri de test separate prin virgulă (altfel alese aleator)": "comma-separated test IDs (otherwise chosen at random)",
+"Acuratețe mediană (mm)": "Median accuracy (mm)",
+"Acuratețe p95 (mm)": "p95 accuracy (mm)",
+"Completitudine mediană (mm)": "Median completeness (mm)",
+"Adevăr la ≤ 2 mm": "Truth within ≤ 2 mm",
+"acuratețe mediană": "median accuracy",
+"acuratețe p95": "p95 accuracy",
+"mandibula": "mandible",
+"dreapta": "right",
+"drept": "right",
+"median": "midline",
+"frontal": "frontal",
+"parietal": "parietal",
+"occipital": "occipital",
+"temporal": "temporal",
+"sfenoid": "sphenoid",
+"zigomatic": "zygomatic",
+"maxilar": "maxilla",
+"palatin": "palatine",
+"nazal": "nasal",
+"lacrimal": "lacrimal",
+"vomer": "vomer",
+"etmoid": "ethmoid",
+"observat": "observed",
+"reconstruit": "reconstructed",
+"neplasat": "not placed",
+"confirmat": "confirmed",
+"necontrolat": "unchecked",
+"respins": "rejected",
+"absent": "absent",
+"nedeterminat": "undetermined",
+"os": "bone",
+"leziune": "lesion",
+"deteriorare": "damage",
+"altul": "other",
+"Articulare": "Articulation",
+"Completare": "Completion",
+"Segmente": "Segments",
+"Raport": "Report",
+"Anterior": "Anterior",
+"Dreapta": "Right",
+"Superior": "Superior",
+"Inferior": "Inferior",
+"Posterior": "Posterior",
+"anterior": "anterior",
+"superior": "superior",
+"posterior": "posterior",
+"inferior": "inferior",
+"niciuna": "none",
+"nimic": "nothing",
+"automat": "automatic",
+"manual": "manual",
+"markeri": "markers",
+"Os": "Bone",
+"Tip": "Type",
+"Stare": "Status",
+"Valoare": "Value",
+"Dimensiune": "Size",
+"Latura": "Side",
+"Landmark": "Landmark",
+"Cod": "Code",
+"Indice": "Index",
+"Formula": "Formula",
+"Puncte": "Points",
+"Lungime": "Length",
+"Grosime": "Thickness",
+"Rugozitate": "Roughness",
+"Clasificare": "Classification",
+"Comentarii": "Comments",
+"Arie": "Area",
+"Piesa": "Part",
+"Aspect": "Aspect",
+"Individ": "Individual",
+"Sex": "Sex",
+"Folosit": "Used",
+"Marker": "Marker",
+"Hartă": "Map",
+"Indici:": "Indices:",
+"neevaluat": "not assessed",
+"ex.": "e.g.",
+"gata": "done",
+"eroare": "error",
+"oprit": "stopped",
+"cranian": "cranial",
+"orbital": "orbital",
+"nazal ": "nasal",
+"sutură": "suture",
+"Identificare": "Identification",
+"Inventar": "Inventory",
+"Tafonomie": "Taphonomy",
+"Patologii": "Pathology",
+"Craniometrie": "Craniometry",
+"pe os": "on the bone",
+"opac": "opaque",
+"transparent": "transparent",
+"craniul": "the cranium",
+"mandibula ": "the mandible",
+"da": "yes",
+"nu": "no",
+"bilateral": "bilateral",
+"Specimen": "Specimen",
+"Sesiune": "Session",
+"Navigare": "Navigation",
+"Lasou": "Lasso",
+"Umple": "Fill",
+"auto": "auto",
+"fără": "without",
+"Limba interfeței și a rapoartelor (repornește programul)": "Language of the interface and the reports (restarts the program)",
+"Glabella": "Glabella",
+"Nasion": "Nasion",
+"Bregma": "Bregma",
+"Lambda": "Lambda",
+"Opisthocranion": "Opisthocranion",
+"Inion": "Inion",
+"Prosthion": "Prosthion",
+"Orbitale": "Orbitale",
+"Ectomalare": "Ectomalare",
+"Infradentale": "Infradentale",
+"Pogonion": "Pogonion",
+"Gnathion": "Gnathion",
+"Menton": "Menton",
+"Gonion": "Gonion",
+"Opisthion": "Opisthion",
+"Basion": "Basion",
+"Nasospinale": "Nasospinale",
+"Euryon": "Euryon",
+"Frontotemporale": "Frontotemporale",
+"Zygion": "Zygion",
+"Dacryon": "Dacryon",
+"Ectoconchion": "Ectoconchion",
+"Alare": "Alare",
+"Ectomolare": "Ectomolare",
+"🌐 Română": "🌐 Română",
+"🌐 English": "🌐 English",
+"st": "left",
+"dr": "right",
+"complet (": "complete (",
+"slab (": "poor (",
+"parțial (": "partial (",
+"Anexe": "Appendices",
+"Clic-dreapta": "Right-click",
+"clic-dreapta": "right-click",
+"Deschide": "Open",
+"Export:": "Export:",
+"Exportat:": "Exported:",
+"Jurnal": "Log",
+"Limite:": "Limits:",
+"Model": "Model",
+"Oglindire": "Mirroring",
+"Orientare": "Orientation",
+"Piesa:": "Part:",
+"Probleme": "Problems",
+"Raport antropologic": "Anthropological report",
+"Sfenoid": "Sphenoid",
+"alge": "algae",
+"ardere": "burning",
+"carnivore": "carnivores",
+"fier": "iron",
+"insecte": "insects",
+"licheni": "lichens",
+"sol": "soil",
+"zone": "zones",
+"liber": "free",
+"construit": "built",
+"deformare": "deformation",
+"depresiune": "depression",
+"rugozitate": "roughness",
+"oase": "bones",
+"ambele": "both",
+"geometrie:": "geometry:",
+"vot:": "vote:",
+"sesiune:": "session:",
+"(recon.)": "(recon.)",
+"Anexe ": "Appendices",
+"parietal drept": "right parietal",
+"parietal / stânga": "parietal / left",
+"parietal / dreapta": "parietal / right",
+"temporal stâng": "left temporal",
+"temporal drept": "right temporal",
+"temporal / stânga": "temporal / left",
+"temporal / dreapta": "temporal / right",
+"zigomatic stâng": "left zygomatic",
+"zigomatic drept": "right zygomatic",
+"zigomatic / stânga": "zygomatic / left",
+"zigomatic / dreapta": "zygomatic / right",
+"maxilar stâng": "left maxilla",
+"maxilar drept": "right maxilla",
+"maxilar / stânga": "maxilla / left",
+"maxilar / dreapta": "maxilla / right",
+"palatin stâng": "left palatine",
+"palatin drept": "right palatine",
+"palatin / stânga": "palatine / left",
+"palatin / dreapta": "palatine / right",
+"nazal stâng": "left nasal",
+"nazal drept": "right nasal",
+"nazal / stânga": "nasal / left",
+"nazal / dreapta": "nasal / right",
+"lacrimal stâng": "left lacrimal",
+"lacrimal drept": "right lacrimal",
+"lacrimal / stânga": "lacrimal / left",
+"lacrimal / dreapta": "lacrimal / right",
+"fosa mandibulară (ATM) stâng": "left mandibular fossa (TMJ)",
+"fosa mandibulară (ATM) drept": "right mandibular fossa (TMJ)",
+"fosa mandibulară (ATM) / stânga": "mandibular fossa (TMJ) / left",
+"fosa mandibulară (ATM) / dreapta": "mandibular fossa (TMJ) / right",
+"condil mandibular stâng": "left mandibular condyle",
+"condil mandibular drept": "right mandibular condyle",
+"condil mandibular / stânga": "mandibular condyle / left",
+"condil mandibular / dreapta": "mandibular condyle / right",
+"Recente": "Recent",
+"Coordonate": "Coordinates"
+},
+"templates": [
+[
+"clasare: {} șabloane, {} procese",
+"ranking: {} templates, {} processes"
+],
+[
+"șablon {} deformat",
+"template {} deformed"
+],
+[
+"șablon central (medoid): {} (distanță medie față de celelalte {} mm)",
+"central template (medoid): {} (mean distance to the others {} mm)"
+],
+[
+"{}/{} ({} min)",
+"{}/{} ({} min)"
+],
+[
+"{}: eroare {}",
+"{}: error {}"
+],
+[
+"start {}: overlap {}  rmse {} mm  n={} d={}",
+"start {}: overlap {}  rmse {} mm  n={} d={}"
+],
+[
+"QMainWindow, QDialog { background: {}; }",
+"QMainWindow, QDialog { background: {}; }"
+],
+[
+"QWidget#sidePanel, QScrollArea > QWidget > QWidget { background: {}; }",
+"QWidget#sidePanel, QScrollArea > QWidget > QWidget { background: {}; }"
+],
+[
+"QLabel { color: {}; }",
+"QLabel { color: {}; }"
+],
+[
+"QLabel#muted, QLabel#helpDetails { color: {}; }",
+"QLabel#muted, QLabel#helpDetails { color: {}; }"
+],
+[
+"QGroupBox { border: 1px solid {}; border-radius: 7px; margin-top: 16px; padding: 10px 8px 8px 8px;",
+"QGroupBox { border: 1px solid {}; border-radius: 7px; margin-top: 16px; padding: 10px 8px 8px 8px;"
+],
+[
+"font-weight: 600; color: {}; }",
+"font-weight: 600; color: {}; }"
+],
+[
+"QPushButton { border: 1px solid {}; border-radius: 6px; padding: 5px 12px; background: {}; color: {}; }",
+"QPushButton { border: 1px solid {}; border-radius: 6px; padding: 5px 12px; background: {}; color: {}; }"
+],
+[
+"QPushButton:hover { border-color: {}; }",
+"QPushButton:hover { border-color: {}; }"
+],
+[
+"QPushButton:pressed, QPushButton:checked { background: {}; }",
+"QPushButton:pressed, QPushButton:checked { background: {}; }"
+],
+[
+"QPushButton:disabled { color: {}; }",
+"QPushButton:disabled { color: {}; }"
+],
+[
+"QPushButton#primary { background: {}; color: white; border: none; font-weight: 600; padding: 7px 16px; }",
+"QPushButton#primary { background: {}; color: white; border: none; font-weight: 600; padding: 7px 16px; }"
+],
+[
+"QPushButton#primary:hover { background: {}; }",
+"QPushButton#primary:hover { background: {}; }"
+],
+[
+"QToolButton { border-radius: 5px; padding: 4px 7px; color: {}; }",
+"QToolButton { border-radius: 5px; padding: 4px 7px; color: {}; }"
+],
+[
+"QToolButton:hover { background: {}; }",
+"QToolButton:hover { background: {}; }"
+],
+[
+"QToolButton:checked { background: {}; }",
+"QToolButton:checked { background: {}; }"
+],
+[
+"QToolBar { background: {}; border: none; border-bottom: 1px solid {}; spacing: 3px; padding: 3px 6px; }",
+"QToolBar { background: {}; border: none; border-bottom: 1px solid {}; spacing: 3px; padding: 3px 6px; }"
+],
+[
+"QTabBar::tab { padding: 7px 6px; color: {}; border: none; border-bottom: 2px solid transparent; }",
+"QTabBar::tab { padding: 7px 6px; color: {}; border: none; border-bottom: 2px solid transparent; }"
+],
+[
+"QTabBar::tab:selected { color: {}; border-bottom: 2px solid {}; font-weight: 600; }",
+"QTabBar::tab:selected { color: {}; border-bottom: 2px solid {}; font-weight: 600; }"
+],
+[
+"QTabBar::tab:hover { color: {}; }",
+"QTabBar::tab:hover { color: {}; }"
+],
+[
+"QFrame#helpBox { background: {}; border-left: 3px solid {}; border-radius: 4px; }",
+"QFrame#helpBox { background: {}; border-left: 3px solid {}; border-radius: 4px; }"
+],
+[
+"QTableWidget { gridline-color: {}; selection-background-color: {}; selection-color: {};",
+"QTableWidget { gridline-color: {}; selection-background-color: {}; selection-color: {};"
+],
+[
+"alternate-background-color: {}; }",
+"alternate-background-color: {}; }"
+],
+[
+"QHeaderView::section { background: {}; color: {}; border: none; border-bottom: 1px solid {}; padding: 4px; }",
+"QHeaderView::section { background: {}; color: {}; border: none; border-bottom: 1px solid {}; padding: 4px; }"
+],
+[
+"QStatusBar { background: {}; border-top: 1px solid {}; }",
+"QStatusBar { background: {}; border-top: 1px solid {}; }"
+],
+[
+"QDockWidget::title { background: {}; padding: 4px; }",
+"QDockWidget::title { background: {}; padding: 4px; }"
+],
+[
+"{} markeri mediani, {} perechi; RMS {} mm; față de planul inițial: {}°, {} mm",
+"{} midline markers, {} pairs; RMS {} mm; against the initial plane: {}°, {} mm"
+],
+[
+"original {} cm³, adăugat {} cm³",
+"original {} cm³, added {} cm³"
+],
+[
+"[{}] markeri sugerați",
+"[{}] markers suggested"
+],
+[
+"[{}] markeri propuși automat: {} (stau pe profilul planului curent; mută-i pe reperele reale)",
+"[{}] markers proposed automatically: {} (they lie on the profile of the current plane; move them onto the real landmarks)"
+],
+[
+"[{}] {} plasat",
+"[{}] {} placed"
+],
+[
+"[{}] {} plasat la {}",
+"[{}] {} placed at {}"
+],
+[
+"[{}] zonă de excludere adăugată",
+"[{}] exclusion zone added"
+],
+[
+"[{}] zone de excludere șterse",
+"[{}] exclusion zones deleted"
+],
+[
+"[{}] plan calculat",
+"[{}] plane computed"
+],
+[
+"[{}] plan: {}",
+"[{}] plane: {}"
+],
+[
+"[{}] plan resetat",
+"[{}] plane reset"
+],
+[
+"oglindire {} (durează {})…",
+"mirroring {} (takes {})…"
+],
+[
+"[{}] oglindire gata: {}",
+"[{}] mirroring done: {}"
+],
+[
+"plan mandibulă -> plan craniu: rotație {}°, deplasare {} mm",
+"mandible plane -> cranial plane: rotation {}°, shift {} mm"
+],
+[
+"închidere {}°, condil deplasat {} mm",
+"closing {}°, condyle moved {} mm"
+],
+[
+"0,5 mm): {}%; cel mai mic decalaj (p10): {} mm",
+"0.5 mm): {}%; smallest gap (p10): {} mm"
+],
+[
+"penetrare: {}% din cuspizi, max {} mm",
+"penetration: {}% of cusps, max {} mm"
+],
+[
+"(cadrul craniului): lateral {} mm, anterior {} mm, superior {} mm",
+"(cranial frame): lateral {} mm, anterior {} mm, superior {} mm"
+],
+[
+"{} cranii afișate din {} evaluate.",
+"{} skulls shown out of {} evaluated."
+],
+[
+"referința modelului statistic: {}",
+"statistical model reference: {}"
+],
+[
+"construcția modelului {} a pornit în fundal (vezi jurnalul)",
+"build of model {} started in the background (see the log)"
+],
+[
+"💾 Salvează craniul completat ({})",
+"💾 Save the completed cranium ({})"
+],
+[
+"construcția modelului cu referința {} a pornit (~45 min, în fundal)",
+"build of the model with reference {} started (~45 min, in the background)"
+],
+[
+"clasare gata: {} șabloane; cel mai bun {} ({} mm)",
+"ranking done: {} templates; best {} ({} mm)"
+],
+[
+"completare ({} șabloane pentru incertitudine, ~{} min)…",
+"completion ({} templates for the uncertainty, ~{} min)…"
+],
+[
+"Salvat în {}",
+"Saved in {}"
+],
+[
+"segmentare automată: {} segmente; verifică suturile și corectează cu linia + umplerea",
+"automatic segmentation: {} segments; check the sutures and correct with the line + fill"
+],
+[
+"lasou: {} fețe",
+"lasso: {} faces"
+],
+[
+"landmark-uri propuse: {} (verifică-le pe craniu)",
+"proposed landmarks: {} (check them on the cranium)"
+],
+[
+"preluat din markerii planului: {}",
+"taken from the plane markers: {}"
+],
+[
+"evaluarea salvată în {}",
+"assessment saved in {}"
+],
+[
+"Analiză din {}: {} candidați, {} margini de fractură; rezoluția scanării {} mm.",
+"Analysis of {}: {} candidates, {} fracture margins; scan resolution {} mm."
+],
+[
+"Măsurat automat: {} margini de fractură pe calotă (~{} mm): {} aspect postmortem, {} posibil perimortem, {} nedeterminate. Grosimea la margini ~{} mm. Culoarea marginilor (decisivă) o verifici pe os.",
+"Measured automatically: {} fracture margins on the vault (~{} mm): {} postmortem appearance, {} possibly perimortem, {} undetermined. Thickness at the margins ~{} mm. Check the colour of the margins (decisive) on the bone."
+],
+[
+"anulat: {}",
+"undone: {}"
+],
+[
+"refăcut: {}",
+"redone: {}"
+],
+[
+"Cum e orientat {}?",
+"How is {} oriented?"
+],
+[
+"Importă {}",
+"Import {}"
+],
+[
+"import {} din {}…",
+"importing {} from {}…"
+],
+[
+"{}: {} mm dreapta, {} mm anterior, {} mm sus",
+"{}: {} mm right, {} mm anterior, {} mm up"
+],
+[
+"mutare cu mouse-ul – {} (poziția mandibulei față de craniu a fost actualizată)",
+"move with the mouse – {} (the mandible position relative to the cranium was updated)"
+],
+[
+"încărcare sesiune din {}…",
+"loading session from {}…"
+],
+[
+"Salvat în {}: markeri (JSON + .fcsv pentru 3D Slicer), planuri, zone de excludere, craniu/mandibulă/combinat în cadrul aliniat, poza mandibulei.",
+"Saved in {}: markers (JSON + .fcsv for 3D Slicer), planes, exclusion zones, cranium/mandible/combined in the aligned frame, mandible pose."
+],
+[
+"[{}] marker activ/inactiv",
+"[{}] marker active/inactive"
+],
+[
+"[{}] poziție marker ștearsă",
+"[{}] marker position cleared"
+],
+[
+"centru {}  rază {} mm",
+"centre {}  radius {} mm"
+],
+[
+"[{}] zonă de excludere ștearsă",
+"[{}] exclusion zone deleted"
+],
+[
+"salvat {}",
+"saved {}"
+],
+[
+"[{}] markeri încărcați",
+"[{}] markers loaded"
+],
+[
+"{} nu are înregistrare pe specimen; previzualizarea nu e disponibilă.",
+"{} has no registration on the specimen; the preview is not available."
+],
+[
+"Modelul pentru {} nu e construit: apasă „Construiește modelul”.",
+"The model for {} is not built: press „Build the model”."
+],
+[
+"clasament încărcat din {} ({} șabloane)",
+"ranking loaded from {} ({} templates)"
+],
+[
+"model statistic de formă, referința {} ({} cranii, {} moduri); adăugat {} cm³; potrivire pe osul existent {} mm (mediană); incertitudine = {}: mediană {} mm.{}",
+"statistical shape model, reference {} ({} skulls, {} modes); added {} cm³; fit on the existing bone {} mm (median); uncertainty = {}: median {} mm.{}"
+],
+[
+"geometrie din {}; adăugat {} cm³; incertitudine mediană {} mm, p90 {} mm (față de {} șabloane)",
+"geometry from {}; added {} cm³; median uncertainty {} mm, p90 {} mm (across {} templates)"
+],
+[
+"background:{}; color:white",
+"background:{}; color:white"
+],
+[
+"{} segmente; {} din {} cm² ale piesei sunt segmentate.",
+"{} segments; {} of {} cm² of the part are segmented."
+],
+[
+"câmp Osteoware: {}",
+"Osteoware field: {}"
+],
+[
+"{} mm",
+"{} mm"
+],
+[
+"craniu: {}",
+"cranium: {}"
+],
+[
+"mandibulă: {}",
+"mandible: {}"
+],
+[
+"orientare: {}",
+"orientation: {}"
+],
+[
+"Vedere {}",
+"View {}"
+],
+[
+"os opac / transparent ({})",
+"bone opaque / transparent ({})"
+],
+[
+"gata ({})",
+"done ({})"
+],
+[
+"Anulează: {} (Ctrl+Z)",
+"Undo: {} (Ctrl+Z)"
+],
+[
+"Refă: {} (Ctrl+Y)",
+"Redo: {} (Ctrl+Y)"
+],
+[
+"{}  (Alt+{})",
+"{}  (Alt+{})"
+],
+[
+"{} are nevoie de o mandibulă. Specimenul deschis nu are una.",
+"{} needs a mandible. The open specimen has none."
+],
+[
+"Nu pot calcula planul: {}",
+"Cannot compute the plane: {}"
+],
+[
+"modelul cu referința {} e gata și activ",
+"the model with reference {} is ready and active"
+],
+[
+"construcția modelului {} a eșuat (cod {})",
+"build of model {} failed (code {})"
+],
+[
+"Nu există clasament salvat: {}",
+"No saved ranking: {}"
+],
+[
+"intră până la {} mm, peste marja de {} mm ({}%)",
+"enters up to {} mm, beyond the margin of {} mm ({}%)"
+],
+[
+"Suprafața de măsurare: {}. Verde = landmark pe os original, portocaliu = pe os reconstruit.",
+"Measuring surface: {}. Green = landmark on original bone, orange = on reconstructed bone."
+],
+[
+"{} cm²",
+"{} cm²"
+],
+[
+"{}× rugozitate",
+"{}× roughness"
+],
+[
+"{}×{} mm",
+"{}×{} mm"
+],
+[
+"Nu pot recalcula din segmente: {}",
+"Cannot recompute from segments: {}"
+],
+[
+"segmentele nu pot fi citite pentru raport: {}",
+"the segments cannot be read for the report: {}"
+],
+[
+"deschidere {}",
+"opening {}"
+],
+[
+"Specimen deschis: {}",
+"Specimen opened: {}"
+],
+[
+"Ce este {}?",
+"What is {}?"
+],
+[
+"Importat {}: {} ({} triunghiuri{}). Markerii, planul și zonele de excludere au fost păstrați",
+"Imported {}: {} ({} triangles{}). Markers, plane and exclusion zones were kept"
+],
+[
+"[model {}] {}",
+"[model {}] {}"
+],
+[
+"intră până la {} mm, în marja de {} mm",
+"enters up to {} mm, within the margin of {} mm"
+],
+[
+"{} {} mm",
+"{} {} mm"
+],
+[
+"suprafața de măsurare nu e disponibilă: {}",
+"the measuring surface is not available: {}"
+],
+[
+"{} markeri mediani; RMS {} mm",
+"{} midline markers; RMS {} mm"
+],
+[
+"contact (cea mai mică distanță {} mm)",
+"contact (smallest distance {} mm)"
+],
+[
+"liber (cea mai mică distanță {} mm)",
+"free (smallest distance {} mm)"
+],
+[
+"Umplerea ar acoperi {}% din piesă: linia nu e închisă? (nu am aplicat)",
+"The fill would cover {}% of the part: is the line not closed? (not applied)"
+],
+[
+"regenerare {} mesh-uri la {} fețe",
+"regenerating {} meshes at {} faces"
+],
+[
+"{} cranii, {} deja procesate, {} de procesat, {} procese",
+"{} skulls, {} already processed, {} to process, {} processes"
+],
+[
+"gata: {} ok, {} erori, {} min",
+"done: {} ok, {} errors, {} min"
+],
+[
+"{}/{}  ({} min, ~{} min rămase)",
+"{}/{}  ({} min, ~{} min left)"
+],
+[
+"Nu am putut citi triunghiuri din {}",
+"Could not read triangles from {}"
+],
+[
+"volum os original {} cm³, sursă {} cm³",
+"original bone volume {} cm³, source {} cm³"
+],
+[
+"candidați după creștere: {} cm³ (M\\O {} cm³, nuclee {} cm³)",
+"candidates after growing: {} cm³ (M\\O {} cm³, cores {} cm³)"
+],
+[
+"os adăugat: {} cm³ (respinse ca 'strat': {} cm³)",
+"bone added: {} cm³ (rejected as 'layer': {} cm³)"
+],
+[
+"grilă {} @ {} mm ({} M voxeli)",
+"grid {} @ {} mm ({} M voxels)"
+],
+[
+"grilă {} @ {} mm ({} M voxeli), {} surse",
+"grid {} @ {} mm ({} M voxels), {} sources"
+],
+[
+"filtru radial: eliminat {} cm³ (os prezent pe aceeași rază, ±{} mm)",
+"radial filter: removed {} cm³ (bone present on the same ray, ±{} mm)"
+],
+[
+"zone de excludere ({}): eliminat {} cm³",
+"exclusion zones ({}): removed {} cm³"
+],
+[
+"punte la linia mediană (≤{} mm, bandă ±{} mm): +{} cm³",
+"midline bridge (≤{} mm, band ±{} mm): +{} cm³"
+],
+[
+"sursa {}/{} voxelizată",
+"source {}/{} voxelised"
+],
+[
+"etichete oase: {}% din model etichetat (potrivire atlas mediană {} mm)",
+"bone labels: {}% of the model labelled (median atlas fit {} mm)"
+],
+[
+"model potrivit pe specimen: rezidual median {} mm",
+"model fitted to the specimen: median residual {} mm"
+],
+[
+"suprafață: tabla externă {}%, internă {}%, margini {}% (calotă)",
+"surface: outer table {}%, inner {}%, margins {}% (vault)"
+],
+[
+"abateri calculate în {} puncte; rugozitate mediană {} mm; {} margini ({} s)",
+"deviations computed at {} points; median roughness {} mm; {} margins ({} s)"
+],
+[
+"analiză gata: {} candidați, {} margini de fractură ({} s)",
+"analysis done: {} candidates, {} fracture margins ({} s)"
+],
+[
+"rugozitate de {}× mediana calotei; posibil hiperostoză poroasă sau eroziune / abraziune tafonomică",
+"roughness {}× the vault median; possible porotic hyperostosis or taphonomic erosion / abrasion"
+],
+[
+"grosime {} mm față de mediana calotei {} mm; posibilă expansiune diploică – sau zonă groasă anatomic (protuberanță occipitală, creste)",
+"thickness {} mm against the vault median {} mm; possible diploic expansion – or an anatomically thick area (occipital protuberance, crests)"
+],
+[
+"delimitat de observator ({}); {}",
+"delimited by the observer ({}); {}"
+],
+[
+"rugozitate de {}× mediana calotei; posibil cribra orbitalia",
+"roughness {}× the vault median; possible cribra orbitalia"
+],
+[
+"{} vertecși, {} triunghiuri",
+"{} vertices, {} triangles"
+],
+[
+"planul din alinierea fișierului: x = {} (RAS)",
+"plane from the file alignment: x = {} (RAS)"
+],
+[
+"rafinat: overlap {}, rmse {} mm, corecție de înclinare {}°, deplasare {} mm",
+"refined: overlap {}, rmse {} mm, tilt correction {}°, shift {} mm"
+],
+[
+"gata în {} s -> {}",
+"done in {} s -> {}"
+],
+[
+"(ocluzie, penetrare, simetrie) {} -> {}",
+"(occlusion, penetration, symmetry) {} -> {}"
+],
+[
+"închidere {}°, ruliu {}°, girație {}°, condil deplasat {} mm (x=dreapta, y=anterior, z=superior)",
+"closing {}°, roll {}°, yaw {}°, condyle moved {} mm (x=right, y=anterior, z=superior)"
+],
+[
+"reziduu max {} mm (transformare rigidă exactă)",
+"max residual {} mm (exact rigid transformation)"
+],
+[
+"potrivire {}, rmse {} mm",
+"fit {}, rmse {} mm"
+],
+[
+"atenție: {} era blocat; salvat ca {}",
+"warning: {} was locked; saved as {}"
+],
+[
+"Raport antropologic {}",
+"Anthropological report {}"
+],
+[
+"Raport antropologic – craniu {}",
+"Anthropological report – cranium {}"
+],
+[
+"Generat {} cu craniorecon; analiza automată din {}. Observator: {}.",
+"Generated {} with craniorecon; automatic analysis of {}. Observer: {}."
+],
+[
+"Scanare de suprafață (fără culoare), rezoluție medie {} mm între vârfuri. Toate observațiile automate privesc",
+"Surface scan (no colour), mean resolution {} mm between vertices. All automatic observations concern"
+],
+[
+"; zonele reconstruite (oglindire, model statistic) nu intră în inventar, patologii sau tafonomie. Oasele se identifică prin atlasul BodyParts3D deformat pe modelul statistic de formă (referința {}) potrivit pe specimen.",
+"; the reconstructed regions (mirroring, statistical model) do not enter the inventory, pathology or taphonomy. Bones are identified with the BodyParts3D atlas deformed onto the statistical shape model (reference {}) fitted to the specimen."
+],
+[
+"{} × {} mm",
+"{} × {} mm"
+],
+[
+"raport exportat în {}: raport.html, raport.pdf,",
+"report exported to {}: raport.html, raport.pdf,"
+],
+[
+"{} candidați semnalați automat și {} leziuni delimitate de observator (segmente): {} confirmate, {} necontrolate, {} respinse.",
+"{} candidates flagged automatically and {} lesions delimited by the observer (segments): {} confirmed, {} unchecked, {} rejected."
+],
+[
+"Neîncă măsurate: {}.",
+"Not measured yet: {}."
+],
+[
+"Dentiție: {}",
+"Dentition: {}"
+],
+[
+"Măsurate pe {}. Distanțele sunt corzi în linie dreaptă, iar arcurile urmează suprafața (drum minim, netezit). O măsurătoare e",
+"Measured on {}. Distances are straight-line chords and arcs follow the surface (shortest path, smoothed). A measurement is"
+],
+[
+"Măsurat automat: {} margini de fractură pe calotă (~{} mm în total): {} cu aspect postmortem, {} posibil perimortem, {} nedeterminate. Grosimea calotei la margini: mediana {} mm (p10–p90 {}–{} mm).",
+"Measured automatically: {} fracture margins on the vault (~{} mm in total): {} with a postmortem appearance, {} possibly perimortem, {} undetermined. Vault thickness at the margins: median {} mm (p10–p90 {}–{} mm)."
+],
+[
+"{} ({}, {} cm²)",
+"{} ({}, {} cm²)"
+],
+[
+"[{}] {} markeri, plan n={} d={}, {} zone de excludere",
+"[{}] {} markers, plane n={} d={}, {} exclusion zones"
+],
+[
+"== oglindire {}",
+"== mirroring {}"
+],
+[
+"închidere {}°, condil {} mm",
+"closing {}°, condyle {} mm"
+],
+[
+"aliniere automată: potrivire pe model {} mm (p70), mărime față de model ×{}",
+"automatic alignment: fit on the model {} mm (p70), size relative to the model ×{}"
+],
+[
+"unități detectate: {} → convertit în mm (fișierele salvate revin în {})",
+"units detected: {} → converted to mm (saved files go back to {})"
+],
+[
+"markeri {}",
+"markers {}"
+],
+[
+"plan {}",
+"plane {}"
+],
+[
+"segmente {}",
+"segments {}"
+],
+[
+"rezultat {}",
+"result {}"
+],
+[
+"corespondențe: {} cranii de procesat ({} gata), {} procese",
+"correspondences: {} skulls to process ({} done), {} processes"
+],
+[
+"calitatea referințelor: {} cranii, {} procese",
+"reference quality: {} skulls, {} processes"
+],
+[
+"[{}] acuratețe mediană {} mm (p95 {}); {}% din adevăr la ≤2 mm; bizigomatic {} -> {} mm; Spearman {} ({} s)",
+"[{}] median accuracy {} mm (p95 {}); {}% of the truth within ≤2 mm; bizygomatic {} -> {} mm; Spearman {} ({} s)"
+],
+[
+"tau {}: {} puncte potrivite, rezid. median {} mm, s {}",
+"tau {}: {} points fitted, median resid. {} mm, s {}"
+],
+[
+"SSM ({} cranii)",
+"SSM ({} skulls)"
+],
+[
+"{}/{} ({} min, ~{} min rămase)",
+"{}/{} ({} min, ~{} min left)"
+],
+[
+"condil {}",
+"condyle {}"
+],
+[
+"coronoid {}",
+"coronoid {}"
+],
+[
+"secțiune frontală la {} mm de vârful condililor (y = {})",
+"frontal section {} mm from the condyle tops (y = {})"
+],
+[
+"secțiune sagitală prin condilul {} (x = {})",
+"sagittal section through the {} condyle (x = {})"
+],
+[
+"[{}] caz sintetic: {} puncte de adevăr în zonele lipsă, {}% vizibile din exterior ({} s)",
+"[{}] synthetic case: {} truth points in the missing regions, {}% visible from outside ({} s)"
+],
+[
+"[{}] clasare pe {} candidați: {} ({} s)",
+"[{}] ranking on {} candidates: {} ({} s)"
+],
+[
+"[{}] acuratețe mediană {} mm (p95 {}); completitudine mediană {} mm, {}% din adevăr la ≤2 mm; bizigomatic {} -> {} mm ({} s)",
+"[{}] median accuracy {} mm (p95 {}); median completeness {} mm, {}% of the truth within ≤2 mm; bizygomatic {} -> {} mm ({} s)"
+],
+[
+"Lățime bizigomatică (reconstruit − adevăr): medie {} mm, mediană absolută {} mm, maxim absolut {} mm ({} cazuri)",
+"Bizygomatic breadth (reconstructed − truth): mean {} mm, median absolute {} mm, maximum absolute {} mm ({} cases)"
+],
+[
+"Calibrarea hărții de incertitudine (Spearman {})",
+"Calibration of the uncertainty map (Spearman {})"
+],
+[
+"{}-{} mm",
+"{}-{} mm"
+],
+[
+"[{}] EROARE: {}",
+"[{}] ERROR: {}"
+],
+[
+"Calibrarea incertitudinii (Spearman, mediană pe cazuri): {}",
+"Uncertainty calibration (Spearman, median over cases): {}"
+],
+[
+"eroare clasare: {}",
+"ranking error: {}"
+],
+[
+"occupancy: band {} M voxeli, {} regiuni ({} cu scurgere, rezolvate exact), interior {} M = {} cm³",
+"occupancy: band {} M voxels, {} regions ({} leaking, solved exactly), interior {} M = {} cm³"
+],
+[
+"{} – {}",
+"{} – {}"
+],
+[
+"{} / {}",
+"{} / {}"
+],
+[
+"{} ({})",
+"{} ({})"
+],
+[
+"{}: {}",
+"{}: {}"
+],
+[
+"{}, {}",
+"{}, {}"
+],
+[
+"{} · {}",
+"{} · {}"
+],
+[
+"{} {}",
+"{} {}"
+],
+[
+"{}  +  fără mandibulă",
+"{}  +  without mandible"
+],
+[
+"{}  +  {}",
+"{}  +  {}"
+],
+[
+"Importat {}: {} ({} triunghiuri{}). Markerii, planul și zonele de excludere au fost păstrați. Mandibula e afișată exact unde o pune fișierul.",
+"Imported {}: {} ({} triangles{}). Markers, plane and exclusion zones were kept. The mandible is shown exactly where the file puts it."
+],
+[
+"autotest: sesiune {}",
+"self-test: session {}"
+],
+[
+"inventar din segmente: {}",
+"inventory from segments: {}"
+],
+[
+"Importat {}: {} ({} triunghiuri{}). Markerii, planul și zonele de excludere au fost păstrați.",
+"Imported {}: {} ({} triangles{}). Markers, plane and exclusion zones were kept."
+],
+[
+"{}% (segmente)",
+"{}% (segments)"
+],
+[
+"Indici: {}",
+"Indices: {}"
+],
+[
+"inventar: {}",
+"inventory: {}"
+],
+[
+"raport exportat în {}: {}",
+"report exported to {}: {}"
+],
+[
+"{} (recon.)",
+"{} (recon.)"
+]
+]
+}

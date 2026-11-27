@@ -1,0 +1,202 @@
+# craniorecon – user guide
+
+The interface is available in **English and Romanian** (toolbar button 🌐; the program restarts in the other
+language). Everything the program produces – interface, log, HTML/PDF report, CSV comments – follows that choice.
+
+```powershell
+.venv\Scripts\python -m craniorecon.gui
+```
+
+## Start: open a specimen
+
+The program starts **with no specimen loaded**. In the panel on the right:
+
+- **New specimen:** the cranium (required), the mandible (optional) and the **orientation**, then
+  **▶ Open the specimen** (~1 min).
+  - **Units** (mm, cm or m) are detected from the size of the skull and converted to mm. Saved files go back to
+    the units and coordinates of your file.
+  - **Orientation:**
+    - **"align automatically"** (default): any file, in any pose. The cranium is fitted onto the statistical shape
+      model from 84 starting orientations, with a fit that also works for partial crania (e.g. without the vault).
+      The log reports the fit; above ~4 mm it says "UNCERTAIN" – then check the orientation.
+    - **"already aligned"**: the file is already anatomically aligned, in an LPS (x = left, y = posterior, z = up)
+      or RAS (x = right, y = anterior, z = up) frame.
+  - After opening, check the orientation with the standard views, then refine the symmetry plane with markers
+    (step 1).
+  - A mandible imported later uses by default the same coordinates as the specimen (same scanner / export).
+- **📂 Open a saved session…:** a folder saved with 💾. The program reopens the source files (`sesiune.json`), then
+  the markers, planes, results, segments and the mandible pose.
+- **Recent:** double-click reopens a specimen.
+
+Try it with the demo specimen `examples/demo_cranium_MUG500_A0277.ply` (a MUG500+ skull with regions removed).
+
+![start](screenshots/01_start.png)
+
+## The window
+
+- **Left:** the 3D view.
+- **Top, two toolbars:** import, session, save, ↶ undo / ↷ redo, standard views, theme, shortcuts, log, language;
+  then cranium / mandible (visible, opaque / transparent), transparency, marker labels, ✋ move with the mouse.
+- **Right, the 6 steps:** **Cranium → Mandible → Articulation → Completion → Segments → Report**. An icon shows the
+  state of each step: green ✓ = done, blue dot = current step, grey circle = to do. Each step starts with a short
+  instruction; **details ▾** opens the full explanation.
+- **Bottom:** the **log** (Ctrl+J) and the **status bar** – during long operations it shows the elapsed time, a
+  progress bar and **⏹ Stop** (it stops at the next safe step).
+- **Theme** light / dark (🌓, Ctrl+Shift+L), kept between sessions.
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+1 … Ctrl+6, Ctrl+0 | views: anterior, right, left, superior, inferior, posterior; fit everything |
+| Alt+1 … Alt+6 | steps 1–6 |
+| Ctrl+Z / Ctrl+Y | undo / redo (markers, planes, exclusion zones, mandible pose, segments) – up to 60 steps |
+| Ctrl+T / Ctrl+Shift+T | cranium / mandible transparent |
+| Ctrl+M, Esc | move with the mouse / leave the mode (also leaves a segmentation tool) |
+| Ctrl+I / Ctrl+Shift+I | import cranium / mandible |
+| Ctrl+O / Ctrl+S | load a session / save everything |
+| Ctrl+J, F1 | log; list of shortcuts |
+
+**3D navigation:** left-click + drag = rotate, Shift + left-click = pan, wheel = zoom,
+**right-click on the bone = the action of the current mode** (place a marker, exclusion zone, segmentation tool,
+landmark).
+
+![dark theme](screenshots/08_dark_theme.png)
+
+## Import, transparency, moving with the mouse
+
+- **📥 Cranium… / 📥 Mandible…** replace or add a bone from another file. With a specimen open, a cranium file can be
+  *a new specimen* or *a version of the open cranium* (e.g. a completed one – markers, plane and zones are kept).
+- **Opaque / transparent** next to each bone, with a **transparency** slider – useful to see the condyle in the
+  fossa or the dental contact through the cranium.
+- **✋ Move with the mouse:** left-click + drag translates the chosen bone (mandible or cranium) along one cranial
+  axis (left–right by default, up–down, anterior–posterior) or freely in the screen plane. The cranium stays the
+  reference frame: "moving the cranium" moves the mandible the other way and the camera with it, so saved files
+  keep your coordinates.
+
+## Step 1–2: Cranium and Mandible – symmetry plane and mirroring
+
+Each part has **its own symmetry plane**.
+
+1. **Suggest automatically** places markers on the profile of the current plane (starting points only).
+2. **Move the markers onto the real landmarks:** select the row, choose *Place marker* and right-click on the bone;
+   the selection moves to the next unplaced marker. Cranium: glabella, nasion, bregma, lambda, opisthocranion, inion,
+   anterior nasal spine, prosthion, incisive foramen, staphylion. Mandible: infradentale, pogonion, gnathion,
+   menton, mental spine. Bilateral pairs only where **both** sides are original.
+3. **Uncheck** uncertain markers (*Used* column).
+4. **Compute the plane from markers** – *Resid. mm* shows each marker's distance to the plane (red above 2 mm).
+5. **Show the mirror image** and check that it falls onto the original bone along the midline.
+6. **Exclusion zones** (right-click with *Exclusion zone*): no mirrored bone is added inside – use them where the
+   mirror would **duplicate** existing structures.
+7. Parameters: *missing threshold* (mirrored bone closer than this to the original counts as asymmetry), *radial
+   filter* (cranium), *voxel* size.
+8. **▶ Run the mirroring** (~3–5 min cranium, ~30 s mandible): beige = original, blue = added.
+
+## Step 3: Articulation
+
+1. **Align the mandible's plane with the cranial plane** (lateral position, roll, yaw).
+2. **Automatic closing (occlusion):** rotation about the condyle + condyle retraction until the teeth touch (~3 min).
+3. **Manual adjustment:** closing (°), roll (°, left down +), anterior/posterior, up/down, lateral (mm).
+4. **Evaluate the occlusion:** cusps in contact, smallest gap, penetration (red above 1.5 mm), condyle position.
+
+## Step 4: Completion of regions missing on both sides
+
+![completion](screenshots/03_completion.png)
+
+**Recommended: statistical shape model** (default): press **▶ Complete** (~2–3 min). The completed shape is the most
+probable one among the real variations of ~440 MUG500+ skulls, fitted only to your bone (original + mirrored). The
+displayed uncertainty is the **expected error from the validation** per region (p95, ~2–4 mm).
+
+- **Complete integrally** (default): everything that is missing, however far from the existing bone (e.g. a whole
+  vault), independently of the mandible pose – so conflicts with the mandible become visible.
+- **Model reference…:** the model is built on one reference skull; *what the reference lacks, the model can never
+  reconstruct*. The dialog lists the library skulls with quality indicators (arch continuity, attached mandible or
+  spine, one-sided gaps). Building a model for another reference takes ~45 min in the background and needs the
+  MUG500+ library (see the README).
+- **Alternatively, from templates** (needs the MUG500+ library): *Rank the library* (~8 min, per specimen), check the
+  templates (click = green preview), choose the geometry (medoid / selected / vote) and complete.
+- **Mandible against the completed cranium:** the **conflict map** colours the mandible – red = enters the bone
+  beyond the expected error, orange = within the error margin, yellow = contact < 1 mm, purple = free – with a
+  summary per zone (condyles, coronoids, rest). Reposition and **Apply and re-evaluate**.
+- **💾 Save the completed cranium** writes the cranium, the mandible in its current pose, the combination, the
+  uncertainty per vertex and the parameters (`results/06_complet/...`).
+
+![uncertainty](screenshots/04_uncertainty.png)
+
+Safety rules: the existing bone is never modified or covered; no bone below the cranial base (template spine); in
+template mode, no bone next to your mandible.
+
+## Step 5: Segments (bones along the sutures, lesions, damage)
+
+![segments](screenshots/05_segments.png)
+
+Divide the original surface into **bones** delimited along the sutures, or **zones** (lesion / pathology,
+taphonomic damage, other). Each segment has a type, bone, side, colour and its area in cm².
+
+1. **▶ Automatic bone segmentation** (~1 min, cranium): the BodyParts3D atlas, fitted to the statistical model and
+   the specimen, gives one segment per bone (and side). A starting point: borders are approximate (a few mm to
+   ~1 cm). For the mandible: **Whole bone = one segment**.
+2. Choose a segment in the table (or **+ Segment…**), then a **tool** – applied with **right-click** (left-click
+   still rotates):
+   - **Brush / Eraser:** right-click + drag; adjustable radius; only the sheet that is hit (not the inner table).
+   - **Lasso:** right-click + drag an outline on the screen; by default only visible faces.
+   - **Line on suture:** right-click on successive points along a suture; between them the line follows the
+     shortest path on the bone. **Close the line**, **New line**, **↶ last point**, **Delete the lines**.
+   - **Fill:** right-click inside a region: everything connected to the point, with the same label and not crossing
+     the lines goes into the chosen segment – e.g. draw the lambdoid over "parietal" and fill the part below with
+     "occipital". Not applied if it would cover over 60% of the part (an open line).
+3. Segments are saved with the session; Ctrl+Z undoes every change.
+
+In the report, the inventory uses the bone segments where they exist, lesion segments become pathology entries and
+damage segments go to taphonomy.
+
+## Step 6: Report – inventory, pathology, taphonomy, craniometry
+
+![report](screenshots/06_report_bones.png)
+
+Everything is computed **on the original bone only**, never on reconstructed bone. The program flags; the observer
+decides.
+
+1. **Identification:** specimen code, individual, observer, site, sex and age (your estimates).
+2. **▶ Analyse the original bone** (~2 min):
+   - bones identified with the BodyParts3D atlas deformed onto the shape model;
+   - **inventory** = how much of each bone's surface the scan covers → Osteoware codes (Buikstra & Ubelaker:
+     1 > 75%, 2 = 25–75%, 3 < 25%, 0 absent);
+   - **vault screening:** local depressions and elevations (open sutures are ignored), rough or porous areas, orbital
+     roofs, **vault thickness** and thickened areas, **fracture margins** (length, thickness, angle to the outer
+     table, roughness, tentative classification).
+3. **Maps on the cranium:** bones, local deviations, roughness, fracture margins, vault thickness, with legends.
+4. **Candidates:** click a row – the camera goes there; **✓ Confirm / ✕ Reject**, Osteoware code (from the
+   Osteoware tables), note. Your lesion segments appear as *lesion (segment)*, with bone, side, area and aspect
+   (ectocranial / endocranial).
+5. **Inventory:** codes can be changed (marked "modified" in the report); **↻ Inventory from segments**.
+6. **Craniometry:** 25 landmarks (g, n, b, l, op, o, ba, ns, pr; bilateral eu, ft, zy, d, ec, orbital margins, al,
+   ecm), placed with right-click on the **completed** cranium if there is one; **Suggest (g, op, eu, zy)**; each
+   landmark is green on original bone, orange on reconstructed bone. 19 measurements with Osteoware names (GOL,
+   XCB, ZYB, WFB, BBH, BNL, BPL, NPH, NLH, NLB, OBH, OBB, MAB, FRC/FARC, PAC/PARC, OCC/OARC – arcs on the surface),
+   each *observed* or *from the reconstruction*, and the cranial, orbital, nasal and upper facial indices.
+7. **Taphonomy:** weathering (Behrensmeyer), colour, staining, adherents, cultural / curation modifications,
+   natural damage, comments.
+8. **📄 Export the report** → `results/10_raport/<cranium file name>/`: `raport.html`, `raport.pdf`, CSV files with
+   Osteoware field names (`inventar_`, `patologii_`, `tafonomie_`, `craniometrie_osteoware.csv`), landmarks
+   (`landmarkuri_RAS.fcsv` for 3D Slicer, `landmarkuri_coordonate_fisier.csv` in your file's coordinates – e.g. for a
+   facial approximation program) and `stare_raport.json` (your assessment).
+
+![craniometry](screenshots/07_report_craniometry.png)
+
+**Limits:** the scan has no colour – staining, burning and the colour of fracture margins (the main peri- vs
+postmortem criterion) are assessed on the bone; pores smaller than ~2× the scan resolution are not visible;
+candidates are geometric flags, not diagnoses.
+
+## Saving
+
+**💾 Save** (Ctrl+S) writes into the session folder (chosen the first time): markers (JSON and `.fcsv`), planes,
+exclusion zones, results in your file's coordinates and units, the mandible pose, segments and `sesiune.json` (the
+source files and their transformation – the session reopens identically). Completion, ranking and report outputs
+have one folder per specimen under `results/`.
+
+## Known limitations
+
+- Automatic marker and landmark suggestions are simple and must be checked.
+- Mirroring and completion work on a voxel volume: the added surface is slightly smoothed; the original bone is
+  never changed.
+- Without glenoid fossae the condyle position comes from the occlusion and the reconstructed fossae; judge it
+  anatomically.
