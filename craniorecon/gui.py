@@ -117,6 +117,10 @@ def primary(b: QtWidgets.QPushButton) -> QtWidgets.QPushButton:
     return b
 
 
+PROV_COL = {"observat": "#0ca30c", "oglindit": "#2a78d6", "model": "#b8701a", "reconstruit": "#b8701a"}
+SOURCE_RO = {"observat": "observat", "oglindit": "din oglindire", "model": "din model", "reconstruit": "din reconstrucție"}
+
+
 def step_icon(state: str) -> QtGui.QIcon:
     """'done' = green check, 'current' = blue dot, 'todo' = grey ring."""
     pm = QtGui.QPixmap(36, 36); pm.fill(QtCore.Qt.transparent)
@@ -852,8 +856,12 @@ class CompletionPanel(QtWidgets.QWidget):
             gi = regs.index(sel)
         def done(r):
             self.ctx = ctx; self._done(r)
-        self.app.run_async(lambda: complete(ctx, regs, spacing=sp, vote=vote, exclude=excl, mode=mode,
-                                            geom_index=gi, midline_bridge=br), done,
+
+        def job():
+            full, unc, st = complete(ctx, regs, spacing=sp, vote=vote, exclude=excl, mode=mode, geom_index=gi,
+                                     midline_bridge=br)
+            return full, unc, st, self.hybrid_of(full, F)
+        self.app.run_async(job, done,
                            f"completare ({len(regs)} șabloane pentru incertitudine, ~{1 + len(regs) // 3} min)…")
 
     def run_ssm(self, sp, br):
@@ -875,20 +883,43 @@ class CompletionPanel(QtWidgets.QWidget):
                                             roi_kw=None if not full_skull else dict(use_mandible=False, max_dist=250.0),
                                             log=lambda *a: None)
             st["fara_excludere_mandibula"] = full_skull
-            return ctx, (full, unc, st)
+            return ctx, (full, unc, st, self.hybrid_of(full, F))
 
         def done(r):
             self.ctx = r[0]; self._done(r[1])
         self.app.run_async(job, done, "completare cu modelul statistic de formă (~2–3 min)…")
 
+    def hybrid_of(self, full_c, F):
+        """(worker) Hybrid completed cranium: the original scan exactly + the added bone; how far the closed (voxel)
+        version strays from the original bone. Cranial frame."""
+        from . import provenance as pvn
+        orig = o3d.geometry.TriangleMesh(self.app.S.parts["craniu"].mesh); orig.transform(F)
+        hyb, lab, idx = pvn.hybrid(orig, full_c, return_index=True)
+        return hyb, lab, pvn.deviation(orig, full_c), pvn.summary(lab, hyb), idx
+
     def _done(self, out):
-        full, unc, st = out
+        full, unc, st = out[:3]
         self.result_c = o3d.geometry.TriangleMesh(full)          # cranial frame copy, for the conflict map
         full.transform(self.Finv()); self.result, self.unc, self.stats = full, unc, st
+        self.hybrid = self.prov = self.unc_hybrid = None
+        if len(out) > 3 and out[3] is not None:
+            hyb, lab, dev, areas = out[3][:4]
+            hyb.transform(self.Finv()); self.hybrid, self.prov = hyb, lab
+            if len(out[3]) > 4 and unc is not None:          # uncertainty carried over to the hybrid's vertices
+                idx = out[3][4]; self.unc_hybrid = np.where(idx >= 0, np.asarray(unc)[np.maximum(idx, 0)], 0.0)
+            st["deviatie_os_original_in_varianta_inchisa"] = dev; st["arie_pe_provenienta_cm2"] = areas
+            self.app.log(f"craniul hibrid păstrează scanarea originală exact (observat {areas['observat']} cm², oglindit "
+                         f"{areas['oglindit']} cm², model {areas['model']} cm²); varianta închisă (voxeli) abate osul original "
+                         f"cu > 1 mm pe {dev['peste_1_mm_procent']}% din suprafață (max {dev['max_mm']} mm)")
         self.conf = None
         if st.get("mode") == "ssm":
-            kind = ("eroare așteptată din validare (p95 pe regiune)" if st.get("uncertainty") == "empiric"
-                    else "abatere posterioară a modelului")
+            kind = ({"empiric_distanta": "eroare așteptată din validare (p95 pe regiune și distanța față de osul păstrat, "
+                                         "scalată cu potrivirea pe osul existent)",
+                     "empiric": "eroare așteptată din validare (p95 pe regiune)"}.get(st.get("uncertainty"),
+                                                                                 "abatere posterioară a modelului"))
+            if st.get("incertitudine_extrapolata_procent"):
+                kind += (f"; {st['incertitudine_extrapolata_procent']:.0f}% din osul adăugat e dincolo de distanțele "
+                         f"validate ({st['distanta_max_validata_mm']:.0f} mm), acolo valoarea e extrapolată")
             warn = ""
             if st.get("lipsuri_unilaterale_model"):
                 warn = (" ATENȚIE: modelul are os doar pe o parte în: " + ", ".join(st["lipsuri_unilaterale_model"]) +
@@ -1004,7 +1035,7 @@ class CompletionPanel(QtWidgets.QWidget):
     def reset_result(self):
         """The cranium was replaced (import): the completion and the conflict map no longer apply."""
         self.ctx = None; self.rank_ctx = None; self.regs = []; self.result = None; self.result_c = None; self.unc = None
-        self.conf = None; self.conf_mesh = None; self._prev = None
+        self.conf = None; self.conf_mesh = None; self._prev = None; self.hybrid = self.prov = self.unc_hybrid = None
         self.table.setRowCount(0)
         self.lbl_conf.setText("")
         self.draw()
@@ -1017,7 +1048,15 @@ class CompletionPanel(QtWidgets.QWidget):
         out = self.out_dir; out.mkdir(parents=True, exist_ok=True)
         S = self.app.S
         Minv = np.linalg.inv(S.T_in)                      # back to the input files' coordinates and units
-        cr = o3d.geometry.TriangleMesh(self.result); cr.transform(Minv); save_mesh(cr, out / "craniu_complet_cadru_aliniat.ply")
+        closed = o3d.geometry.TriangleMesh(self.result); closed.transform(Minv)
+        save_mesh(closed, out / "craniu_complet_inchis_cadru_aliniat.ply")          # watertight (voxel) version
+        cr = closed
+        if getattr(self, "hybrid", None) is not None:      # default: the original scan exactly + the added bone
+            cr = o3d.geometry.TriangleMesh(self.hybrid); cr.transform(Minv)
+            np.save(out / "provenienta_per_vertex.npy", self.prov)
+            if getattr(self, "unc_hybrid", None) is not None:
+                np.save(out / "incertitudine_hibrid_mm_per_vertex.npy", self.unc_hybrid)
+        save_mesh(cr, out / "craniu_complet_cadru_aliniat.ply")
         if S.has_mandible:
             M = S.parts["mandibula"]
             md = o3d.geometry.TriangleMesh(M.result if M.result is not None else M.mesh)
@@ -1687,11 +1726,24 @@ class ReportPanel(QtWidgets.QWidget):
         """Completed skull (step 4) if there is one, else the cranium as opened; original bone tells them apart."""
         from .craniometry import MeasureSurface
         S = self.app.S; compl = getattr(self.app, "compl", None)
-        surf = compl.result if compl is not None and compl.result is not None else S.parts["craniu"].disp
+        hyb = getattr(compl, "hybrid", None) if compl is not None else None
+        if hyb is not None:
+            surf, labels = hyb, compl.prov
+        elif compl is not None and compl.result is not None:
+            from .provenance import labels_from_colors
+            surf = compl.result; labels = labels_from_colors(surf)
+        else:
+            surf, labels = S.parts["craniu"].disp, None
         key = (id(surf), id(S.parts["craniu"].disp))
         if self._surf_key != key:
-            self._surf = MeasureSurface(surf, S.parts["craniu"].disp); self._surf_key = key
-            self._surf_name = "craniul completat (pasul 4)" if surf is not S.parts["craniu"].disp else "craniul deschis"
+            self._surf = MeasureSurface(surf, S.parts["craniu"].disp, labels=labels); self._surf_key = key
+            self._surf_name = ("craniul completat hibrid (pasul 4)" if hyb is not None else
+                               "craniul completat (pasul 4)" if surf is not S.parts["craniu"].disp else "craniul deschis")
+            lm = self.state.get("landmarks", {})            # a new surface: the provenance of every landmark changes
+            if lm:
+                st = self._surf.status(np.array([v["pos"] for v in lm.values()], float))
+                for v, s in zip(lm.values(), st):
+                    v["status"] = str(s)
         return self._surf
 
     def lm_key(self):
@@ -1711,7 +1763,7 @@ class ReportPanel(QtWidgets.QWidget):
             for j, t in enumerate((name, SIDE_RO[side], st)):
                 it = QtWidgets.QTableWidgetItem(t); it.setFlags(it.flags() & ~QtCore.Qt.ItemIsEditable); it.setToolTip(descr)
                 if j == 2 and v is not None:
-                    it.setForeground(QtGui.QColor("#0ca30c" if v.get("status") == "observat" else "#b8701a"))
+                    it.setForeground(QtGui.QColor(PROV_COL.get(v.get("status"), "#b8701a")))
                 self.t_lm.setItem(i, j, it)
         if sel in ks:
             self.t_lm.selectRow(ks.index(sel))
@@ -1728,22 +1780,22 @@ class ReportPanel(QtWidgets.QWidget):
           try:
             surf = self.measure_surface()
             self.lbl_surf.setText(f"Suprafața de măsurare: {self._surf_name}. Verde = landmark pe os original, "
-                                  "portocaliu = pe os reconstruit.")
+                                  "albastru = pe os oglindit, portocaliu = pe os prezis de model.")
           except Exception as e:
             self.lbl_surf.setText(f"suprafața de măsurare nu e disponibilă: {e}")
         self.meas = measure(lm, surf) if lm else measure({}, None)
         self.t_ms.setRowCount(len(self.meas))
         for i, r in enumerate(self.meas):
-            src = "" if r["value"] is None else ("observat" if r["observed"] else "din reconstrucție")
+            src = "" if r["value"] is None else SOURCE_RO.get(r.get("source"), "din reconstrucție")
             for j, t in enumerate((r["code"], r["descr"] + (f" ({r['side']})" if r.get("side") else ""),
                                    "—" if r["value"] is None else f"{r['value']:.1f}", src)):
                 it = QtWidgets.QTableWidgetItem(t); it.setFlags(it.flags() & ~QtCore.Qt.ItemIsEditable)
-                if j == 3 and src == "din reconstrucție":
-                    it.setForeground(QtGui.QColor("#b8701a"))
+                if j == 3 and r.get("source") not in (None, "observat"):
+                    it.setForeground(QtGui.QColor(PROV_COL.get(r.get("source"), "#b8701a")))
                 self.t_ms.setItem(i, j, it)
         self.t_ms.resizeColumnToContents(0); self.t_ms.resizeColumnToContents(2)
         idx = indices(self.meas)
-        self.lbl_idx.setText(tr("Indici:") + " " + ("; ".join(f"{tr(d['name'])} {d['value']:.1f}" + ("" if d["observed"] else " (recon.)")
+        self.lbl_idx.setText(tr("Indici:") + " " + ("; ".join(f"{tr(d['name'])} {d['value']:.1f}" + ("" if d["observed"] else f" ({tr(SOURCE_RO.get(d.get('source'), 'din reconstrucție'))})")
                                                             for d in idx) if idx else tr("— (lipsesc măsurătorile)")))
 
     def place_landmark(self, world):
@@ -1752,8 +1804,7 @@ class ReportPanel(QtWidgets.QWidget):
         if k is None:
             self.app.log("Selectează întâi un landmark în tabel."); return
         surf = self.measure_surface()
-        self.state["landmarks"][k] = dict(pos=list(map(float, world)), src="manual",
-                                          status="observat" if surf.on_original(world)[0] else "reconstruit")
+        self.state["landmarks"][k] = dict(pos=list(map(float, world)), src="manual", status=surf.status(world)[0])
         ks = keys(); lm = self.state["landmarks"]
         nxt = next((j for j in list(range(ks.index(k) + 1, len(ks))) + list(range(ks.index(k))) if ks[j] not in lm), ks.index(k))
         self.fill_lm(); self.t_lm.selectRow(nxt); self.draw_lm()
@@ -1768,7 +1819,7 @@ class ReportPanel(QtWidgets.QWidget):
         new = suggest(surf.V, F, braincase_centre(C, Plane([1.0, 0.0, 0.0], 0.0)), {k: v["pos"] for k, v in lm.items()},
                       main=surf.main)
         for k, p in new.items():
-            lm[k] = dict(pos=p, src="auto", status="observat" if surf.on_original(np.asarray(p))[0] else "reconstruit")
+            lm[k] = dict(pos=p, src="auto", status=surf.status(np.asarray(p))[0])
         self.app.log(f"landmark-uri propuse: {', '.join(new) or 'niciunul nou'} (verifică-le pe craniu)")
         self.fill_lm(); self.draw_lm()
 
@@ -1779,7 +1830,7 @@ class ReportPanel(QtWidgets.QWidget):
         for k in ("g", "n", "b", "l", "op", "pr"):
             m = ms.get(k)
             if m is not None and m.pos is not None:
-                lm[k] = dict(pos=list(map(float, m.pos)), src="markeri", status="observat" if surf.on_original(np.asarray(m.pos))[0] else "reconstruit")
+                lm[k] = dict(pos=list(map(float, m.pos)), src="markeri", status=surf.status(np.asarray(m.pos))[0])
                 got.append(k)
         self.app.log(f"preluat din markerii planului: {', '.join(got) or 'nimic'}"); self.fill_lm(); self.draw_lm()
 
@@ -1795,7 +1846,7 @@ class ReportPanel(QtWidgets.QWidget):
         lm = self.state.get("landmarks", {})
         if lm:
             P = np.array([v["pos"] for v in lm.values()])
-            col = np.array([[12, 163, 12] if v.get("status") == "observat" else [184, 112, 26] for v in lm.values()], np.uint8)
+            col = np.array([QtGui.QColor(PROV_COL.get(v.get("status"), "#b8701a")).getRgb()[:3] for v in lm.values()], np.uint8)
             pd = pv.PolyData(P); pd.point_data["rgb"] = col
             p.add_points(pd, scalars="rgb", rgb=True, render_points_as_spheres=True, point_size=13, name="rap_lm", pickable=False)
             p.add_point_labels(P, list(lm), font_size=11, point_size=1, shape_opacity=0.5, always_visible=True,
@@ -2081,8 +2132,15 @@ class StartPage(QtWidgets.QWidget):
         for k, v in self.FRAME_TXT.items():
             self.cmb_frame.addItem(v, k)
         f.addWidget(QtWidgets.QLabel("Orientare"), 2, 0); f.addWidget(self.cmb_frame, 2, 1, 1, 2)
+        self.cmb_units = QtWidgets.QComboBox()
+        for k in ("auto", "mm", "cm", "m"):
+            self.cmb_units.addItem(k, k)
+        self.lbl_units = QtWidgets.QLabel(""); self.lbl_units.setObjectName("muted"); self.lbl_units.setWordWrap(True)
+        f.addWidget(QtWidgets.QLabel("Unități"), 3, 0); f.addWidget(self.cmb_units, 3, 1); f.addWidget(self.lbl_units, 4, 1, 1, 2)
+        self.ed_cr.editingFinished.connect(self.check_units)
         b_open = primary(QtWidgets.QPushButton("▶ Deschide specimenul")); b_open.clicked.connect(self.open_new)
-        f.addWidget(b_open, 3, 0, 1, 3)
+        f.addWidget(b_open, 5, 0, 1, 3)
+        self._units_needed = False
         L.addWidget(g)
         b_sess = QtWidgets.QPushButton("📂 Deschide o sesiune salvată…"); b_sess.clicked.connect(self.app.load_session)
         L.addWidget(b_sess)
@@ -2104,6 +2162,34 @@ class StartPage(QtWidgets.QWidget):
                                                       "Mesh-uri (*.ply *.obj *.stl *.off);;Toate fișierele (*)")
         if fn:
             ed.setText(fn)
+            if ed is self.ed_cr:
+                self.check_units()
+
+    def check_units(self):
+        """Size of the cranium file -> plausible units; when two readings are plausible (a 40 mm fragment in mm
+        or a 400 mm skull in cm) the user must choose before opening."""
+        from .session import UNITS, detect_units, mesh_diagonal
+        fn = self.ed_cr.text().strip()
+        self._units_needed = False
+        if not fn or not Path(fn).exists():
+            self.lbl_units.setText(""); return
+        QtWidgets.QApplication.setOverrideCursor(QtCore.Qt.WaitCursor)
+        try:
+            d = mesh_diagonal(o3d.io.read_triangle_mesh(fn))
+        finally:
+            QtWidgets.QApplication.restoreOverrideCursor()
+        f, cands = detect_units(d)
+        sizes = " · ".join(f"{UNITS[c]} → {d * c:.0f} mm" for c in (1.0, 10.0, 1000.0))
+        if f is not None:
+            self.cmb_units.setCurrentIndex(self.cmb_units.findData(UNITS[f]))
+            self.lbl_units.setText(tr("Diagonala fișierului:") + f" {d:.4g} ({sizes}). " + tr("Detectat:") + f" {UNITS[f]}.")
+        else:
+            self.cmb_units.setCurrentIndex(0); self._units_needed = True
+            self.lbl_units.setText("<span style='color:#b8701a'>" + tr("Unități ambigue – alege-le:") + f"</span> {d:.4g} = {sizes}")
+
+    def units(self):
+        u = self.cmb_units.currentData()
+        return None if u == "auto" else u
 
     def refresh(self):
         self.lst.clear()
@@ -2124,18 +2210,24 @@ class StartPage(QtWidgets.QWidget):
             QtWidgets.QMessageBox.warning(self, "Craniu", "Alege fișierul craniului."); return
         if md and not Path(md).exists():
             QtWidgets.QMessageBox.warning(self, "Mandibulă", "Fișierul mandibulei nu există."); return
-        self.app.open_specimen(cr, md or None, self.cmb_frame.currentData())
+        self.check_units()
+        if self._units_needed and self.units() is None:
+            QtWidgets.QMessageBox.warning(self, "Unități", "Mărimea fișierului se potrivește cu mai multe unități. "
+                                          "Alege unitatea (mm, cm sau m) înainte de deschidere.")
+            return
+        self.app.open_specimen(cr, md or None, self.cmb_frame.currentData(), units=self.units())
 
     def open_recent(self):
         r = self._sel()
         if r:
-            self.app.open_specimen(r["cr"], r.get("md"), r.get("frame", "aliniat"))
+            self.app.open_specimen(r["cr"], r.get("md"), r.get("frame", "aliniat"), units=r.get("units"))
 
     def fill_from_recent(self):
         r = self._sel()
         if r:
             self.ed_cr.setText(r["cr"]); self.ed_md.setText(r.get("md") or "")
             self.cmb_frame.setCurrentIndex(max(self.cmb_frame.findData(r.get("frame", "aliniat")), 0))
+            self.cmb_units.setCurrentIndex(max(self.cmb_units.findData(r.get("units") or "auto"), 0)); self.check_units()
 
     def remove_recent(self):
         i = self.lst.currentRow(); rec = self.app.recents()
@@ -2203,9 +2295,9 @@ class MainWindow(QtWidgets.QMainWindow):
             self.settings.setValue("recente_initializate", True)
         return rec
 
-    def add_recent(self, cr, md, frame):
+    def add_recent(self, cr, md, frame, units=None):
         rec = [r for r in self.recents() if not (r["cr"] == str(cr) and r.get("md") == (str(md) if md else None))]
-        rec.insert(0, dict(cr=str(cr), md=str(md) if md else None, frame=frame))
+        rec.insert(0, dict(cr=str(cr), md=str(md) if md else None, frame=frame, units=units))
         self.settings.setValue("recente", json.dumps(rec[:8]))
 
     def last_dir(self) -> Path:
@@ -2223,15 +2315,15 @@ class MainWindow(QtWidgets.QMainWindow):
         if self.S is not None:
             self.stack.setCurrentIndex(1)
 
-    def open_specimen(self, cr, md=None, frame="aliniat", session_dir=None):
+    def open_specimen(self, cr, md=None, frame="aliniat", session_dir=None, units=None):
         if self.job is not None:
             self.log("O operație rulează deja; așteaptă să se termine."); return
 
         def job():
-            S = Session(cr, md, frame=frame, defaults=False)
+            S = Session(cr, md, frame=frame, defaults=False, units=units)
             items = S.load_saved(session_dir) if session_dir else []
             return S, items
-        self.add_recent(cr, md, frame)
+        self.add_recent(cr, md, frame, units)
         self.save_dir = Path(session_dir) if session_dir else None
         self.run_async(job, self._opened, f"deschidere {Path(cr).name}" + (f" + {Path(md).name}" if md else "") + " (~1 min)…")
 
@@ -2559,7 +2651,13 @@ class MainWindow(QtWidgets.QMainWindow):
         pe = QtWidgets.QApplication.processEvents
         f = Path(__file__).resolve().parents[1] / "results/06_complet/craniu_complet_cadru_aliniat.ply"
         m = load_mesh(f); m.transform(self.S.T_in); m.compute_vertex_normals()
-        self.compl.result = m; self.compl.unc = np.zeros(len(m.vertices))
+        self.compl.result = m; self.compl.unc = np.zeros(len(m.vertices)); self.compl.stats = {}
+        from . import provenance as pvn
+        hyb, lab, idx = pvn.hybrid(self.S.parts["craniu"].mesh, m, return_index=True)
+        self.compl.hybrid, self.compl.prov = hyb, lab
+        self.compl.unc_hybrid = np.where(idx >= 0, self.compl.unc[np.maximum(idx, 0)], 0.0)
+        print("HIBRID", len(hyb.triangles), np.bincount(lab, minlength=3).tolist(), pvn.summary(lab, hyb),
+              pvn.deviation(self.S.parts["craniu"].mesh, m, 50000), flush=True)
         ss = self.segp.segset("craniu", create=True)
         sid = ss.add("leziune test", "leziune", None, None)
         c = ss.C[np.argmax(ss.C[:, 2])]; ss.labels[ss.brush(c, ss.N[np.argmax(ss.C[:, 2])], 6.0)] = sid
@@ -2581,7 +2679,7 @@ class MainWindow(QtWidgets.QMainWindow):
         if len(cand):
             from .craniometry import keys
             rp.t_lm.selectRow(keys().index("n")); rp.place_landmark(surf.V[cand[np.argmax(C[cand, 1])]])
-        print("MASURATORI", [(r["code"], r["value"], "obs" if r["observed"] else "recon") for r in rp.meas if r["value"]], flush=True)
+        print("MASURATORI", [(r["code"], r["value"], r.get("source")) for r in rp.meas if r["value"]], flush=True)
         print("INDICI", rp.lbl_idx.text(), flush=True)
         self._view((-1, 0.3, 0.2), (0, 0, 1)); pe(); self.plotter.screenshot(str(out / "gui_3d_craniometrie.png"))
         self.grab().save(str(out / "gui_fereastra_craniometrie.png"))
@@ -2591,6 +2689,8 @@ class MainWindow(QtWidgets.QMainWindow):
         h = (rp.out / "raport.html").read_text(encoding="utf-8")
         print("HTML", "Craniometrie" in h, "leziune (segment)" in h, "Zone deteriorate" in h, flush=True)
         print((rp.out / "craniometrie_osteoware.csv").read_text(encoding="utf-8-sig")[:400], flush=True)
+        self.compl.out_dir = out / "completare"; self.compl.save(); pe()
+        print("SALVARE", sorted(p.name for p in self.compl.out_dir.glob("*.*")), flush=True)
         print("SELFTEST OK", flush=True); QtCore.QTimer.singleShot(300, QtWidgets.QApplication.quit)
 
     def _selftest_seg(self):

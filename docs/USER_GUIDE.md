@@ -13,8 +13,10 @@ The program starts **with no specimen loaded**. In the panel on the right:
 
 - **New specimen:** the cranium (required), the mandible (optional) and the **orientation**, then
   **▶ Open the specimen** (~1 min).
-  - **Units** (mm, cm or m) are detected from the size of the skull and converted to mm. Saved files go back to
-    the units and coordinates of your file.
+  - **Units** (mm, cm or m): *auto* reads them from the size of the object (a plausible bone is 25–400 mm across)
+    and shows what it found under the file. When the size fits more than one unit (e.g. a 30 mm fragment or a
+    300 mm skull written in cm), the program does not guess: choose the unit before opening. Everything is converted
+    to mm; saved files go back to the units and coordinates of your file.
   - **Orientation:**
     - **"align automatically"** (default): any file, in any pose. The cranium is fitted onto the statistical shape
       model from 84 starting orientations, with a fit that also works for partial crania (e.g. without the vault).
@@ -116,8 +118,19 @@ displayed uncertainty is the **expected error from the validation** per region (
 - **Mandible against the completed cranium:** the **conflict map** colours the mandible – red = enters the bone
   beyond the expected error, orange = within the error margin, yellow = contact < 1 mm, purple = free – with a
   summary per zone (condyles, coronoids, rest). Reposition and **Apply and re-evaluate**.
-- **💾 Save the completed cranium** writes the cranium, the mandible in its current pose, the combination, the
-  uncertainty per vertex and the parameters (`results/06_complet/...`).
+- **Two versions of the completed cranium.** The mirroring and the completion work on a voxel volume, which
+  re-creates the original bone slightly smoothed (thin structures – teeth, orbital walls, nasal bones – can be
+  thinned or thickened). So the program also builds a **hybrid cranium**: your original scan **exactly as it is** plus
+  only the added bone, each vertex tagged *observed* / *mirrored* / *model*. The log reports the area of each part
+  and how far the closed (voxel) version strays from your original bone (e.g. > 1 mm on ~4–5% of the surface).
+- **💾 Save the completed cranium** writes (`results/06_complet/<specimen>/`):
+  - `craniu_complet_cadru_aliniat.ply` – the **hybrid** cranium (use it for measurements and for display; it is not
+    watertight: a seam of ~0.6 mm stays where added bone meets original bone);
+  - `craniu_complet_inchis_cadru_aliniat.ply` – the **closed** voxel version (watertight: 3D printing, volumes);
+  - `provenienta_per_vertex.npy` – provenance of every vertex of the hybrid (0 observed, 1 mirrored, 2 model) and
+    `incertitudine_hibrid_mm_per_vertex.npy` – its expected error per vertex (0 on original bone);
+  - the mandible in its current pose, the combination, the uncertainty per vertex of the closed version and the
+    parameters (`completare.json`, with the deviation of the closed version and the area per provenance).
 
 ![uncertainty](screenshots/04_uncertainty.png)
 
@@ -169,10 +182,13 @@ decides.
    (ectocranial / endocranial).
 5. **Inventory:** codes can be changed (marked "modified" in the report); **↻ Inventory from segments**.
 6. **Craniometry:** 25 landmarks (g, n, b, l, op, o, ba, ns, pr; bilateral eu, ft, zy, d, ec, orbital margins, al,
-   ecm), placed with right-click on the **completed** cranium if there is one; **Suggest (g, op, eu, zy)**; each
-   landmark is green on original bone, orange on reconstructed bone. 19 measurements with Osteoware names (GOL,
-   XCB, ZYB, WFB, BBH, BNL, BPL, NPH, NLH, NLB, OBH, OBB, MAB, FRC/FARC, PAC/PARC, OCC/OARC – arcs on the surface),
-   each *observed* or *from the reconstruction*, and the cranial, orbital, nasal and upper facial indices.
+   ecm), placed with right-click on the **completed** (hybrid) cranium if there is one; **Suggest (g, op, eu, zy)**.
+   Each landmark has one of three sources: **green = original bone**, **blue = mirrored bone** (the symmetric bone of
+   the same individual), **orange = predicted by the model** (with its uncertainty). 19 measurements with Osteoware
+   names (GOL, XCB, ZYB, WFB, BBH, BNL, BPL, NPH, NLH, NLB, OBH, OBB, MAB, FRC/FARC, PAC/PARC, OCC/OARC – arcs on the
+   surface) and the cranial, orbital, nasal and upper facial indices; the source of each is the **least reliable**
+   of its points (for arcs, of the whole path). The CSV comment lists the measurements from mirroring and from the
+   model.
 7. **Taphonomy:** weathering (Behrensmeyer), colour, staining, adherents, cultural / curation modifications,
    natural damage, comments.
 8. **📄 Export the report** → `results/10_raport/<cranium file name>/`: `raport.html`, `raport.pdf`, CSV files with
@@ -196,7 +212,7 @@ have one folder per specimen under `results/`.
 ## Known limitations
 
 - Automatic marker and landmark suggestions are simple and must be checked.
-- Mirroring and completion work on a voxel volume: the added surface is slightly smoothed; the original bone is
-  never changed.
+- Mirroring and completion work on a voxel volume: the added surface is slightly smoothed. The hybrid cranium keeps
+  your original scan exactly; the closed version is a voxel re-creation of it (its deviation is in the log).
 - Without glenoid fossae the condyle position comes from the occlusion and the reconstructed fossae; judge it
   anatomically.

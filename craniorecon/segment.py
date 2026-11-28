@@ -124,6 +124,7 @@ class SegmentSet:
     def _vertex_graph(self):
         if self._vg is None:
             E = np.vstack([self.F[:, [0, 1]], self.F[:, [1, 2]], self.F[:, [2, 0]]])
+            E = np.unique(np.sort(E, 1), axis=0)          # an inner edge belongs to 2 triangles: count it once
             w = np.linalg.norm(self.V[E[:, 0]] - self.V[E[:, 1]], axis=1)
             n = len(self.V)
             self._vg = sp.coo_matrix((np.r_[w, w], (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), shape=(n, n)).tocsr()

@@ -232,16 +232,19 @@ def build_html(state: dict, res: dict, imgs: dict, embed=True) -> str:
         + "".join(_img(f, embed) for f in imgs.get("margini", [])) + f"<p class='muted'>{legend_html(3)}</p>" + dmg)
     cm = state.get("_craniometrie")
     if cm:
+        srcro = {"observat": "observat", "oglindit": "<b>din oglindire</b>", "model": "<b>din model</b>",
+                 "reconstruit": "<b>din reconstrucție</b>"}
         mrows = [[e(r["code"]), e(r["descr"]), e(r["points"]) + (f" ({SIDE_RO_R.get(r['side'], '')})" if r.get("side") else ""),
-                  f"{r['value']:.1f}", "observat" if r["observed"] else "<b>din reconstrucție</b>"]
+                  f"{r['value']:.1f}", srcro.get(r.get("source") or ("observat" if r["observed"] else "reconstruit"))]
                  for r in cm["rows"] if r["value"] is not None]
-        irows = [[e(tr(i["name"])), e(i["formula"]), f"{i['value']:.1f}", "observat" if i["observed"] else "din reconstrucție"]
-                 for i in cm["indices"]]
+        irows = [[e(tr(i["name"])), e(i["formula"]), f"{i['value']:.1f}",
+                  srcro.get(i.get("source") or ("observat" if i["observed"] else "reconstruit"))] for i in cm["indices"]]
         missing = [r["code"] for r in cm["rows"] if r["value"] is None]
         out.append("<h2>Craniometrie</h2>"
                    f"<p>Măsurate pe {e(cm['surface'])}. Distanțele sunt corzi în linie dreaptă, iar arcurile urmează suprafața "
-                   "(drum minim, netezit). O măsurătoare e <i>observată</i> doar dacă toate punctele ei (și, la arcuri, tot drumul) "
-                   "stau pe os original; altfel provine din reconstrucție și are incertitudinea acesteia.</p>"
+                   "(drum minim, netezit). Sursa unei măsurători e partea cea mai puțin sigură dintre punctele ei (și, la arcuri, "
+                   "tot drumul): <i>observat</i> = os original, <i>din oglindire</i> = osul simetric al aceluiași individ, "
+                   "<i>din model</i> = prezis de modelul statistic, cu incertitudinea acestuia.</p>"
                    + (_table(["Cod", "Măsurătoare", "Puncte", "mm", "Sursă"], mrows) if mrows else "<p>Nicio măsurătoare.</p>")
                    + (_table(["Indice", "Formula", "Valoare", "Sursă"], irows) if irows else "")
                    + (f"<p class='muted'>Neîncă măsurate: {', '.join(missing)}.</p>" if missing else ""))
@@ -343,13 +346,15 @@ def export_craniometry(out: Path, ident: dict, rows: list) -> Path:
     import csv
     f = out / "craniometrie_osteoware.csv"
     codes = [r["code"] for r in rows]
-    recon = [r["code"] for r in rows if r["value"] is not None and not r["observed"]]
+    mir = [r["code"] for r in rows if r["value"] is not None and r.get("source") == "oglindit"]
+    recon = [r["code"] for r in rows if r["value"] is not None and not r["observed"] and r.get("source") != "oglindit"]
     with open(f, "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh, delimiter=";")
         w.writerow(["Catkey", "Indiv", "RECR"] + codes + ["Comments"])
         w.writerow([ident.get("Catkey", ""), ident.get("Indiv", ""), ident.get("RECR", "")]
                    + ["" if r["value"] is None else f"{r['value']:.1f}" for r in rows]
-                   + [(tr("din reconstrucție:") + " " + ", ".join(recon)) if recon else ""])
+                   + ["; ".join(x for x in ((tr("din oglindire:") + " " + ", ".join(mir)) if mir else "",
+                                            (tr("din model:") + " " + ", ".join(recon)) if recon else "") if x)])
     return f
 
 

@@ -475,8 +475,28 @@ def complete_ssm(ctx: SpecimenContext, ssm: SSM, sigma=2.0, spacing=0.5, exclude
     V = np.asarray(full.vertices)
     unc = np.zeros(len(V))
     reg_err = regional_error() if uncertainty in ("auto", "empiric") else None
+    from . import uncertainty as unc_mod
+    tab = unc_mod.load() if uncertainty in ("auto", "empiric") else None
+    extra = {}
     if new.any():
-        if reg_err:
+        if tab:                     # region x distance to the preserved bone x quality of the fit (uncertainty.py)
+            from .frame import Plane
+            from .mirror import braincase_centre
+            from .validate import region_of
+            from .voxel import unsigned_distance_to_mesh
+            rg = region_of(V[new], braincase_centre(np.asarray(ctx.cranium.vertices), Plane([1.0, 0.0, 0.0], 0.0)))
+            dist = unsigned_distance_to_mesh(ctx.cranium, V[new])
+            unc[new], far = unc_mod.predict(tab, rg, dist, info.get("resid_median"))
+            lo, hi = tab.get("resid_range_mm", [None, None])
+            extra = dict(incertitudine_model="regiune x distanță x potrivire", incertitudine_validare_cazuri=tab["n_cases"],
+                         incertitudine_acoperire_loo_procent=tab.get("acoperire_loo", {}).get("distanta_medie"),
+                         incertitudine_extrapolata_procent=round(float(100 * far.mean()), 1),
+                         distanta_max_validata_mm=tab["max_dist_mm"],
+                         potrivire_in_afara_validarii=bool(lo is not None and not lo <= info.get("resid_median", lo) <= hi))
+            if far.any():
+                log(f"ATENȚIE: {100 * far.mean():.0f}% din osul adăugat e la peste {tab['max_dist_mm']:.0f} mm de osul "
+                    f"păstrat, dincolo de distanțele validate; incertitudinea de acolo e extrapolată")
+        elif reg_err:
             from .frame import Plane
             from .mirror import braincase_centre
             from .validate import REGIONS, region_of
@@ -490,7 +510,8 @@ def complete_ssm(ctx: SpecimenContext, ssm: SSM, sigma=2.0, spacing=0.5, exclude
             + " – probabil un defect al craniului de referință; alege altă referință")
     st.update(info, mode="ssm", sigma=sigma, n_shapes=len(ssm.ids), templates=[f"SSM ({len(ssm.ids)} cranii)"],
               referinta=active_ref(), lipsuri_unilaterale_model=[f"{g[0]} {g[1]}" for g in gaps],
-              geometry_from=["model statistic de formă"], uncertainty="empiric" if reg_err else "posterior",
+              geometry_from=["model statistic de formă"],
+              uncertainty="empiric_distanta" if (tab and new.any()) else "empiric" if reg_err else "posterior", **extra,
               uncertainty_median_mm=float(np.median(unc[new])) if new.any() else 0.0,
               uncertainty_p90_mm=float(np.percentile(unc[new], 90)) if new.any() else 0.0,
               seconds=round(time.time() - t0, 1))

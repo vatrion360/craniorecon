@@ -101,16 +101,30 @@ def specimen_observed_vertices(ctx: SpecimenContext, tol=2.5):
     """Which vertices of the cranial reference topology the specimen preserves (original + mirrored
     bone within tol of the SSM fitted to the specimen). Cached."""
     from .ssm import fit_partial, load_model, observed_points, ref_dir
-    SSM_DIR = ref_dir()
-    f = SSM_DIR / "specimen_observat.npy"
+    f = ref_dir() / "specimen_observat.npz"
+    fp = specimen_fingerprint(ctx, tol)
     if f.exists():
-        return np.load(f)
+        d = np.load(f)
+        if str(d["fingerprint"]) == fp:              # only the specimen (and tolerance) it was computed for
+            return d["obs"]
     model = load_model()
     P, N = observed_points(ctx.cranium)
     Xw, _, _ = fit_partial(model, P, N)
     obs = unsigned_distance_to_mesh(ctx.cranium, Xw) <= tol
-    np.save(f, obs)
+    np.savez_compressed(f, obs=obs, fingerprint=fp)
     return obs
+
+
+def specimen_fingerprint(ctx: SpecimenContext, tol=2.5) -> str:
+    """Identity of a specimen context: its cranial frame, size, extent and a sample of its vertices."""
+    import hashlib
+    V = np.asarray(ctx.cranium.vertices)
+    sample = V[:: max(1, len(V) // 2000)]
+    h = hashlib.sha1()
+    for a in (np.round(ctx.F, 4), np.array([len(V), len(ctx.cranium.triangles), tol]), np.round(V.min(0), 2),
+              np.round(V.max(0), 2), np.round(sample, 2)):
+        h.update(np.ascontiguousarray(a, dtype=np.float64).tobytes())
+    return h.hexdigest()
 
 
 def _anatomic_distance(cid: str, ctx: SpecimenContext, grid: Grid):

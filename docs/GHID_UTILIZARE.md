@@ -10,7 +10,7 @@ Interfața e disponibilă în **română și engleză** (butonul 🌐 din bară;
 
 Programul pornește **fără niciun specimen încărcat**. În panoul din dreapta alegi:
 - **Specimen nou:** craniul (obligatoriu), mandibula (opțional) și **orientarea**, apoi **▶ Deschide specimenul** (~1 min).
-  - **Unitățile** (mm, cm sau m) se detectează după mărimea craniului și se convertesc în mm. Fișierele salvate revin în unitățile și coordonatele fișierului tău.
+  - **Unitățile** (mm, cm sau m): *auto* le deduce din mărimea obiectului (un os plauzibil are 25–400 mm) și arată sub fișier ce a găsit. Dacă mărimea se potrivește cu mai multe unități (de exemplu un fragment de 30 mm sau un craniu de 300 mm scris în cm), programul nu ghicește: alegi unitatea înainte de deschidere. Totul se convertește în mm; fișierele salvate revin în unitățile și coordonatele fișierului tău.
   - **Orientarea:**
     - **„aliniază automat”** (implicit): pentru orice fișier, în orice poziție. Craniul se potrivește pe modelul statistic de formă pornind din 84 de orientări, iar potrivirea robustă merge și pe cranii parțiale (de exemplu, fără calotă). Jurnalul arată calitatea potrivirii; peste ~4 mm scrie „NESIGURĂ”, iar atunci verifică orientarea.
     - **„deja aliniat”**: fișierul e deja aliniat anatomic, în cadrul LPS (ca `CRANIU-ALINIAT.PLY`) sau RAS.
@@ -209,7 +209,12 @@ Se face după oglindire. Modelul statistic livrat (referința A0225, ~440 de cra
    - Ocluzia (contactul dinților) se evaluează în tab-ul 3, cu **Evaluează ocluzia**.
 
    
-9. **💾 Salvează craniul completat** scrie în `results/06_complet/`: craniul, mandibula **în poziția curentă** și varianta combinată (cadrul aliniat), plus incertitudinea per vertex, parametrii, poza mandibulei și rezumatul conflictelor (`completare.json`).
+9. **Două variante ale craniului completat.** Oglindirea și completarea lucrează pe volum (voxeli), care refac și osul original ușor netezit (structurile subțiri – dinți, pereții orbitei, oasele nazale – se pot subția sau îngroșa). De aceea programul face și un **craniu hibrid**: scanarea ta originală **exact cum e** plus doar osul adăugat, fiecare vertex marcat *observat* / *oglindit* / *model*. Jurnalul arată aria fiecărei părți și cât se abate varianta închisă (voxeli) de la osul original (de exemplu > 1 mm pe ~4–5% din suprafață).
+10. **💾 Salvează craniul completat** scrie în `results/06_complet/<specimen>/`:
+    - `craniu_complet_cadru_aliniat.ply` – craniul **hibrid** (pentru măsurători și afișare; nu e etanș: rămâne o cusătură de ~0,6 mm unde osul adăugat întâlnește osul original);
+    - `craniu_complet_inchis_cadru_aliniat.ply` – varianta **închisă** din voxeli (etanșă: imprimare 3D, volume);
+    - `provenienta_per_vertex.npy` – proveniența fiecărui vertex al craniului hibrid (0 observat, 1 oglindit, 2 model) și `incertitudine_hibrid_mm_per_vertex.npy` – eroarea lui așteptată per vertex (0 pe osul original);
+    - mandibula **în poziția curentă** și varianta combinată, incertitudinea per vertex a variantei închise, parametrii, poza mandibulei și rezumatul conflictelor (`completare.json`, cu abaterea variantei închise și aria pe proveniență).
 
 **Reguli automate de siguranță la transplant:**
 - osul existent nu se modifică și nu se acoperă;
@@ -256,11 +261,11 @@ Totul se calculează **doar pe osul original** (scanarea), niciodată pe oasele 
    - După ce modifici segmentele, apasă **↻ Inventar din segmente**: reîmprospătează și lista.
 5. **Inventar:** codurile automate se pot schimba din listă; în raport, cele schimbate apar „(modificat)”. Dentiția se descrie în câmpul de sub tabel.
 6. **Craniometrie** (landmark-uri și măsurători de bază):
-   - **Suprafața de măsurare** e craniul completat (pasul 4), dacă există, altfel craniul deschis. Lățimi ca ZYB sau XCB se pot lua astfel și pe un craniu fragmentar.
+   - **Suprafața de măsurare** e craniul completat hibrid (pasul 4), dacă există, altfel craniul deschis. Lățimi ca ZYB sau XCB se pot lua astfel și pe un craniu fragmentar.
    - **Landmark-urile (25)**: g, n, b, l, op, o, ba, ns, pr și, pe ambele părți, eu, ft, zy, d, ec, marginile orbitei, al, ecm. Bifezi „clic-dreapta pe craniu plasează…”, selectezi rândul și dai clic-dreapta pe reper. Descrierea fiecăruia apare la trecerea mouse-ului peste rând.
    - **Sugerează (g, op, eu, zy)** propune automat aceste puncte, de verificat. **Preia din markerii planului** copiază g, n, b, l, op, pr din pasul 1.
-   - **Starea fiecărui landmark:** verde = pe os original (≤ 1 mm de scanare), portocaliu = pe os reconstruit.
-   - **Măsurători** (nume Osteoware): GOL, XCB, ZYB, WFB, BBH, BNL, BPL, NPH, NLH, NLB, OBH, OBB (stânga, altfel dreapta), MAB, FRC/FARC, PAC/PARC, OCC/OARC. Arcurile urmează suprafața. Fiecare e *observată* doar dacă toate punctele ei (și drumul arcului) sunt pe os original; altfel e marcată *din reconstrucție*.
+   - **Sursa fiecărui landmark**, în trei clase: **verde = os original**, **albastru = os oglindit** (osul simetric al aceluiași individ), **portocaliu = os prezis de model** (cu incertitudinea lui).
+   - **Măsurători** (nume Osteoware): GOL, XCB, ZYB, WFB, BBH, BNL, BPL, NPH, NLH, NLB, OBH, OBB (stânga, altfel dreapta), MAB, FRC/FARC, PAC/PARC, OCC/OARC. Arcurile urmează suprafața. Sursa unei măsurători (și a unui indice) e partea cea mai puțin sigură dintre punctele ei – la arcuri, tot drumul: *observat*, *din oglindire* sau *din model*. Comentariul din CSV listează măsurătorile din oglindire și din model.
    - **Indici:** cranian, orbital, nazal, facial superior.
 7. **Tafonomie:** intemperizarea (Behrensmeyer), culoarea, colorațiile, aderențele, modificările culturale sau de curatoriat, deteriorările naturale, comentarii. Rezumatul automat al marginilor de fractură e afișat deasupra.
 8. **📄 Exportă raportul** scrie în `results/10_raport/<numele fișierului craniului>/` (un folder pe specimen):
@@ -306,5 +311,5 @@ Rezultatele se scriu în coordonatele și unitățile fișierelor de intrare. Cl
 ## Limitări cunoscute
 
 - Sugestiile automate de markeri sunt simple (extreme pe profilul median), deci trebuie verificate.
-- Oglindirea lucrează pe volum (voxeli). Suprafața rezultată e ușor netezită față de scanarea originală de 0,2 mm, dar osul original nu e modificat ca formă.
+- Oglindirea și completarea lucrează pe volum (voxeli): suprafața adăugată e ușor netezită. Craniul hibrid păstrează scanarea originală exact; varianta închisă o refac din voxeli (abaterea ei apare în jurnal).
 - Fosele glenoide lipsesc. Poziția condilului rezultă din ocluzie și din retragerea limitată, deci trebuie judecată anatomic de tine.

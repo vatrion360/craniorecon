@@ -25,9 +25,9 @@ The interface and everything the program produces (log, HTML/PDF report, CSV com
 | **Open** | Any orientation and unit (mm / cm / m detected). Unaligned scans are aligned automatically on a statistical shape model (multi-start robust ICP, works on partial crania). |
 | **1–2. Cranium / Mandible** | Symmetry plane of each part from anatomical markers (with automatic suggestions); supervised **mirroring** of the bone missing on one side, with exclusion zones; the original bone is never altered. |
 | **3. Articulation** | Mandible aligned to the cranial plane, automatic closing to dental contact, manual adjustment, occlusion metrics. |
-| **4. Completion** | Regions missing on **both** sides (zygomatic arches, temporals, base, whole vault…) from a **statistical shape model** of ~440 MUG500+ skulls fitted only to the preserved bone, with a per-region expected error; or from deformed MUG500+ templates. Conflict map of the mandible against the completed cranium. |
+| **4. Completion** | Regions missing on **both** sides (zygomatic arches, temporals, base, whole vault…) from a **statistical shape model** of ~440 MUG500+ skulls fitted only to the preserved bone, with an expected error per region and distance to the preserved bone; or from deformed MUG500+ templates. A **hybrid** completed cranium keeps your original scan exactly and adds only the missing bone, each vertex tagged observed / mirrored / model. Conflict map of the mandible against the completed cranium. |
 | **5. Segments** | Interactive surface segmentation: automatic bone segmentation (BodyParts3D atlas on the shape model), **brush, eraser, lasso, suture line + fill**; bones, lesions, damaged zones. |
-| **6. Report** | Inventory (Buikstra & Ubelaker / Osteoware codes) from the atlas or your segments; screening of the vault (depressions, elevations, porosity, thickness, fracture margins); pathology candidates with Osteoware codes; taphonomy; **craniometry** (25 landmarks, 19 Osteoware measurements, indices – each flagged *observed* or *from the reconstruction*); HTML/PDF report, Osteoware CSVs, landmarks for 3D Slicer and other programs. |
+| **6. Report** | Inventory (Buikstra & Ubelaker / Osteoware codes) from the atlas or your segments; screening of the vault (depressions, elevations, porosity, thickness, fracture margins); pathology candidates with Osteoware codes; taphonomy; **craniometry** (25 landmarks, 19 Osteoware measurements, indices – each with its source: *observed*, *from mirroring* or *from the model*); HTML/PDF report, Osteoware CSVs, landmarks for 3D Slicer and other programs. |
 
 Also: undo/redo (Ctrl+Z), keyboard shortcuts, light/dark theme, progress with a stop button, sessions that reopen
 with their source files, results written back in the coordinates and units of your files.
@@ -84,24 +84,32 @@ The full walkthrough is in the [user guide](docs/USER_GUIDE.md).
 
 ## Validation
 
-Leave-one-out on 10 MUG500+ skulls, each cut with the missing-region pattern of a real fragmentary specimen
+Leave-one-out on 30 MUG500+ skulls, each cut with the missing-region pattern of a real fragmentary specimen
 (zygomatic arches, temporal squamae and glenoid fossae, orbital walls, cranial base), reconstructed by the shape model built without that skull,
 compared with the real skull:
 
-| | Deformed templates (CPD) | Statistical shape model |
+| | Deformed templates (CPD, 10 skulls) | Statistical shape model (30 skulls) |
 |---|---|---|
-| Median accuracy | 2.08 mm | **1.00 mm** |
-| p95 accuracy | 8.35 mm | **4.20 mm** |
-| Missing bone rebuilt within ≤ 2 mm | 54% | **85%** |
-| Bizygomatic breadth error | up to 24 mm | **< 2 mm** (mean −0.1 mm) |
+| Median accuracy | 2.08 mm | **1.01 mm** |
+| p95 accuracy | 8.35 mm | **4.27 mm** |
+| Missing bone rebuilt within ≤ 2 mm | 54% | **84%** |
+| Bizygomatic breadth error | up to 24 mm | **mean −0.3 mm**, median 0.9 mm, max 6.5 mm |
 
-The expected error per region (p95) is what the program shows as uncertainty on reconstructed bone. Reconstructed
-regions are plausible hypotheses, not observations; the report keeps them apart from the original bone.
+Per skull the p95 error ranges from 2.6 to 12.9 mm: most skulls are rebuilt well, a few (about 1 in 5) much less so.
+
+**Uncertainty shown on reconstructed bone** = the p95 error of this validation for the vertex's region and its
+distance to the preserved bone (on the face it grows from ~2.5 mm next to the bone to ~10 mm at 10–15 mm). Checked
+leave-one-out, it covers on average 95.7% of the real errors of a skull it has not seen (worst skull 83.4%); the
+region-only value used in v1.0 covered 94.7% (worst 78.7%). It gives the right magnitude per zone, but does not tell
+which individual points are wrong. Bone farther from the preserved bone than the validated distances (~28 mm, e.g. a
+whole missing vault) is flagged as extrapolated. Reconstructed regions are plausible hypotheses, not observations;
+the report keeps them apart from the original bone.
 
 ## Outputs
 
 Everything goes under `results/` (one folder per specimen): sessions (markers, planes, segments, mandible pose,
-`sesiune.json`), the completed cranium with per-vertex uncertainty, the report (`raport.html`, `raport.pdf`,
+`sesiune.json`), the completed cranium (hybrid = original scan + added bone, and a closed watertight version) with
+per-vertex provenance and uncertainty, the report (`raport.html`, `raport.pdf`,
 `inventar_osteoware.csv`, `patologii_osteoware.csv`, `tafonomie_osteoware.csv`, `craniometrie_osteoware.csv`,
 `landmarkuri_RAS.fcsv`, `landmarkuri_coordonate_fisier.csv`). Meshes are saved in the coordinates and units of the
 input files.
@@ -123,12 +131,14 @@ craniorecon/            the program (Python package)
   session.py            specimen, frames, units, automatic alignment, sessions
   mirror.py, articulate.py, mandible.py      symmetry, articulation
   ssm.py, complete.py, validate.py, tmj.py   shape model, completion, validation, TMJ check
+  provenance.py, uncertainty.py              hybrid cranium, provenance, expected error
   segment.py, paleo.py, craniometry.py, report.py, osteoware.py   segmentation, analysis, report
   i18n.py, locale/en.json                    languages
 models/ssm/ref_A0225/   statistical shape model (MUG500+, CC BY 4.0)
 data/bodyparts3d/       BodyParts3D skull bones (CC BY 4.0)
 examples/               demo specimen (MUG500+ A0277, modified, CC BY 4.0)
 docs/                   user guides (EN, RO), screenshots
+tests/                  unit tests (python -m pytest tests; run on every push by GitHub Actions)
 ```
 
 ## License and credits

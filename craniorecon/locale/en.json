@@ -974,7 +974,27 @@
 "condil mandibular / stânga": "mandibular condyle / left",
 "condil mandibular / dreapta": "mandibular condyle / right",
 "Recente": "Recent",
-"Coordonate": "Coordinates"
+"Coordonate": "Coordinates",
+"din oglindire": "from mirroring",
+"din model": "from the model",
+"craniul completat hibrid (pasul 4)": "the hybrid completed cranium (step 4)",
+"Unități": "Units",
+"Mărimea fișierului se potrivește cu mai multe unități. Alege unitatea (mm, cm sau m) înainte de deschidere.": "The size of the file fits more than one unit. Choose the unit (mm, cm or m) before opening.",
+"The program restarts in English. Unsaved work in the open session is lost – save it first.": "The program restarts in English. Unsaved work in the open session is lost – save it first.",
+"Programul repornește în română. Lucrul nesalvat din sesiunea deschisă se pierde – salvează-l întâi.": "The program restarts in Romanian. Unsaved work in the open session is lost – save it first.",
+"Unități ambigue – alege-le:": "Ambiguous units – choose them:",
+"Diagonala fișierului:": "File diagonal:",
+"Detectat:": "Detected:",
+"= os original,": "= original bone,",
+"= osul simetric al aceluiași individ,": "= the symmetric bone of the same individual,",
+"= prezis de modelul statistic, cu incertitudinea acestuia.": "= predicted by the statistical model, with its uncertainty.",
+"din oglindire:": "from mirroring:",
+"din model:": "from the model:",
+"captură": "capture",
+"GATA": "DONE",
+"oglindit": "mirrored",
+"model": "model",
+"eroare așteptată din validare (p95 pe regiune și distanța față de osul păstrat, scalată cu potrivirea pe osul existent)": "expected error from the validation (p95 per region and distance to the preserved bone, scaled by the fit on the existing bone)"
 },
 "templates": [
 [
@@ -1828,6 +1848,38 @@
 [
 "{} (recon.)",
 "{} (recon.)"
+],
+[
+"craniul hibrid păstrează scanarea originală exact (observat {} cm², oglindit {} cm², model {} cm²); varianta închisă (voxeli) abate osul original cu > 1 mm pe {}% din suprafață (max {} mm)",
+"the hybrid cranium keeps the original scan exactly (observed {} cm², mirrored {} cm², model {} cm²); the closed (voxel) version moves the original bone by > 1 mm on {}% of its surface (max {} mm)"
+],
+[
+"{} → {} mm",
+"{} → {} mm"
+],
+[
+"Suprafața de măsurare: {}. Verde = landmark pe os original, albastru = pe os oglindit, portocaliu = pe os prezis de model.",
+"Measuring surface: {}. Green = landmark on original bone, blue = on mirrored bone, orange = on bone predicted by the model."
+],
+[
+"Măsurate pe {}. Distanțele sunt corzi în linie dreaptă, iar arcurile urmează suprafața (drum minim, netezit). Sursa unei măsurători e partea cea mai puțin sigură dintre punctele ei (și, la arcuri, tot drumul):",
+"Measured on {}. Distances are straight-line chords and arcs follow the surface (shortest path, smoothed). The source of a measurement is the least reliable of its points (and, for arcs, of the whole path):"
+],
+[
+"unități detectate: {} (diagonala fișierului {})",
+"units detected: {} (file diagonal {})"
+],
+[
+"unități: {} → convertit în mm (fișierele salvate revin în {})",
+"units: {} → converted to mm (saved files go back to {})"
+],
+[
+"eroare așteptată din validare (p95 pe regiune și distanța față de osul păstrat, scalată cu potrivirea pe osul existent); {}% din osul adăugat e dincolo de distanțele validate ({} mm), acolo valoarea e extrapolată",
+"expected error from the validation (p95 per region and distance to the preserved bone, scaled by the fit on the existing bone); {}% of the added bone lies beyond the validated distances ({} mm), there the value is extrapolated"
+],
+[
+"ATENȚIE: {}% din osul adăugat e la peste {} mm de osul păstrat, dincolo de distanțele validate; incertitudinea de acolo e extrapolată",
+"WARNING: {}% of the added bone lies more than {} mm from the preserved bone, beyond the validated distances; the uncertainty there is extrapolated"
 ]
 ]
 }

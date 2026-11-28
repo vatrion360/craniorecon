@@ -25,9 +25,9 @@ Interfața și tot ce produce programul (jurnal, raport HTML/PDF, comentarii CSV
 | **Deschidere** | Orice orientare și unitate (mm / cm / m, detectate). Scanările nealiniate se aliniază automat pe un model statistic de formă (ICP robust din mai multe orientări, merge și pe cranii parțiale). |
 | **1–2. Craniu / Mandibulă** | Planul de simetrie al fiecărei piese din markeri anatomici (cu sugestii automate); **oglindirea** supervizată a osului care lipsește pe o parte, cu zone de excludere; osul original nu se modifică niciodată. |
 | **3. Articulare** | Mandibula aliniată pe planul craniului, închidere automată până la contactul dinților, ajustare manuală, valori de ocluzie. |
-| **4. Completare** | Zonele care lipsesc pe **ambele** părți (arcade zigomatice, temporale, bază, calota întreagă…) dintr-un **model statistic de formă** al ~440 de cranii MUG500+, potrivit doar pe osul păstrat, cu eroarea așteptată pe regiune; sau din șabloane MUG500+ deformate. Hartă de conflicte a mandibulei față de craniul completat. |
+| **4. Completare** | Zonele care lipsesc pe **ambele** părți (arcade zigomatice, temporale, bază, calota întreagă…) dintr-un **model statistic de formă** al ~440 de cranii MUG500+, potrivit doar pe osul păstrat, cu eroarea așteptată pe regiune și pe distanța față de osul păstrat; sau din șabloane MUG500+ deformate. Un craniu completat **hibrid** păstrează scanarea originală exact și adaugă doar osul lipsă, fiecare vertex marcat observat / oglindit / model. Hartă de conflicte a mandibulei față de craniul completat. |
 | **5. Segmente** | Segmentarea interactivă a suprafeței: oasele automat (atlasul BodyParts3D pe modelul statistic), **pensulă, radieră, lasou, linie pe sutură + umplere**; oase, leziuni, zone deteriorate. |
-| **6. Raport** | Inventar (coduri Buikstra & Ubelaker / Osteoware) din atlas sau din segmentele tale; screening pe calotă (depresiuni, elevații, porozitate, grosime, margini de fractură); candidați de patologii cu coduri Osteoware; tafonomie; **craniometrie** (25 de landmark-uri, 19 măsurători Osteoware, indici – fiecare *observată* sau *din reconstrucție*); raport HTML/PDF, CSV-uri Osteoware, landmark-uri pentru 3D Slicer și alte programe. |
+| **6. Raport** | Inventar (coduri Buikstra & Ubelaker / Osteoware) din atlas sau din segmentele tale; screening pe calotă (depresiuni, elevații, porozitate, grosime, margini de fractură); candidați de patologii cu coduri Osteoware; tafonomie; **craniometrie** (25 de landmark-uri, 19 măsurători Osteoware, indici – fiecare cu sursa ei: *observat*, *din oglindire* sau *din model*); raport HTML/PDF, CSV-uri Osteoware, landmark-uri pentru 3D Slicer și alte programe. |
 
 În plus: anulare (Ctrl+Z), scurtături, temă luminoasă/întunecată, progres cu buton de oprire, sesiuni care se
 redeschid cu fișierele lor sursă, rezultate scrise înapoi în coordonatele și unitățile fișierelor tale.
@@ -76,18 +76,26 @@ sau dublu-clic pe `porneste_gui.bat`.
 
 ## Validare
 
-Leave-one-out pe 10 cranii MUG500+, fiecare tăiat după tiparul de lipsă al unui specimen fragmentar real (arcade
+Leave-one-out pe 30 de cranii MUG500+, fiecare tăiat după tiparul de lipsă al unui specimen fragmentar real (arcade
 zigomatice, scuame temporale și fose glenoide, pereți orbitari, baza craniului), reconstruit de modelul construit fără acel craniu și comparat cu craniul real:
 
-| | Șabloane deformate (CPD) | Model statistic de formă |
+| | Șabloane deformate (CPD, 10 cranii) | Model statistic de formă (30 de cranii) |
 |---|---|---|
-| Acuratețe mediană | 2,08 mm | **1,00 mm** |
-| Acuratețe p95 | 8,35 mm | **4,20 mm** |
-| Os lipsă refăcut la ≤ 2 mm | 54% | **85%** |
-| Eroarea lățimii bizigomatice | până la 24 mm | **< 2 mm** (medie −0,1 mm) |
+| Acuratețe mediană | 2,08 mm | **1,01 mm** |
+| Acuratețe p95 | 8,35 mm | **4,27 mm** |
+| Os lipsă refăcut la ≤ 2 mm | 54% | **84%** |
+| Eroarea lățimii bizigomatice | până la 24 mm | **medie −0,3 mm**, mediană 0,9 mm, maxim 6,5 mm |
 
-Eroarea așteptată pe regiune (p95) e incertitudinea pe care programul o arată pe osul reconstruit. Zonele
-reconstruite sunt ipoteze plauzibile, nu observații; raportul le ține separat de osul original.
+Pe fiecare craniu, eroarea p95 variază între 2,6 și 12,9 mm: majoritatea craniilor se refac bine, câteva (cam unul din
+cinci) mult mai slab.
+
+**Incertitudinea arătată pe osul reconstruit** = eroarea p95 din această validare pentru regiunea vertexului și
+distanța lui față de osul păstrat (pe față crește de la ~2,5 mm lângă os la ~10 mm la 10–15 mm). Verificată
+leave-one-out, acoperă în medie 95,7% din erorile reale ale unui craniu nevăzut (cel mai slab craniu 83,4%); valoarea
+doar pe regiune din v1.0 acoperea 94,7% (cel mai slab 78,7%). Dă mărimea corectă pe zone, dar nu arată care puncte
+anume sunt greșite. Osul mai departe de osul păstrat decât distanțele validate (~28 mm, de exemplu o calotă lipsă
+întreagă) e marcat ca extrapolat. Zonele reconstruite sunt ipoteze plauzibile, nu observații; raportul le ține
+separat de osul original.
 
 ## Limite
 

@@ -81,13 +81,31 @@ DEFAULT_MANDIBLE = ROOT / "results/00_aliniat/mandibula_aliniata.ply"
 DEFAULT_PLANE = ROOT / "results/01_craniu/plan_mediosagital_RAS.json"
 FRAMES = {"aliniat": M_IN_TO_RAS, "ras": np.eye(3)}
 UNITS = {1.0: "mm", 10.0: "cm", 1000.0: "m"}
+UNIT_FACTOR = {v: k for k, v in UNITS.items()}
+PLAUSIBLE_MM = (25.0, 400.0)      # diagonal of anything from a small cranial fragment to a whole skull
+
+
+def mesh_diagonal(mesh_or_points) -> float:
+    V = np.asarray(mesh_or_points.vertices if hasattr(mesh_or_points, "vertices") else mesh_or_points)
+    return float(np.linalg.norm(np.ptp(V, axis=0)))
+
+
+def detect_units(diag: float) -> tuple:
+    """Units whose size in mm is plausible for bone (25–400 mm diagonal). Returns (factor or None, candidates):
+    one candidate = unambiguous; several (e.g. 40 → 40 mm fragment or 400 mm skull) = the user must choose."""
+    cands = [f for f in (1.0, 10.0, 1000.0) if PLAUSIBLE_MM[0] <= diag * f <= PLAUSIBLE_MM[1]]
+    return (cands[0] if len(cands) == 1 else None), cands
 
 
 def unit_scale(mesh: o3d.geometry.TriangleMesh) -> float:
-    """Factor to millimetres from the size of the object: a skull (or a mandible) is 100–300 mm across, so a
-    diagonal under 2 means metres and under 60 means centimetres."""
-    d = float(np.linalg.norm(np.ptp(np.asarray(mesh.vertices), axis=0)))
-    return 1000.0 if d < 2.0 else 10.0 if d < 60.0 else 1.0
+    """Factor to millimetres from the size of the object; when ambiguous, the reading that gives a size closest
+    to a typical skull (~220 mm diagonal). The GUI asks instead of guessing (detect_units)."""
+    d = mesh_diagonal(mesh)
+    f, cands = detect_units(d)
+    if f is not None:
+        return f
+    pool = cands or [1.0, 10.0, 1000.0]
+    return min(pool, key=lambda c: abs(np.log(max(d * c, 1e-9) / 220.0)))
 
 
 def auto_align(mesh_mm: o3d.geometry.TriangleMesh, log=print, n_pts=6000):
@@ -130,14 +148,16 @@ def auto_align(mesh_mm: o3d.geometry.TriangleMesh, log=print, n_pts=6000):
     return A, info
 
 
-def input_transform(raw: o3d.geometry.TriangleMesh, frame, log=print):
+def input_transform(raw: o3d.geometry.TriangleMesh, frame, log=print, units=None):
     """4x4 from the file's coordinates to the session world (RAS, mm). frame: 'aliniat' | 'ras' | 'auto' |
-    a 4x4 matrix (a saved session). Units are detected from the size."""
+    a 4x4 matrix (a saved session). units: 'mm' | 'cm' | 'm' as confirmed by the user, or None = detect."""
     if not isinstance(frame, str):
         return np.asarray(frame, float), {}
-    s = unit_scale(raw)
+    s = UNIT_FACTOR[units] if units in UNIT_FACTOR else unit_scale(raw)
+    if units not in UNIT_FACTOR:
+        log(f"unități detectate: {UNITS[s]} (diagonala fișierului {mesh_diagonal(raw):.4g})")
     if s != 1.0:
-        log(f"unități detectate: {UNITS[s]} → convertit în mm (fișierele salvate revin în {UNITS[s]})")
+        log(f"unități: {UNITS[s]} → convertit în mm (fișierele salvate revin în {UNITS[s]})")
     if frame in FRAMES:
         return h(FRAMES[frame] * s), {"unitate": UNITS[s]}
     m = o3d.geometry.TriangleMesh(raw); m.scale(s, center=np.zeros(3))
@@ -172,7 +192,7 @@ class Session:
     command-line tools expect. defaults=False (the GUI): only what is given; the mandible is optional."""
 
     def __init__(self, cranium_path=None, mandible_path=None, stage1_plane=None, log=print, frame="aliniat",
-                 defaults=True):
+                 defaults=True, units=None):
         self.log = log
         if defaults:
             cranium_path = cranium_path or DEFAULT_CRANIUM
@@ -183,7 +203,7 @@ class Session:
         stage1_plane = stage1_plane or (DEFAULT_PLANE if same_specimen else None)
         self.frame = frame if isinstance(frame, str) else "matrice"
         raw = load_mesh(cranium_path)
-        self.T_in, self.align_info = input_transform(raw, frame, log)      # file coordinates -> RAS mm
+        self.T_in, self.align_info = input_transform(raw, frame, log, units)   # file coordinates -> RAS mm
         cr = o3d.geometry.TriangleMesh(raw); cr.transform(self.T_in); cr.compute_vertex_normals()
         if stage1_plane is not None and Path(stage1_plane).exists():
             p0 = Plane.load(stage1_plane)

@@ -74,15 +74,23 @@ MEASUREMENTS = [
     ("OCC", "coarda occipitală (l–o)", "chord", ("l", "o")),
     ("OARC", "arcul occipital (l–o, pe suprafață)", "arc", ("l", "o")),
 ]
+RANK = {"observat": 0, "oglindit": 1, "model": 2, "reconstruit": 2}
 INDICES = [("cranian", "XCB", "GOL"), ("orbital", "OBH", "OBB"), ("nazal", "NLB", "NLH"), ("facial superior", "NPH", "ZYB")]
 
 
 class MeasureSurface:
     """The surface landmarks are placed and arcs are measured on, plus the original bone to tell them apart."""
 
-    def __init__(self, surface: o3d.geometry.TriangleMesh, original: o3d.geometry.TriangleMesh, max_faces=400000):
+    def __init__(self, surface: o3d.geometry.TriangleMesh, original: o3d.geometry.TriangleMesh, max_faces=400000,
+                 labels=None):
+        """labels: per-vertex provenance of `surface` (0 observed, 1 mirrored, 2 model – provenance.py)."""
         m = surface.simplify_quadric_decimation(max_faces) if len(surface.triangles) > max_faces else surface
         self.V = np.asarray(m.vertices).copy(); self.F = np.asarray(m.triangles).copy()
+        self.labels = None
+        if labels is not None:                                    # carried over to the decimated surface
+            Vs = np.asarray(surface.vertices)
+            self.labels = np.asarray(labels)[cKDTree(Vs).query(self.V)[1]] if m is not surface else np.asarray(labels)
+            self._full = cKDTree(Vs); self._full_lab = np.asarray(labels)
         tri, cnt, _ = m.cluster_connected_triangles()             # main piece (no floating crumbs) for suggestions
         tri = np.asarray(tri); main = np.zeros(len(self.V), bool)
         main[self.F[tri == int(np.argmax(np.asarray(cnt)))].ravel()] = True
@@ -94,9 +102,21 @@ class MeasureSurface:
     def on_original(self, P) -> np.ndarray:
         return self._orig.compute_distance(o3d.core.Tensor(np.atleast_2d(P).astype(np.float32))).numpy() <= 1.0
 
+    def status(self, P) -> np.ndarray:
+        """Provenance of points on the surface: 'observat' | 'oglindit' | 'model' (from the explicit provenance mask of
+        the completed skull), else – no mask – 'observat' within 1 mm of the scan, 'reconstruit' beyond."""
+        P = np.atleast_2d(np.asarray(P, float))
+        if self.labels is None:
+            return np.where(self.on_original(P), "observat", "reconstruit")
+        d, i = self._full.query(P)
+        lab = self._full_lab[i]
+        out = np.array(["observat", "oglindit", "model"])[np.minimum(lab, 2)]
+        return np.where(d <= 2.0, out, np.where(self.on_original(P), "observat", "reconstruit"))
+
     def _graph(self):
         if self._G is None:
             E = np.vstack([self.F[:, [0, 1]], self.F[:, [1, 2]], self.F[:, [2, 0]]])
+            E = np.unique(np.sort(E, 1), axis=0)          # an inner edge belongs to 2 triangles: count it once
             w = np.linalg.norm(self.V[E[:, 0]] - self.V[E[:, 1]], axis=1); n = len(self.V)
             self._G = sp.coo_matrix((np.r_[w, w], (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), shape=(n, n)).tocsr()
         return self._G
@@ -155,20 +175,22 @@ def measure(lm: dict, surf: MeasureSurface | None) -> list:
         for ks in keysets:
             if all(k in lm for k in ks):
                 P = [np.asarray(lm[k]["pos"], float) for k in ks]
-                obs = all(lm[k].get("status") == "observat" for k in ks)
+                srcs = [lm[k].get("status", "reconstruit") for k in ks]
                 if kind == "arc":
                     if surf is None:
                         break
                     v, path = surf.arc(P[0], P[1])
                     if v is None:
                         break
-                    obs = obs and bool(surf.on_original(path).all())
+                    srcs += list(surf.status(path))
                 else:
                     v = float(np.linalg.norm(P[0] - P[1]))
                 side = ks[0].partition("_")[2] if kind == "pair" else ""
-                val = dict(value=round(v, 1), observed=obs, side=side)
+                src = str(max(srcs, key=lambda s: RANK.get(s, 3)))          # the least reliable part decides
+                val = dict(value=round(v, 1), observed=src == "observat", source=src, side=side)
                 break
-        rows.append(dict(code=code, descr=descr, points="–".join(pts), **(val or dict(value=None, observed=False, side=""))))
+        rows.append(dict(code=code, descr=descr, points="–".join(pts),
+                         **(val or dict(value=None, observed=False, source=None, side=""))))
     return rows
 
 
@@ -177,6 +199,7 @@ def indices(rows: list) -> list:
     out = []
     for name, a, b in INDICES:
         if a in v and b in v and v[b]["value"]:
+            src = max((v[a].get("source", "reconstruit"), v[b].get("source", "reconstruit")), key=lambda s: RANK.get(s, 3))
             out.append(dict(name=name, formula=f"{a}/{b}×100", value=round(100 * v[a]["value"] / v[b]["value"], 1),
-                            observed=v[a]["observed"] and v[b]["observed"]))
+                            observed=src == "observat", source=src))
     return out
