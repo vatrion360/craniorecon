@@ -460,8 +460,9 @@ def regional_error(path=None):
 
 
 def complete_ssm(ctx: SpecimenContext, ssm: SSM, sigma=2.0, spacing=0.5, exclude=None, midline_bridge=6.0,
-                 roi_kw=None, uncertainty="auto", log=print):
+                 roi_kw=None, uncertainty="auto", attach=None, seam_smooth=0, log=print):
     """SSM posterior completion. Returns (mesh coloured by provenance, uncertainty per vertex, stats, fitted mesh).
+    attach / seam_smooth: see complete.fuse_sources (the returned fitted mesh is the model before attaching).
     uncertainty: 'posterior' = model posterior std along the normal (the validation showed it is far too
     optimistic and hardly ranks the real errors); 'empiric' = p95 error of the validation in that region
     (honest magnitude); 'auto' = empiric when the validation file exists."""
@@ -471,7 +472,7 @@ def complete_ssm(ctx: SpecimenContext, ssm: SSM, sigma=2.0, spacing=0.5, exclude
     Xw, std, info = fit_partial(ssm, P, N, sigma=sigma, log=log)
     fitted = to_mesh(Xw, ssm.F)
     full, new, st = fuse_sources(ctx, [fitted], spacing=spacing, exclude=exclude, midline_bridge=midline_bridge,
-                                 roi_kw=roi_kw)
+                                 roi_kw=roi_kw, attach=attach, seam_smooth=seam_smooth)
     V = np.asarray(full.vertices)
     unc = np.zeros(len(V))
     reg_err = regional_error() if uncertainty in ("auto", "empiric") else None

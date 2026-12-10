@@ -43,22 +43,23 @@ with their source files, results written back in the coordinates and units of yo
 
 ## Installation
 
-Windows 10/11 (tested), Python 3.11 or 3.12. Linux/macOS should work but are not tested. No GPU is needed.
+Windows 10/11 (tested), Python 3.11 or 3.12 (not 3.13+: some 3D packages are not available for it yet).
+Linux/macOS should work but are not tested. No GPU is needed.
+
+**Simplest (Windows):** download or clone the repository and double-click **`start_gui.bat`** (Romanian messages:
+`porneste_gui.bat`). On the first start it finds Python 3.12 or 3.11, creates the environment in `.venv` and installs
+the packages (needs internet, about 1 GB, 5–15 minutes, only once), then opens the program. If the installation is
+interrupted, starting the file again resumes it.
+
+**Manually:**
 
 ```powershell
 git clone https://github.com/vatrion360/craniorecon.git
 cd craniorecon
-python -m venv .venv
+py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-```
-
-Start the interface:
-
-```powershell
 .venv\Scripts\python -m craniorecon.gui
 ```
-
-or double-click `porneste_gui.bat`.
 
 ### Data
 
@@ -132,6 +133,7 @@ craniorecon/            the program (Python package)
   mirror.py, articulate.py, mandible.py      symmetry, articulation
   ssm.py, complete.py, validate.py, tmj.py   shape model, completion, validation, TMJ check
   provenance.py, uncertainty.py              hybrid cranium, provenance, expected error
+  seam.py                                    attaching the completion source to the preserved bone
   segment.py, paleo.py, craniometry.py, report.py, osteoware.py   segmentation, analysis, report
   i18n.py, locale/en.json                    languages
 models/ssm/ref_A0225/   statistical shape model (MUG500+, CC BY 4.0)

@@ -79,6 +79,17 @@ def teeth_points(P: np.ndarray, kp: MandibleKeypoints, band: float = 7.0) -> np.
     return np.vstack(out)
 
 
+def condyle_head_centre(P: np.ndarray, kp: MandibleKeypoints, below: float = 6.0, radius: float = 14.0) -> np.ndarray:
+    """Centre of the condylar head of the preserved side: centroid of the head cap (surface within `below` mm of the
+    top), moved to the mediolateral midpoint of the cap. The top itself lies on a ~20 mm wide mediolateral ridge
+    and can sit several mm medial or lateral (4 mm on the project specimen): pair the fossa centre with this point."""
+    top = condyle_top(P, kp)
+    H = P[(np.linalg.norm(P - top, axis=1) < radius) & ((P - top) @ kp.s > -below)]
+    c = H.mean(0)
+    lat = H @ kp.lat
+    return c + ((lat.min() + lat.max()) / 2 - c @ kp.lat) * kp.lat
+
+
 def mirror_x(X: np.ndarray) -> np.ndarray:
     return X * np.array([-1.0, 1.0, 1.0])
 

@@ -31,6 +31,9 @@ CRANIUM_MARKERS = [
     ("fmt", "Frontomalare temporale", "bilateral", "cel mai lateral punct al suturii frontozigomatice"),
     ("ecm", "Ectomalare", "bilateral", "punctul cel mai lateral al crestei alveolare (la M2)"),
     ("m1", "Cuspid mezio-vestibular M1 sup.", "bilateral", "vârful cuspidului mezio-vestibular al primului molar superior"),
+    ("fg", "Fosa mandibulară – centru", "referinta",
+     "centrul fosei glenoide (mijlocul concavității, între marginea medială și cea laterală); nu intră în planul "
+     "craniului, dă lățimea dintre condili pentru planul mandibulei"),
 ]
 MANDIBLE_MARKERS = [
     ("id", "Infradentale", "median", "creasta alveolară mediană între incisivii centrali inferiori"),
@@ -41,7 +44,11 @@ MANDIBLE_MARKERS = [
     ("mf", "Foramen mentonier", "bilateral", "centrul foramenului mentonier"),
     ("m1i", "Cuspid mezio-vestibular M1 inf.", "bilateral", "vârful cuspidului mezio-vestibular al primului molar inferior"),
     ("go", "Gonion", "bilateral", "punctul cel mai lateral-inferior-posterior al unghiului mandibulei"),
+    ("cc", "Capul condilian – centru", "referinta",
+     "centrul capului condilian (mijlocul între polul medial și cel lateral, sub vârf); pereche cu centrul fosei; "
+     "nu intră direct în plan"),
 ]
+REFERENCE_KIND = "referinta"      # markers that never enter the plane fit as median points or pairs
 
 
 @dataclass
@@ -53,6 +60,12 @@ class Marker:
     pos: list | None = None   # RAS mm
     source: str = ""          # 'auto' | 'manual'
     active: bool = True
+    samples: list = field(default_factory=list)   # positions of closed blind rounds; pos = their mean
+
+    @property
+    def n(self) -> int:
+        """Number of independent placements behind pos (1 for a single placement)."""
+        return max(1, len(self.samples))
 
     @property
     def key(self) -> str:
@@ -67,6 +80,7 @@ class Marker:
 class MarkerSet:
     structure: str                      # 'craniu' | 'mandibula'
     markers: list = field(default_factory=list)
+    pending: dict | None = None         # blind round in progress: key -> position (not saved)
 
     @staticmethod
     def empty(structure: str) -> "MarkerSet":
@@ -85,6 +99,64 @@ class MarkerSet:
     def placed(self, active_only=True):
         return [m for m in self.markers if m.pos is not None and (m.active or not active_only)]
 
+    # ------------------------------------------------ repeated (blind) placement
+    @property
+    def in_round(self) -> bool:
+        return self.pending is not None
+
+    @property
+    def round_number(self) -> int:
+        """Number of the round being placed (or the next one): 1 + the most manual placements of any marker."""
+        return 1 + max([len(m.samples) or (1 if m.pos is not None and m.source == "manual" else 0)
+                        for m in self.markers] + [0])
+
+    def start_round(self):
+        """Blind round: earlier placements stay in pos/samples but are hidden; new clicks go to `pending`.
+        A marker placed by hand only once so far keeps that placement as its first sample. Automatic positions
+        are never samples: they sit on the current plane by construction and would shrink the spread."""
+        for m in self.markers:
+            if m.pos is not None and not m.samples and m.source == "manual":
+                m.samples = [list(map(float, m.pos))]
+        self.pending = {}
+
+    def place(self, key: str, pos):
+        m = self.get(key)
+        p = list(map(float, pos))
+        if self.in_round:                       # nothing changes on the marker until the round is closed
+            self.pending[key] = p
+        else:
+            m.pos, m.samples = p, []
+            m.source, m.active = "manual", True
+
+    def close_round(self) -> int:
+        """Append the round's placements to the samples; pos becomes the mean. Returns how many were placed."""
+        k = 0
+        for key, p in (self.pending or {}).items():
+            m = self.get(key)
+            if m.source != "manual":            # an automatic position is replaced, not averaged
+                m.samples = []
+            m.samples.append(p); m.pos = np.mean(np.asarray(m.samples, float), axis=0).tolist(); k += 1
+            m.source, m.active = "manual", True
+        self.pending = None
+        return k
+
+    def cancel_round(self):
+        self.pending = None
+
+    def spread(self, floor_mm: float = 0.3) -> dict:
+        """Repeatability of the placements: per marker (n, SD per axis in mm) and the pooled SD per axis over all
+        markers with >= 2 placements (None if there are none); sigma_mm = the pooled SD with a floor, the noise
+        used for the plane's uncertainty."""
+        per, ss, dof = {}, 0.0, 0
+        for m in self.markers:
+            if len(m.samples) >= 2:
+                X = np.asarray(m.samples, float)
+                s2 = float(np.sum((X - X.mean(0)) ** 2))
+                per[m.key] = (len(X), float(np.sqrt(s2 / (3 * (len(X) - 1)))))
+                ss += s2; dof += 3 * (len(X) - 1)
+        pooled = float(np.sqrt(ss / dof)) if dof else None
+        return dict(per_marker=per, pooled_sd_mm=pooled, sigma_mm=max(pooled, floor_mm) if pooled else None)
+
     def save(self, path, frame_note="RAS (x=dreapta, y=anterior, z=superior), mm, cadrul CRANIU-ALINIAT convertit"):
         json.dump({"structure": self.structure, "frame": frame_note,
                    "markers": [asdict(m) for m in self.markers]}, open(path, "w", encoding="utf-8"),
@@ -92,8 +164,12 @@ class MarkerSet:
 
     @staticmethod
     def load(path) -> "MarkerSet":
+        """Saved markers; markers defined since the file was written are added (unplaced) at the end."""
         d = json.load(open(path, encoding="utf-8"))
-        return MarkerSet(d["structure"], [Marker(**m) for m in d["markers"]])
+        ms = MarkerSet(d["structure"], [Marker(**m) for m in d["markers"]])
+        have = {m.key for m in ms.markers}
+        ms.markers += [m for m in MarkerSet.empty(d["structure"]).markers if m.key not in have]
+        return ms
 
     def to_fcsv(self, path, M_ras_to_out: np.ndarray | None = None):
         """3D Slicer markups (.fcsv). By default coordinates are written in RAS."""
@@ -108,26 +184,51 @@ class MarkerSet:
 
 
 # ---------------------------------------------------------------- plane from markers
-def fit_plane(ms: MarkerSet, prior: Plane | None = None, w_prior: float = 0.05, w_pair_dir: float = 20.0):
+@dataclass
+class Lever:
+    """A long-lever constraint: `point` (same coordinates as the markers) lies at distance `h` from the plane on the
+    side `side` (+1 = right, the normal's side; -1 = left), with uncertainty `sigma` (mm). Used for the condylar head
+    centre against the fossa width: the condyle is ~100 mm behind the symphysis, a lever the markers lack."""
+    point: np.ndarray
+    side: float
+    h: float
+    sigma: float
+    label: str = "condil–fosă"
+
+
+def fit_plane(ms: MarkerSet, prior: Plane | None = None, w_prior: float = 0.05, w_pair_dir: float = 20.0,
+              levers: list | None = None, sigma_m: float = 0.5):
     """Least-squares symmetry plane from active markers.
 
     median markers: on the plane; bilateral pairs: midpoint on the plane and the L-R direction
     parallel to the normal. A weak prior (previous plane) regularises under-determined cases.
+    A marker placed n times (blind rounds, pos = mean) weighs sqrt(n). Levers (see Lever) add a measured
+    anchor; with levers the prior only starts the search and does not pull the plane (it is arbitrary, and on
+    a symphysis-only marker set it decides the yaw). Residuals of levers are weighted sigma_m / sigma.
     Returns (plane, report) with the per-marker residuals (mm).
     """
     from scipy.optimize import least_squares
-    med = np.array([m.pos for m in ms.placed() if m.kind == "median"], float).reshape(-1, 3)
-    pairs = []
+    levers = list(levers or [])
+    med_m = [m for m in ms.placed() if m.kind == "median"]
+    med = np.array([m.pos for m in med_m], float).reshape(-1, 3)
+    w_med = np.sqrt(np.array([m.n for m in med_m], float))
+    pairs, w_pairs = [], []
     for m in ms.placed():
         if m.kind == "bilateral" and m.side == "st":
             r = ms.get(f"{m.code}_dr")
             if r is not None and r.pos is not None and r.active:
                 pairs.append((np.asarray(m.pos, float), np.asarray(r.pos, float)))
+                w_pairs.append(np.sqrt(min(m.n, r.n)))
+    w_pairs = np.asarray(w_pairs, float)
     mids = np.array([(a + b) / 2 for a, b in pairs]).reshape(-1, 3)
     dirs = np.array([(b - a) / np.linalg.norm(b - a) for a, b in pairs]).reshape(-1, 3)
     pts = np.vstack([med, mids])
+    w_pts = np.concatenate([w_med, w_pairs])
     if prior is None and len(pts) < 3:
         raise ValueError("Sunt necesare cel puțin 3 puncte mediane (sau 2 + o pereche) fără plan anterior")
+    use_prior = prior is not None and not levers
+    if not use_prior and len(pts) + len(levers) < 3:
+        raise ValueError("Prea puține puncte pentru plan fără regularizare")
     n0 = prior.n if prior is not None else np.linalg.svd(pts - pts.mean(0))[2][2]
     if n0[0] < 0:
         n0 = -n0
@@ -140,10 +241,12 @@ def fit_plane(ms: MarkerSet, prior: Plane | None = None, w_prior: float = 0.05, 
 
     def res(p):
         n, d = unpack(p)
-        r = [pts @ n - d]
+        r = [(pts @ n - d) * w_pts]
         if len(dirs):
-            r.append(np.sqrt(w_pair_dir) * np.linalg.norm(dirs - np.outer(dirs @ n, n), axis=1))
-        if prior is not None:
+            r.append(np.sqrt(w_pair_dir) * np.linalg.norm(dirs - np.outer(dirs @ n, n), axis=1) * w_pairs)
+        for lv in levers:
+            r.append(np.array([(lv.side * (np.asarray(lv.point, float) @ n - d) - lv.h) * sigma_m / lv.sigma]))
+        if use_prior:
             r.append(np.sqrt(w_prior) * 50.0 * (n - prior.n))     # ~ mm at 50 mm lever
             r.append(np.sqrt(w_prior) * np.array([d - prior.d]))
         return np.concatenate(r)
@@ -165,7 +268,48 @@ def fit_plane(ms: MarkerSet, prior: Plane | None = None, w_prior: float = 0.05, 
         rep["shift_vs_prior_mm"] = float(d - prior.d)
     vals = [v for k, v in rep["residuals_mm"].items() if "unghi" not in k]
     rep["rms_mm"] = float(np.sqrt(np.mean(np.square(vals)))) if vals else 0.0
+    if levers:
+        rep["prior_used"] = False
+        rep["levers"] = []
+        for lv in levers:
+            r_mm = float(lv.side * (np.asarray(lv.point, float) @ n - d) - lv.h)
+            rep["levers"].append(dict(label=lv.label, h_mm=float(lv.h), sigma_mm=float(lv.sigma), residual_mm=r_mm,
+                                      residual_sigma=r_mm / lv.sigma, conflict=bool(abs(r_mm) > 2 * lv.sigma)))
     return plane, rep
+
+
+def mirrored_point_spread(planes: list, base: Plane, point: np.ndarray) -> np.ndarray:
+    """Distance (mm) between the mirror image of `point` about each plane and about `base`."""
+    ref = base.reflect(np.asarray(point, float)[None])[0]
+    return np.array([np.linalg.norm(p.reflect(np.asarray(point, float)[None])[0] - ref) for p in planes])
+
+
+def plane_uncertainty(ms: MarkerSet, base: Plane, far_point, sigma_mm: float, prior: Plane | None = None,
+                      levers: list | None = None, n: int = 200, seed: int = 0, **kw) -> dict:
+    """Monte-Carlo uncertainty of the plane: every marker moved by N(0, sigma_mm / sqrt(n_placements)) per axis,
+    every lever's h by N(0, its sigma), refit as fit_plane does. Returns the SD of yaw (about superior) and roll
+    (about anterior) of the normal, in degrees, and how far the mirror image of `far_point` (e.g. the condyle)
+    moves: p50 / p95 in mm. Random error only: a systematic error (a marker on the wrong feature, a wrong prior)
+    does not show here."""
+    import copy
+    rng = np.random.default_rng(seed)
+    ms2 = copy.deepcopy(ms); ms2.pending = None
+    placed = ms2.placed()
+    orig = [np.asarray(m.pos, float) for m in placed]
+    planes, yaw, roll = [], [], []
+    b = base.n
+    for _ in range(n):
+        for m, p in zip(placed, orig):
+            m.pos = (p + rng.normal(0, sigma_mm / np.sqrt(m.n), 3)).tolist()
+        lv2 = [Lever(lv.point, lv.side, lv.h + rng.normal(0, lv.sigma), lv.sigma, lv.label) for lv in (levers or [])]
+        q, _ = fit_plane(ms2, prior=prior, levers=lv2, **kw)
+        nq = q.n * np.sign(q.n @ b)
+        planes.append(Plane(nq.tolist(), float(q.d * np.sign(q.n @ b))))
+        yaw.append(np.degrees(np.arctan2(nq[1], nq[0]) - np.arctan2(b[1], b[0])))
+        roll.append(np.degrees(np.arcsin(np.clip(nq[2], -1, 1)) - np.arcsin(np.clip(b[2], -1, 1))))
+    disp = mirrored_point_spread(planes, base, far_point)
+    return dict(sigma_mm=float(sigma_mm), n=int(n), yaw_sd_deg=float(np.std(yaw)), roll_sd_deg=float(np.std(roll)),
+                far_p50_mm=float(np.median(disp)), far_p95_mm=float(np.percentile(disp, 95)))
 
 
 # ---------------------------------------------------------------- automatic suggestions

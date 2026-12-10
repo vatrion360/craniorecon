@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+from dataclasses import replace as dc_replace
 import ctypes
 import io
 import json
@@ -38,6 +39,43 @@ COL = dict(bone=(0.92, 0.88, 0.78), mand=(0.86, 0.80, 0.95), mirror=(0.35, 0.6, 
            median=(1.0, 0.85, 0.0), st=(0.1, 0.75, 0.2), dr=(0.9, 0.15, 0.15), off=(0.6, 0.6, 0.6),
            sel=(0.0, 0.9, 1.0), excl=(1.0, 0.2, 0.2), plane_c=(1.0, 0.55, 0.1), plane_m=(0.6, 0.3, 0.9))
 DESCR = {c: d for c, _, _, d in CRANIUM_MARKERS + MANDIBLE_MARKERS}
+KIND_LABEL = {"median": "median", "bilateral": "bilateral", "referinta": "referință"}
+
+
+def plane_report_lines(rep: dict) -> list:
+    """Short lines describing a fitted plane: fit, random uncertainty, prior sensitivity, fossae."""
+    out = [f"{rep.get('n_median', 0)} markeri mediani, {rep.get('n_pairs', 0)} perechi; RMS {rep.get('rms_mm', 0):.2f} mm"]
+    if "tilt_vs_prior_deg" in rep:
+        out.append(f"față de planul inițial: {rep['tilt_vs_prior_deg']:.2f}°, {rep.get('shift_vs_prior_mm', 0):+.2f} mm")
+    u = rep.get("incertitudine")
+    if u:
+        src = "din plasări repetate" if u.get("pooled_sd_mm") else "presupus, o singură plasare"
+        cond = rep.get("prior_used") and rep.get("sensibilitate_prior_mm", 0) > 3
+        out.append(f"Incertitudine (zgomot de plasare {u['sigma_mm']:.1f} mm, {src}): "
+                   f"imaginea oglindită a punctului „{u['punct']}” se mută p50 {u['far_p50_mm']:.1f} mm, "
+                   f"p95 {u['far_p95_mm']:.1f} mm" + (" (condiționată de planul inițial)" if cond else ""))
+    fo = rep.get("fose")
+    if fo:
+        ln = f"Fose: distanță la plan {fo['h_mm']:.1f} mm (lățime {2 * fo['h_mm']:.1f} mm)"
+        if fo.get("asym_mm") is not None:
+            ln += f", asimetrie dreapta−stânga {fo['asym_mm']:+.1f} mm"
+            if abs(fo["asym_mm"]) > 3:
+                ln += " – mare, verifică markerii fg"
+        out.append(ln + f"; centrul condilului: {'automat' if fo['condil_sursa'] == 'auto' else 'manual'}")
+        for lv in rep.get("levers", []):
+            out.append(f"Pârghie condil–fosă: rezidual {lv['residual_mm']:+.1f} mm ({lv['residual_sigma']:.1f} σ)"
+                       + (" – CONFLICT cu markerii" if lv["conflict"] else ""))
+        fm = rep.get("fata_de_markeri")
+        if fm:
+            out.append(f"Față de planul fără fose: {fm['unghi_deg']:.1f}°, condilul oglindit {fm['condil_mm']:.1f} mm; "
+                       f"RMS markeri {fm['rms_crestere_mm']:+.2f} mm față de markerii singuri")
+    if "latime_condili_mm" in rep:
+        out.append(f"Lățime între centrele condililor (după oglindire): {rep['latime_condili_mm']:.1f} mm")
+    if "sensibilitate_prior_mm" in rep and not fo:
+        s = rep["sensibilitate_prior_mm"]
+        out.append(f"Sensibilitate la planul inițial: condilul oglindit se mută {s:.1f} mm"
+                   + (" – markerii singuri nu fixează planul; folosește fosele" if s > 3 else ""))
+    return out
 
 
 def to_pv(m: o3d.geometry.TriangleMesh) -> pv.PolyData:
@@ -217,6 +255,20 @@ class PartPanel(QtWidgets.QWidget):
             b = QtWidgets.QPushButton(txt); b.clicked.connect(fn); row.addWidget(b)
         L.addLayout(row)
 
+        # repeated blind placement: every marker placed again without seeing the earlier placements
+        rg = QtWidgets.QGroupBox("Plasare repetată (runde oarbe)")
+        rl = QtWidgets.QGridLayout(rg)
+        self.b_round = QtWidgets.QPushButton("Începe o rundă"); self.b_round.clicked.connect(self.start_round)
+        self.b_round_close = QtWidgets.QPushButton("Închide runda"); self.b_round_close.clicked.connect(self.close_round)
+        self.b_round_cancel = QtWidgets.QPushButton("Anulează runda"); self.b_round_cancel.clicked.connect(self.cancel_round)
+        self.b_round.setToolTip("Pozițiile de până acum se ascund; plasează din nou fiecare marker de la zero. "
+                                "La închidere, poziția fiecărui marker devine media rundelor, iar împrăștierea lor "
+                                "dă incertitudinea planului.")
+        self.lbl_round = QtWidgets.QLabel(""); self.lbl_round.setWordWrap(True)
+        rl.addWidget(self.b_round, 0, 0); rl.addWidget(self.b_round_close, 0, 1); rl.addWidget(self.b_round_cancel, 0, 2)
+        rl.addWidget(self.lbl_round, 1, 0, 1, 3)
+        L.addWidget(rg)
+
         # modes
         mode = QtWidgets.QGroupBox("Mod clic-dreapta")
         ml = QtWidgets.QHBoxLayout(mode)
@@ -240,7 +292,25 @@ class PartPanel(QtWidgets.QWidget):
             cb.toggled.connect(lambda _: self.app.refresh_part(self.part))
         pl.addWidget(b_fit, 0, 0); pl.addWidget(b_reset, 0, 1); pl.addWidget(self.cb_prior, 1, 0, 1, 2)
         pl.addWidget(self.cb_show_plane, 2, 0); pl.addWidget(self.cb_show_mirror, 2, 1)
-        pl.addWidget(self.lbl_plane, 3, 0, 1, 2)
+        self.cb_fossae = self.sp_sigma_h = None
+        if part == "mandibula":
+            self.cb_fossae = QtWidgets.QCheckBox("constrânge cu fosele mandibulare ale craniului (markerii fg)")
+            self.cb_fossae.setToolTip(
+                "Centrul capului condilian trebuie să stea la aceeași distanță de planul mandibulei ca centrul "
+                "fosei mandibulare față de planul craniului. Condilul e la ~100 mm de simfiză: fixează rotația "
+                "planului, pe care markerii simfizei singuri nu o pot fixa. Plasează întâi pe craniu "
+                "„Fosa mandibulară – centru” (o parte ajunge).")
+            self.sp_sigma_h = QtWidgets.QDoubleSpinBox(); self.sp_sigma_h.setRange(0.5, 6.0)
+            self.sp_sigma_h.setSingleStep(0.1); self.sp_sigma_h.setValue(1.8); self.sp_sigma_h.setSuffix(" mm")
+            self.sp_sigma_h.setToolTip(
+                "Cât de sigură e distanța fosă–plan ca distanță condil–plan: ~1.8 mm pentru fose reale pe un "
+                "craniu complet, ~2.5 mm pentru fose prezise de model (craniu completat). Perechea centrul fosei – "
+                "centrul capului condilian nu a fost validată pe cranii de referință.")
+            row_f = QtWidgets.QHBoxLayout()
+            row_f.addWidget(QtWidgets.QLabel("incertitudine fosă–condil σ:")); row_f.addWidget(self.sp_sigma_h)
+            row_f.addStretch(1)
+            pl.addWidget(self.cb_fossae, 3, 0, 1, 2); pl.addLayout(row_f, 4, 0, 1, 2)
+        pl.addWidget(self.lbl_plane, 5, 0, 1, 2)
         L.addWidget(pg)
 
         # exclusions
@@ -290,11 +360,12 @@ class PartPanel(QtWidgets.QWidget):
         ms = self.P.markers.markers
         self.table.setRowCount(len(ms))
         res = self.P.plane_report.get("residuals_mm", {})
+        sp = self.P.markers.spread()["per_marker"]
+        pend = self.P.markers.pending
         for r, m in enumerate(ms):
             it = QtWidgets.QTableWidgetItem(m.label); it.setToolTip(DESCR.get(m.code, "")); it.setFlags(it.flags() & ~QtCore.Qt.ItemIsEditable)
             self.table.setItem(r, 0, it)
-            for c, txt in ((1, "median" if m.kind == "median" else "bilateral"),
-                           (2, {"auto": "automat", "manual": "manual"}.get(m.source, "—") if m.pos is not None else "neplasat")):
+            for c, txt in ((1, KIND_LABEL.get(m.kind, m.kind)), (2, self._source_text(m, sp, pend))):
                 x = QtWidgets.QTableWidgetItem(txt); x.setFlags(x.flags() & ~QtCore.Qt.ItemIsEditable); self.table.setItem(r, c, x)
             chk = QtWidgets.QTableWidgetItem(); chk.setFlags(QtCore.Qt.ItemIsUserCheckable | QtCore.Qt.ItemIsEnabled)
             chk.setCheckState(QtCore.Qt.Checked if m.active else QtCore.Qt.Unchecked); self.table.setItem(r, 3, chk)
@@ -304,7 +375,35 @@ class PartPanel(QtWidgets.QWidget):
                 x.setForeground(QtGui.QBrush(QtGui.QColor("red")))
             self.table.setItem(r, 4, x)
         self.table.blockSignals(False)
+        self._round_status()
 
+    @staticmethod
+    def _source_text(m, sp, pend):
+        if pend is not None:                                   # blind round: only this round's state is shown
+            return "rundă: plasat" if m.key in pend else ("rundă: de plasat" if m.pos is not None else "neplasat")
+        if m.pos is None:
+            return "neplasat"
+        if m.key in sp:
+            n, sd = sp[m.key]
+            return f"manual ×{n} (±{sd:.1f} mm)"
+        return {"auto": "automat", "manual": "manual"}.get(m.source, "—")
+
+    def _round_status(self):
+        ms = self.P.markers
+        inr = ms.in_round
+        self.b_round.setEnabled(not inr); self.b_round_close.setEnabled(inr); self.b_round_cancel.setEnabled(inr)
+        for cb in (self.cb_show_plane, self.cb_show_mirror, self.cb_show_result):   # hidden while blind
+            cb.setEnabled(not inr)
+        if inr:
+            self.lbl_round.setText(f"Runda {ms.round_number} în curs: {len(ms.pending)} markeri plasați. "
+                                   f"Pozițiile anterioare sunt ascunse; planul se calculează după închiderea rundei.")
+            return
+        sp = ms.spread()
+        if sp["pooled_sd_mm"] is None:
+            self.lbl_round.setText("O singură plasare: incertitudinea planului presupune 0.5 mm per marker.")
+        else:
+            self.lbl_round.setText(f"Repetabilitate: abatere standard comună {sp['pooled_sd_mm']:.2f} mm pe axă "
+                                   f"({len(sp['per_marker'])} markeri plasați de ≥2 ori).")
     def _item_changed(self, item):
         if item.column() == 3:
             self.app.push_undo(f"[{self.part}] marker activ/inactiv")
@@ -317,30 +416,45 @@ class PartPanel(QtWidgets.QWidget):
 
     # ---------------- actions
     def suggest(self):
+        if self.P.markers.in_round:
+            self.app.log("Rundă de plasare deschisă: sugestiile automate sunt oprite până o închizi."); return
         self.app.push_undo(f"[{self.part}] markeri sugerați")
         keys = self.app.S.suggest(self.part)
         self.app.log(f"[{self.part}] markeri propuși automat: {', '.join(keys) or 'niciunul'} "
                      f"(stau pe profilul planului curent; mută-i pe reperele reale)")
+        if any(k.startswith("cc_") for k in keys):
+            self.app.log(f"[{self.part}] centrul capului condilian e calculat din suprafață (folosit doar ca "
+                         f"pârghie cu fosele, nu intră în plan); mută-l dacă nu e pe centrul capului")
         self.populate(); self.app.refresh_markers()
 
     def clear_marker(self):
         r = self.selected()
         if r is not None:
             self.app.push_undo(f"[{self.part}] poziție marker ștearsă")
-            m = self.P.markers.markers[r]; m.pos = None; m.source = ""
+            ms = self.P.markers; m = ms.markers[r]
+            if ms.in_round:
+                ms.pending.pop(m.key, None)
+            else:
+                m.pos, m.source, m.samples = None, "", []
             self.populate(); self.app.refresh_markers()
 
     def place(self, local_pos):
         r = self.selected()
         if r is None:
             self.app.log("Selectează întâi un marker în tabel."); return
-        m = self.P.markers.markers[r]
+        mset = self.P.markers; m = mset.markers[r]
         self.app.push_undo(f"[{self.part}] {m.label} plasat")
-        m.pos = list(map(float, local_pos)); m.source = "manual"; m.active = True
-        self.app.log(f"[{self.part}] {m.label} plasat la {np.round(local_pos, 1).tolist()}")
-        # advance to the next unplaced marker
-        ms = self.P.markers.markers
-        nxt = next((i for i in list(range(r + 1, len(ms))) + list(range(0, r)) if ms[i].pos is None), r)
+        mset.place(m.key, local_pos)
+        self.app.log(f"[{self.part}] {m.label} plasat la {np.round(local_pos, 1).tolist()}"
+                     + (f" (runda {mset.round_number})" if mset.in_round else ""))
+        # advance to the next marker still to place (in a round: placed before, not yet in this round)
+        ms = mset.markers
+        order = list(range(r + 1, len(ms))) + list(range(0, r))
+        if mset.in_round:
+            nxt = next((i for i in order if ms[i].key not in mset.pending and ms[i].pos is not None),
+                       next((i for i in order if ms[i].key not in mset.pending), r))
+        else:
+            nxt = next((i for i in order if ms[i].pos is None), r)
         self.populate(); self.table.selectRow(nxt); self.app.refresh_markers()
 
     def add_excl(self, local_pos):
@@ -365,14 +479,47 @@ class PartPanel(QtWidgets.QWidget):
 
     def fit(self):
         self.app.push_undo(f"[{self.part}] plan calculat")
+        fossae = self.cb_fossae is not None and self.cb_fossae.isChecked()
         try:
-            rep = self.app.S.fit(self.part, use_prior=self.cb_prior.isChecked())
+            rep = self.app.S.fit(self.part, use_prior=self.cb_prior.isChecked(), use_fossae=fossae,
+                                 sigma_h=self.sp_sigma_h.value() if fossae else 1.8)
         except Exception as e:
             self.app.log(f"Nu pot calcula planul: {e}"); return
-        txt = (f"{rep['n_median']} markeri mediani, {rep['n_pairs']} perechi; RMS {rep['rms_mm']:.2f} mm; "
-               f"față de planul inițial: {rep.get('tilt_vs_prior_deg', 0):.2f}°, {rep.get('shift_vs_prior_mm', 0):+.2f} mm")
-        self.lbl_plane.setText(txt); self.app.log(f"[{self.part}] plan: {txt}")
+        lines = plane_report_lines(rep)
+        self.lbl_plane.setText("<br>".join(lines))
+        for ln in lines:
+            self.app.log(f"[{self.part}] plan: {ln}")
         self.populate(); self.app.refresh_part(self.part)
+
+    def start_round(self):
+        ms = self.P.markers
+        if not ms.placed(active_only=False):
+            self.app.log("Plasează întâi markerii o dată; runda următoare îi plasează din nou, fără să-i vezi."); return
+        self.app.push_undo(f"[{self.part}] rundă de plasare începută")
+        ms.start_round()
+        self.app.log(f"[{self.part}] runda {ms.round_number}: pozițiile anterioare sunt ascunse; plasează din nou "
+                     f"fiecare marker (clic-dreapta, modul Plasează marker).")
+        self.rb_place.setChecked(True)
+        first = next((i for i, m in enumerate(ms.markers) if m.pos is not None), 0)
+        self.populate(); self.table.selectRow(first); self.app.refresh_all()
+
+    def close_round(self):
+        ms = self.P.markers
+        if not ms.in_round:
+            return
+        self.app.push_undo(f"[{self.part}] rundă de plasare închisă")
+        k = ms.close_round()
+        sp = ms.spread()
+        self.app.log(f"[{self.part}] rundă închisă: {k} markeri plasați din nou; poziția fiecăruia = media rundelor"
+                     + (f"; abatere standard comună {sp['pooled_sd_mm']:.2f} mm pe axă" if sp["pooled_sd_mm"] else "")
+                     + ". Recalculează planul.")
+        self.populate(); self.app.refresh_all()
+
+    def cancel_round(self):
+        if self.P.markers.in_round:
+            self.app.push_undo(f"[{self.part}] rundă de plasare anulată")
+            self.P.markers.cancel_round(); self.app.log(f"[{self.part}] rundă anulată")
+            self.populate(); self.app.refresh_all()
 
     def reset_plane(self):
         self.app.push_undo(f"[{self.part}] plan resetat")
@@ -691,6 +838,28 @@ class CompletionPanel(QtWidgets.QWidget):
                                 "mandibulei, deci conflictele cu mandibula devin vizibile. Zonele îndepărtate au incertitudine mare "
                                 "(harta de incertitudine). " + chr(10) + "Debifat: os nou doar până la 30 mm de osul existent și la ≥ 3–12 mm de mandibulă.")
         L.addWidget(self.cb_full)
+        seam = QtWidgets.QHBoxLayout()
+        self.cb_attach = QtWidgets.QCheckBox("racordează sursa la osul păstrat (fără treaptă la marginea defectului)")
+        self.cb_attach.setToolTip("Înainte de fuziune, modelul / șabloanele sunt lipite pe osul păstrat acolo unde îl acoperă "
+                                  "(doar deplasare pe normală, până la 2 mm), iar corecția se stinge treptat în defect (≈12 mm), "
+                                  "deci mijlocul unui defect mare păstrează forma sursei. Funcționează pentru orice os lipsă. "
+                                  + chr(10) + "Experimental: hărțile de incertitudine au fost validate fără racordare.")
+        self.cb_seam_smooth = QtWidgets.QCheckBox("netezire locală a cusăturii")
+        self.cb_seam_smooth.setToolTip("Netezire Taubin (nu micșorează osul) doar pe osul adăugat aflat la ≤ 3 mm de osul păstrat; "
+                                       "osul păstrat nu se mișcă. Lustruiește trecerea, nu corectează o treaptă mare.")
+        seam.addWidget(self.cb_attach); seam.addWidget(self.cb_seam_smooth); seam.addStretch(1)
+        L.addLayout(seam)
+        self.cb_morph = QtWidgets.QCheckBox("morph: mută pe osul păstrat zonele sursei deplasate în bloc (abateri mari, coerente)")
+        self.cb_morph.setToolTip("Înainte de racordare: unde sursa e deplasată coerent față de osul păstrat (ex. fața modelului cu "
+                                 "5–7 mm mai proeminentă decât maxilarul real), sursa e deformată pe osul păstrat. O abatere "
+                                 "e acceptată doar dacă se potrivește cu vecinii ei (6 mm); o groapă izolată e ignorată. Restul "
+                                 "sursei (ex. zigomaticul) urmează lin, fără să se miște mai mult decât osul de care e prins, iar "
+                                 "corecția se stinge în defect pe ≈30 mm. Include și racordarea. Funcționează pentru orice os lipsă."
+                                 + chr(10) + "Validare (6 cranii × 8 tipare de defect, cu adevăr cunoscut): la defectele feței (maxilar, "
+                                 "zigomatice) acuratețea osului adăugat crește în 6 din 6 cranii, cusătura se îmbunătățește la toate "
+                                 "tiparele, completitudinea rămâne practic aceeași (în mediană); la găuri mici izolate abaterile mari cresc ușor."
+                                 + chr(10) + "Experimental: hărțile de incertitudine au fost validate fără morph.")
+        L.addWidget(self.cb_morph)
         # mandible vs completed cranium: conflict map + repositioning
         gm = QtWidgets.QGroupBox("Mandibula față de craniul completat")
         gml = QtWidgets.QVBoxLayout(gm)
@@ -856,13 +1025,19 @@ class CompletionPanel(QtWidgets.QWidget):
             gi = regs.index(sel)
         def done(r):
             self.ctx = ctx; self._done(r)
+        attach, smooth = self.seam_options()
 
         def job():
             full, unc, st = complete(ctx, regs, spacing=sp, vote=vote, exclude=excl, mode=mode, geom_index=gi,
-                                     midline_bridge=br)
+                                     midline_bridge=br, attach=attach, seam_smooth=smooth)
             return full, unc, st, self.hybrid_of(full, F)
         self.app.run_async(job, done,
                            f"completare ({len(regs)} șabloane pentru incertitudine, ~{1 + len(regs) // 3} min)…")
+
+    def seam_options(self):
+        """(attach, seam_smooth) for complete / complete_ssm from the three seam checkboxes; morph includes attaching."""
+        attach = dict(morph=True) if self.cb_morph.isChecked() else (True if self.cb_attach.isChecked() else None)
+        return attach, (10 if self.cb_seam_smooth.isChecked() else 0)
 
     def run_ssm(self, sp, br):
         """Statistical shape model completion: no ranking needed; the specimen context is taken from the
@@ -874,6 +1049,7 @@ class CompletionPanel(QtWidgets.QWidget):
             self.app.log("Atenție: craniul nu e oglindit; se folosește osul original (rulează oglindirea în pasul 1).")
         excl_world = list(self.excl)
         full_skull = self.cb_full.isChecked()
+        attach, smooth = self.seam_options()
 
         def job():
             ctx = specimen_context(S)                    # the open specimen, as it is now
@@ -881,7 +1057,7 @@ class CompletionPanel(QtWidgets.QWidget):
             excl = [((F[:3, :3] @ np.asarray(c) + F[:3, 3]).tolist(), r) for c, r in excl_world]
             full, unc, st, _ = complete_ssm(ctx, load_model(), spacing=sp, exclude=excl, midline_bridge=br,
                                             roi_kw=None if not full_skull else dict(use_mandible=False, max_dist=250.0),
-                                            log=lambda *a: None)
+                                            attach=attach, seam_smooth=smooth, log=lambda *a: None)
             st["fara_excludere_mandibula"] = full_skull
             return ctx, (full, unc, st, self.hybrid_of(full, F))
 
@@ -933,6 +1109,22 @@ class CompletionPanel(QtWidgets.QWidget):
                              f"incertitudine mediană {st['uncertainty_median_mm']:.1f} mm, p90 {st['uncertainty_p90_mm']:.1f} mm "
                              f"(față de {len(st['templates'])} șabloane)")
         self.app.log(self.lbl.text())
+        if st.get("racordare"):
+            r = st["racordare"]
+            anc = np.median([s["ancorate_procent"] for s in r])
+            mv = np.median([s.get("deplasare_ancore_mediana_mm", 0.0) for s in r])
+            p95 = max(s.get("deplasare_ancore_p95_mm", 0.0) for s in r)
+            mo = [s["morph"] for s in r if s.get("morph")]
+            if mo:
+                self.app.log(f"morph pe osul păstrat: {np.median([x['ancorate_procent'] for x in mo]):.0f}% din sursă pe osul "
+                             f"păstrat, deplasare mediană {np.median([x.get('deplasare_ancore_mediana_mm', 0.0) for x in mo]):.2f} mm "
+                             f"(max {max(x.get('deplasare_max_mm', 0.0) for x in mo):.1f} mm), "
+                             f"{np.median([x.get('perechi_incoerente_procent', 0.0) for x in mo]):.0f}% perechi respinse ca incoerente")
+            self.app.log(f"racordare la osul păstrat: {anc:.0f}% din sursă ancorată, deplasare mediană {mv:.2f} mm "
+                         f"(p95 {p95:.2f} mm), stinsă în defect pe ~{r[0]['decay_mm']:.0f} mm")
+        if st.get("netezire_cusatura"):
+            self.app.log(f"netezire locală a cusăturii: {st['netezire_cusatura']['varfuri_mutate']} vârfuri ale osului "
+                         f"adăugat (≤ 3 mm de osul păstrat)")
         self.app.cb_cr.setChecked(False)     # show the completed cranium instead of the input cranium
         self.draw()
         if self.cb_conf.isChecked():
@@ -3232,7 +3424,9 @@ class MainWindow(QtWidgets.QMainWindow):
         pan = self.panels[part]
         T = self.T(part)
         visible = (self.cb_cr if part == "craniu" else self.cb_md).isChecked()
-        show_res = P.result is not None and pan.cb_show_result.isChecked()
+        # blind round open (any part): no plane, mirror or mirrored result – they show where the old plane is
+        blind = any(p.markers.in_round for p in S.parts.values())
+        show_res = P.result is not None and pan.cb_show_result.isChecked() and not blind
         names = [f"{part}_{k}" for k in ("surf", "res", "mirror", "plane", "excl")]
         for n in names:
             self.plotter.remove_actor(n, render=False)
@@ -3254,11 +3448,11 @@ class MainWindow(QtWidgets.QMainWindow):
                     a = self.plotter.add_mesh(P._disp_pv, color=COL["bone"] if part == "craniu" else COL["mand"],
                                               name=f"{part}_surf", smooth_shading=True)
             a.user_matrix = T
-            if pan.cb_show_mirror.isChecked():
+            if pan.cb_show_mirror.isChecked() and not blind:
                 a = self.plotter.add_mesh(to_pv(S.mirror_preview(part)), color=COL["mirror"], opacity=0.45,
                                           name=f"{part}_mirror", pickable=False, smooth_shading=True)
                 a.user_matrix = T
-            if pan.cb_show_plane.isChecked():
+            if pan.cb_show_plane.isChecked() and not blind:
                 pl = plane_transform(P.plane, T)
                 c = apply_T(T, np.asarray(P.disp.get_center())[None])[0]
                 c = c - (c @ pl.n - pl.d) * pl.n
@@ -3281,7 +3475,11 @@ class MainWindow(QtWidgets.QMainWindow):
             for n in (f"{part}_mk", f"{part}_mksel", f"{part}_mklbl"):
                 self.plotter.remove_actor(n, render=False)
             visible = (self.cb_cr if part == "craniu" else self.cb_md).isChecked()
-            ms = self.S.parts[part].markers.placed(active_only=False)
+            mset = self.S.parts[part].markers
+            if mset.in_round:                     # blind round: earlier placements stay hidden
+                ms = [dc_replace(mset.get(k), pos=p) for k, p in mset.pending.items()]
+            else:
+                ms = mset.placed(active_only=False)
             if not visible or not ms:
                 continue
             T = self.T(part)
@@ -3296,9 +3494,10 @@ class MainWindow(QtWidgets.QMainWindow):
             if part == cur:
                 r = self.panels[part].selected()
                 if r is not None:
-                    m = self.S.parts[part].markers.markers[r]
-                    if m.pos is not None:
-                        p = apply_T(T, np.asarray(m.pos, float)[None])
+                    m = mset.markers[r]
+                    pos = mset.pending.get(m.key) if mset.in_round else m.pos
+                    if pos is not None:
+                        p = apply_T(T, np.asarray(pos, float)[None])
                         self.plotter.add_points(p, color=COL["sel"], point_size=26, render_points_as_spheres=True,
                                                 name=f"{part}_mksel", pickable=False, opacity=0.6)
         if render:
@@ -3314,8 +3513,9 @@ class MainWindow(QtWidgets.QMainWindow):
         same = self.S is not None and cr and Path(cr).resolve() == Path(self.S.parts["craniu"].source).resolve()
         if not same:
             if not cr or not Path(cr).exists():
-                QtWidgets.QMessageBox.warning(self, "Sesiune", "Sesiunea nu spune din ce fișiere a fost făcută (lipsește "
-                                              "sesiune.json). Deschide întâi craniul, apoi sesiunea.")
+                why = (f"Craniul din sesiune nu mai există la calea salvată:<br>{cr}<br>(proiectul a fost mutat?)"
+                       if cr else "Sesiunea nu spune din ce fișiere a fost făcută (lipsește sesiune.json).")
+                QtWidgets.QMessageBox.warning(self, "Sesiune", why + "<br>Deschide întâi craniul, apoi sesiunea.")
                 return
             return self.open_specimen(cr, md if md and Path(md).exists() else None, frame, session_dir=d)
         self.save_dir = Path(d)
@@ -3330,7 +3530,7 @@ class MainWindow(QtWidgets.QMainWindow):
                     pan.lbl_res.setText(f"original {st.get('original_cm3', 0):.1f} cm³, adăugat {st.get('added_cm3', 0):.1f} cm³")
                 rep = pan.P.plane_report
                 if rep:
-                    pan.lbl_plane.setText(f"{rep.get('n_median', 0)} markeri mediani; RMS {rep.get('rms_mm', 0):.2f} mm")
+                    pan.lbl_plane.setText("<br>".join(plane_report_lines(rep)))
             self.refresh_all(); self.update_src_label(); self.update_steps()
             self.log("Încărcat: " + (", ".join(items) or "nimic"))
 
@@ -3343,6 +3543,10 @@ class MainWindow(QtWidgets.QMainWindow):
             if not d:
                 return
             self.save_dir = Path(d); self.update_src_label()
+        open_rounds = [p for p, P in self.S.parts.items() if P.markers.in_round]
+        if open_rounds:
+            self.log(f"Atenție: rundă de plasare deschisă ({', '.join(open_rounds)}); pozițiile din runda curentă "
+                     f"nu se salvează până nu închizi runda.")
         out = self.S.save(self.save_dir)
         self.log(f"Salvat în {out}: markeri (JSON + .fcsv pentru 3D Slicer), planuri, zone de excludere, "
                  f"craniu/mandibulă/combinat în cadrul aliniat, poza mandibulei.")

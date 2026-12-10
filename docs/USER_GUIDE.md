@@ -3,6 +3,9 @@
 The interface is available in **English and Romanian** (toolbar button 🌐; the program restarts in the other
 language). Everything the program produces – interface, log, HTML/PDF report, CSV comments – follows that choice.
 
+**Start:** double-click `start_gui.bat` (Windows). On the first start it sets up the Python environment by itself
+(`.venv`, about 1 GB of packages, 5–15 minutes, only once). Or from a terminal:
+
 ```powershell
 .venv\Scripts\python -m craniorecon.gui
 ```
@@ -85,6 +88,40 @@ Each part has **its own symmetry plane**.
    menton, mental spine. Bilateral pairs only where **both** sides are original.
 3. **Uncheck** uncertain markers (*Used* column).
 4. **Compute the plane from markers** – *Resid. mm* shows each marker's distance to the plane (red above 2 mm).
+   Below the plane, the **uncertainty** says how far the mirror image of a distant point moves (the condyle on the
+   mandible, the most lateral point on the cranium) when the markers move by ordinary placement noise (p50 / p95).
+   This is random error only: a systematic error (a marker on the wrong feature, a wrong initial plane) does not show
+   there. For the mandible, the **sensitivity to the initial plane** is how far the mirrored condyle moves between
+   the plane with and without regularisation. Above ~3 mm, the symphysis markers alone do not fix the plane's
+   rotation; the arbitrary initial plane does. Use the fossae then.
+
+   **Mandibular fossae (partial mandible).** The symphysis markers span ~15 mm and the condyle is ~100 mm behind
+   them, so the mandible plane's rotation is left undetermined. The fossa constraint fixes it:
+   1. On the cranium, place **Mandibular fossa – centre** (centre of the glenoid concavity, between the medial and
+      the lateral rim). One side is enough; with both, the mean is used and the asymmetry shown. Use the real
+      fossae on a complete cranium, or the predicted ones on a model-completed cranium.
+   2. On the mandible, **Suggest automatically** computes **Condylar head – centre** on the preserved side; check it
+      and move it if it is not on the centre of the head. *Reference* markers do not enter the plane directly.
+   3. Tick *constrain with the cranium's mandibular fossae* and choose σ: ~1.8 mm for real fossae, ~2.5 mm for
+      fossae predicted by the model. Then **Compute the plane**. The condyle centre is kept at the fossa's distance
+      from the cranial plane, and the regularisation stops pulling the plane.
+   4. Read the report, but keep one thing in mind: with markers only on the symphysis, the width between the
+      condyles is twice the fossa distance **by construction**, and nothing in the report can check the fossa. The
+      symphysis does not fix the rotation, so it accepts almost any distance at no cost. On the *New folder* data,
+      a 4 mm change of the distance moved the marker RMS by only 0.08 mm. A small lever residual or an unchanged RMS
+      does **not** prove agreement. The only real checks are the asymmetry between the two fossae (when both are
+      placed) and a genuine bilateral pair on the mandible.
+
+   The pairing of fossa centre and condylar head centre has not been validated on reference crania, hence the wide
+   σ. The width between the condyles becomes practically twice the fossa distance, so the quality of that marker
+   decides the result.
+
+   **Repeated placement (blind rounds).** To measure your real placement uncertainty, use **Start a round**. The
+   earlier positions are hidden and you place every marker again from scratch. **Close the round**: each marker's
+   position becomes the mean of the rounds, and the *Source* column shows `manual ×n (±SD)`. The pooled spread
+   replaces the assumed 0.5 mm in the plane's uncertainty. While a round is open, the plane is not computed and the
+   round is not saved. Two or three rounds a few hours apart are enough. Rounds reduce the random error; the fossae
+   reduce the systematic rotation error. The two complement each other.
 5. **Show the mirror image** and check that it falls onto the original bone along the midline.
 6. **Exclusion zones** (right-click with *Exclusion zone*): no mirrored bone is added inside – use them where the
    mirror would **duplicate** existing structures.
@@ -109,6 +146,27 @@ displayed uncertainty is the **expected error from the validation** per region (
 
 - **Complete integrally** (default): everything that is missing, however far from the existing bone (e.g. a whole
   vault), independently of the mandible pose – so conflicts with the mandible become visible.
+- **Attach the source to the preserved bone** (experimental, off by default; model and templates): the fitted model
+  never lies exactly on your bone (a few tenths of a mm on average, a few mm locally), so the added bone can start
+  with a step at the defect edge, or as a second wall beside the preserved bone. With the option on, before the
+  fusion the source is snapped onto the preserved bone where it covers it (along the normal only, at most 2 mm;
+  larger offsets are treated as mismatches and ignored) and the correction fades out into the defect over ~12 mm, so
+  the middle of a large defect keeps the model's shape. It has no bone-specific rule: it works for any missing bone
+  or region. The uncertainty maps were validated without it.
+- **Morph onto the preserved bone** (experimental, off by default; includes attaching): for offsets too large for
+  attaching – e.g. a model whose midface stands 5–7 mm further forward than a flatter real maxilla while the orbits
+  fit. The source is deformed onto the preserved bone wherever its offset is coherent (it agrees within 2 mm with its
+  neighbours over 6 mm; an isolated pit or the other table of the bone is ignored). The rest of the source (e.g. the
+  zygomatic bone) follows smoothly and never moves more than the bone it is attached to; the correction fades out
+  into the defect over ~30 mm. The two walls of a thin bone (zygomatic arch, vault tables, sinus walls) are tied
+  together across the thickness and move together, so the bone does not get thinner. Validation on 6 skulls × 8 defect patterns with known truth: for facial defects
+  (maxilla, zygomatic bones) the accuracy of the added bone improved in 6 of 6 skulls (median 1.06 → 0.98 mm with
+  both zygomatic bones missing, 1.42 → 1.31 mm with the maxilla missing), the seam improved in every pattern and
+  completeness stayed practically the same in the median (within 1.5 percentage points; single skulls up to 4).
+  For small isolated holes the median improves slightly but the largest deviations grow. The uncertainty maps were validated without it.
+- **Local seam smoothing** (off by default): Taubin smoothing (does not shrink the bone) of the added bone within
+  3 mm of the preserved bone; the preserved bone never moves. It polishes the transition but cannot remove a large
+  step – that is what attaching is for.
 - **Model reference…:** the model is built on one reference skull; *what the reference lacks, the model can never
   reconstruct*. The dialog lists the library skulls with quality indicators (arch continuity, attached mandible or
   spine, one-sided gaps). Building a model for another reference takes ~45 min in the background and needs the

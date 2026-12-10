@@ -43,17 +43,23 @@ redeschid cu fișierele lor sursă, rezultate scrise înapoi în coordonatele ș
 
 ## Instalare
 
-Windows 10/11 (testat), Python 3.11 sau 3.12. Linux/macOS ar trebui să meargă, dar nu sunt testate. Nu e nevoie de GPU.
+Windows 10/11 (testat), Python 3.11 sau 3.12 (nu 3.13+: unele pachete 3D nu există încă pentru ele).
+Linux/macOS ar trebui să meargă, dar nu sunt testate. Nu e nevoie de GPU.
+
+**Cel mai simplu (Windows):** descarci sau clonezi depozitul și dai dublu-clic pe **`porneste_gui.bat`** (mesaje în
+engleză: `start_gui.bat`). La prima pornire găsește Python 3.12 sau 3.11, creează mediul în `.venv` și instalează
+pachetele (e nevoie de internet, aprox. 1 GB, 5–15 minute, o singură dată), apoi deschide programul. Dacă instalarea
+se întrerupe, o nouă pornire o continuă.
+
+**Manual:**
 
 ```powershell
 git clone https://github.com/vatrion360/craniorecon.git
 cd craniorecon
-python -m venv .venv
+py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m craniorecon.gui
 ```
-
-sau dublu-clic pe `porneste_gui.bat`.
 
 ### Date
 

@@ -1,5 +1,40 @@
 {
 "exact": {
+"craniu, mandibula": "cranium, mandible",
+"condil–fosă": "condyle–fossa",
+"Prea puține puncte pentru plan fără regularizare": "Too few points for a plane without regularisation",
+"plasări repetate": "repeated placements",
+"presupus (o singură plasare)": "assumed (single placement)",
+"regiune x distanță x potrivire": "region x distance x fit",
+"Fosa mandibulară – centru": "Mandibular fossa – centre",
+"Capul condilian – centru": "Condylar head – centre",
+"centrul fosei glenoide (mijlocul concavității, între marginea medială și cea laterală); nu intră în planul craniului, dă lățimea dintre condili pentru planul mandibulei": "centre of the glenoid fossa (middle of the concavity, between the medial and the lateral rim); does not enter the cranial plane, gives the width between the condyles for the mandible plane",
+"centrul capului condilian (mijlocul între polul medial și cel lateral, sub vârf); pereche cu centrul fosei; nu intră direct în plan": "centre of the condylar head (midway between the medial and the lateral pole, below the top); paired with the fossa centre; does not enter the plane directly",
+"referință": "reference",
+"Plasare repetată (runde oarbe)": "Repeated placement (blind rounds)",
+"Începe o rundă": "Start a round",
+"Închide runda": "Close the round",
+"Anulează runda": "Cancel the round",
+"Pozițiile de până acum se ascund; plasează din nou fiecare marker de la zero. La închidere, poziția fiecărui marker devine media rundelor, iar împrăștierea lor dă incertitudinea planului.": "The positions so far are hidden; place every marker again from scratch. When the round is closed, each marker's position becomes the mean of the rounds, and their spread gives the plane's uncertainty.",
+"rundă: plasat": "round: placed",
+"rundă: de plasat": "round: to place",
+"O singură plasare: incertitudinea planului presupune 0.5 mm per marker.": "Single placement: the plane's uncertainty assumes 0.5 mm per marker.",
+"Rundă de plasare deschisă: sugestiile automate sunt oprite până o închizi.": "A placement round is open: automatic suggestions are off until you close it.",
+"Plasează întâi markerii o dată; runda următoare îi plasează din nou, fără să-i vezi.": "Place the markers once first; the next round places them again without seeing them.",
+"Rundă de plasare deschisă: închide-o sau anuleaz-o întâi.": "A placement round is open: close or cancel it first.",
+"constrânge cu fosele mandibulare ale craniului (markerii fg)": "constrain with the cranium's mandibular fossae (fg markers)",
+"Centrul capului condilian trebuie să stea la aceeași distanță de planul mandibulei ca centrul fosei mandibulare față de planul craniului. Condilul e la ~100 mm de simfiză: fixează rotația planului, pe care markerii simfizei singuri nu o pot fixa. Plasează întâi pe craniu „Fosa mandibulară – centru” (o parte ajunge).": "The condylar head centre must lie at the same distance from the mandible plane as the mandibular fossa centre from the cranial plane. The condyle is ~100 mm from the symphysis: it fixes the plane's rotation, which the symphysis markers alone cannot fix. First place “Mandibular fossa – centre” on the cranium (one side is enough).",
+"incertitudine fosă–condil σ:": "fossa–condyle uncertainty σ:",
+"Cât de sigură e distanța fosă–plan ca distanță condil–plan: ~1.8 mm pentru fose reale pe un craniu complet, ~2.5 mm pentru fose prezise de model (craniu completat). Perechea centrul fosei – centrul capului condilian nu a fost validată pe cranii de referință.": "How reliable the fossa–plane distance is as the condyle–plane distance: ~1.8 mm for real fossae on a complete cranium, ~2.5 mm for fossae predicted by the model (completed cranium). The pairing fossa centre – condylar head centre has not been validated on reference crania.",
+"Plasează pe craniu centrul fosei mandibulare (fg), măcar pe o parte, apoi recalculează planul craniului dacă e cazul.": "Place the mandibular fossa centre (fg) on the cranium, on at least one side, then recompute the cranial plane if needed.",
+"condil (centrul capului)": "condyle (head centre)",
+"punctul cel mai lateral": "the most lateral point",
+"din plasări repetate": "from repeated placements",
+"presupus, o singură plasare": "assumed, single placement",
+"Craniul din sesiune nu mai există la calea salvată:": "The session's cranium no longer exists at the saved path:",
+"(proiectul a fost mutat?)": "(was the project moved?)",
+"Sesiunea nu spune din ce fișiere a fost făcută (lipsește sesiune.json).": "The session does not say which files it was made from (sesiune.json is missing).",
+"Deschide întâi craniul, apoi sesiunea.": "Open the cranium first, then the session.",
 "craniu": "cranium",
 "stânga": "left",
 "cel mai proeminent punct median al frunții, între arcadele sprâncenare": "most prominent midline point of the forehead, between the brow ridges",
@@ -118,6 +153,15 @@
 "hartă de incertitudine": "uncertainty map",
 "previzualizare șablon": "template preview",
 "model statistic: completează integral – tot craniul, și lângă mandibulă (recomandat)": "statistical model: complete integrally – the whole cranium, also next to the mandible (recommended)",
+"racordează sursa la osul păstrat (fără treaptă la marginea defectului)": "attach the source to the preserved bone (no step at the defect edge)",
+"Înainte de fuziune, modelul / șabloanele sunt lipite pe osul păstrat acolo unde îl acoperă (doar deplasare pe normală, până la 2 mm), iar corecția se stinge treptat în defect (≈12 mm), deci mijlocul unui defect mare păstrează forma sursei. Funcționează pentru orice os lipsă.": "Before the fusion, the model / templates are snapped onto the preserved bone where they cover it (normal shift only, up to 2 mm), and the correction fades out into the defect (≈12 mm), so the middle of a large defect keeps the source's shape. Works for any missing bone.",
+"Experimental: hărțile de incertitudine au fost validate fără racordare.": "Experimental: the uncertainty maps were validated without attaching.",
+"netezire locală a cusăturii": "local seam smoothing",
+"morph: mută pe osul păstrat zonele sursei deplasate în bloc (abateri mari, coerente)": "morph: move source regions that are offset as a block onto the preserved bone (large, coherent offsets)",
+"Înainte de racordare: unde sursa e deplasată coerent față de osul păstrat (ex. fața modelului cu 5–7 mm mai proeminentă decât maxilarul real), sursa e deformată pe osul păstrat. O abatere e acceptată doar dacă se potrivește cu vecinii ei (6 mm); o groapă izolată e ignorată. Restul sursei (ex. zigomaticul) urmează lin, fără să se miște mai mult decât osul de care e prins, iar corecția se stinge în defect pe ≈30 mm. Include și racordarea. Funcționează pentru orice os lipsă.": "Before attaching: where the source is coherently offset from the preserved bone (e.g. the model's face standing 5–7 mm further forward than the real maxilla), the source is deformed onto the preserved bone. An offset is accepted only if it agrees with its neighbours (6 mm); an isolated pit is ignored. The rest of the source (e.g. the zygomatic bone) follows smoothly, never moving more than the bone it is attached to, and the correction fades out into the defect over ≈30 mm. Includes attaching. Works for any missing bone.",
+"Validare (6 cranii × 8 tipare de defect, cu adevăr cunoscut): la defectele feței (maxilar, zigomatice) acuratețea osului adăugat crește în 6 din 6 cranii, cusătura se îmbunătățește la toate tiparele, completitudinea rămâne practic aceeași (în mediană); la găuri mici izolate abaterile mari cresc ușor.": "Validation (6 skulls × 8 defect patterns, known truth): for facial defects (maxilla, zygomatic bones) the accuracy of the added bone improves in 6 of 6 skulls, the seam improves in every pattern, completeness stays practically the same (in the median); for small isolated holes the large deviations grow slightly.",
+"Experimental: hărțile de incertitudine au fost validate fără morph.": "Experimental: the uncertainty maps were validated without the morph.",
+"Netezire Taubin (nu micșorează osul) doar pe osul adăugat aflat la ≤ 3 mm de osul păstrat; osul păstrat nu se mișcă. Lustruiește trecerea, nu corectează o treaptă mare.": "Taubin smoothing (does not shrink the bone) only on the added bone within ≤ 3 mm of the preserved bone; the preserved bone never moves. Polishes the transition, does not correct a large step.",
 "Mandibula față de craniul completat": "Mandible against the completed cranium",
 "hartă de conflicte pe mandibulă": "conflict map on the mandible",
 "intră în os peste marja de eroare": "enters the bone beyond the error margin",
@@ -997,6 +1041,130 @@
 "eroare așteptată din validare (p95 pe regiune și distanța față de osul păstrat, scalată cu potrivirea pe osul existent)": "expected error from the validation (p95 per region and distance to the preserved bone, scaled by the fit on the existing bone)"
 },
 "templates": [
+[
+"Atenție: nu există încă rezultat oglindit pentru {} – se folosește osul original (ocluzia se evaluează pe dentiția incompletă).",
+"Warning: there is no mirrored result yet for {} – the original bone is used (the occlusion is assessed on the incomplete dentition)."
+],
+[
+"ATENȚIE: modelul are os doar pe o parte în: {} (probabil un defect al referinței; alege altă referință din „Referința modelului…”).",
+"WARNING: the model has bone on one side only in: {} (probably a defect of the reference; choose another reference in “Model reference…”)."
+],
+[
+"ATENȚIE: modelul nu are os pe o singură parte în: {} – probabil un defect al craniului de referință; alege altă referință",
+"WARNING: the model has bone on one side only in: {} – probably a defect of the reference skull; choose another reference"
+],
+[
+"lipsă unilaterală: {}",
+"one-sided gap: {}"
+],
+[
+"{}: {} vârfuri adăugate",
+"{}: {} vertices added"
+],
+[
+"Incertitudine (zgomot de plasare {} mm, {}): imaginea oglindită a punctului „{}” se mută p50 {} mm, p95 {} mm (condiționată de planul inițial)",
+"Uncertainty (placement noise {} mm, {}): the mirror image of “{}” moves p50 {} mm, p95 {} mm (conditional on the initial plane)"
+],
+[
+"{} markeri mediani, {} perechi; RMS {} mm",
+"{} midline markers, {} pairs; RMS {} mm"
+],
+[
+"față de planul inițial: {}°, {} mm",
+"against the initial plane: {}°, {} mm"
+],
+[
+"Incertitudine (zgomot de plasare {} mm, {}): imaginea oglindită a punctului „{}” se mută p50 {} mm, p95 {} mm",
+"Uncertainty (placement noise {} mm, {}): the mirror image of “{}” moves p50 {} mm, p95 {} mm"
+],
+[
+"Fose: distanță la plan {} mm (lățime {} mm); centrul condilului: {}",
+"Fossae: distance to the plane {} mm (width {} mm); condyle centre: {}"
+],
+[
+"Fose: distanță la plan {} mm (lățime {} mm), asimetrie dreapta−stânga {} mm; centrul condilului: {}",
+"Fossae: distance to the plane {} mm (width {} mm), right−left asymmetry {} mm; condyle centre: {}"
+],
+[
+"Fose: distanță la plan {} mm (lățime {} mm), asimetrie dreapta−stânga {} mm – mare, verifică markerii fg; centrul condilului: {}",
+"Fossae: distance to the plane {} mm (width {} mm), right−left asymmetry {} mm – large, check the fg markers; condyle centre: {}"
+],
+[
+"Pârghie condil–fosă: rezidual {} mm ({} σ)",
+"Condyle–fossa lever: residual {} mm ({} σ)"
+],
+[
+"Pârghie condil–fosă: rezidual {} mm ({} σ) – CONFLICT cu markerii",
+"Condyle–fossa lever: residual {} mm ({} σ) – CONFLICT with the markers"
+],
+[
+"Față de planul fără fose: {}°, condilul oglindit {} mm; RMS markeri {} mm față de markerii singuri",
+"Against the plane without fossae: {}°, mirrored condyle {} mm; marker RMS {} mm against the markers alone"
+],
+[
+"Lățime între centrele condililor (după oglindire): {} mm",
+"Width between the condyle centres (after mirroring): {} mm"
+],
+[
+"Sensibilitate la planul inițial: condilul oglindit se mută {} mm",
+"Sensitivity to the initial plane: the mirrored condyle moves {} mm"
+],
+[
+"Sensibilitate la planul inițial: condilul oglindit se mută {} mm – markerii singuri nu fixează planul; folosește fosele",
+"Sensitivity to the initial plane: the mirrored condyle moves {} mm – the markers alone do not fix the plane; use the fossae"
+],
+[
+"Runda {} în curs: {} markeri plasați. Pozițiile anterioare sunt ascunse; planul se calculează după închiderea rundei.",
+"Round {} in progress: {} markers placed. The earlier positions are hidden; the plane is computed after the round is closed."
+],
+[
+"Repetabilitate: abatere standard comună {} mm pe axă ({} markeri plasați de ≥2 ori).",
+"Repeatability: pooled standard deviation {} mm per axis ({} markers placed ≥2 times)."
+],
+[
+"manual ×{} (±{} mm)",
+"manual ×{} (±{} mm)"
+],
+[
+"[{}] {} plasat la {} (runda {})",
+"[{}] {} placed at {} (round {})"
+],
+[
+"[{}] runda {}: pozițiile anterioare sunt ascunse; plasează din nou fiecare marker (clic-dreapta, modul Plasează marker).",
+"[{}] round {}: the earlier positions are hidden; place every marker again (right-click, Place marker mode)."
+],
+[
+"[{}] rundă închisă: {} markeri plasați din nou; poziția fiecăruia = media rundelor; abatere standard comună {} mm pe axă. Recalculează planul.",
+"[{}] round closed: {} markers placed again; each position = the mean of the rounds; pooled standard deviation {} mm per axis. Recompute the plane."
+],
+[
+"[{}] rundă închisă: {} markeri plasați din nou; poziția fiecăruia = media rundelor. Recalculează planul.",
+"[{}] round closed: {} markers placed again; each position = the mean of the rounds. Recompute the plane."
+],
+[
+"[{}] rundă anulată",
+"[{}] round cancelled"
+],
+[
+"[{}] rundă de plasare începută",
+"[{}] placement round started"
+],
+[
+"[{}] rundă de plasare închisă",
+"[{}] placement round closed"
+],
+[
+"[{}] rundă de plasare anulată",
+"[{}] placement round cancelled"
+],
+[
+"[{}] centrul capului condilian e calculat din suprafață (folosit doar ca pârghie cu fosele, nu intră în plan); mută-l dacă nu e pe centrul capului",
+"[{}] the condylar head centre is computed from the surface (used only as the lever with the fossae, it does not enter the plane); move it if it is not on the head centre"
+],
+[
+"Atenție: rundă de plasare deschisă ({}); pozițiile din runda curentă nu se salvează până nu închizi runda.",
+"Warning: a placement round is open ({}); the positions of the current round are not saved until you close it."
+],
 [
 "clasare: {} șabloane, {} procese",
 "ranking: {} templates, {} processes"
@@ -1880,6 +2048,26 @@
 [
 "ATENȚIE: {}% din osul adăugat e la peste {} mm de osul păstrat, dincolo de distanțele validate; incertitudinea de acolo e extrapolată",
 "WARNING: {}% of the added bone lies more than {} mm from the preserved bone, beyond the validated distances; the uncertainty there is extrapolated"
+],
+[
+"racordare la osul păstrat: {}% din sursă ancorată, deplasare mediană {} mm (p95 {} mm), stinsă în defect pe ~{} mm",
+"attached to the preserved bone: {}% of the source anchored, median shift {} mm (p95 {} mm), fading out into the defect over ~{} mm"
+],
+[
+"netezire locală a cusăturii: {} vârfuri ale osului adăugat (≤ 3 mm de osul păstrat)",
+"local seam smoothing: {} vertices of the added bone (≤ 3 mm from the preserved bone)"
+],
+[
+"racordare sursa {}/{}: {}% din vârfuri ancorate pe osul păstrat, deplasare mediană {} mm",
+"attaching source {}/{}: {}% of the vertices anchored on the preserved bone, median shift {} mm"
+],
+[
+"morph sursa {}/{}: {}% din vârfuri pe osul păstrat, deplasare mediană {} mm (p95 {} mm), {}% perechi respinse ca incoerente",
+"morph of source {}/{}: {}% of the vertices on the preserved bone, median shift {} mm (p95 {} mm), {}% of the pairs rejected as incoherent"
+],
+[
+"morph pe osul păstrat: {}% din sursă pe osul păstrat, deplasare mediană {} mm (max {} mm), {}% perechi respinse ca incoerente",
+"morph onto the preserved bone: {}% of the source on the preserved bone, median shift {} mm (max {} mm), {}% of the pairs rejected as incoherent"
 ]
 ]
 }

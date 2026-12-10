@@ -2,7 +2,7 @@
 
 Interfața e disponibilă în **română și engleză** (butonul 🌐 din bară; programul repornește în cealaltă limbă). Tot ce produce programul – interfață, jurnal, raport HTML/PDF, comentarii CSV – urmează această alegere.
 
-**Pornire:** dublu-clic pe `porneste_gui.bat` (Windows). Alternativ, din terminal:
+**Pornire:** dublu-clic pe `porneste_gui.bat` (Windows). La prima pornire pregătește singur mediul Python (`.venv`, aprox. 1 GB de pachete, 5–15 minute, o singură dată). Alternativ, din terminal:
 
 ```powershell
 .venv\Scripts\python -m craniorecon.gui
@@ -119,6 +119,18 @@ Fiecare piesă are **propriul plan de simetrie**. Mandibula nu se mai oglindeșt
 3. **Debifează** (coloana *Folosit*) markerii nesiguri, de exemplu pe zone erodate.
 4. **Calculează planul din markeri.** Coloana *Rezid. mm* arată distanța fiecărui marker față de plan; peste 2 mm apare cu roșu. Un reziduu mare înseamnă un marker plasat greșit sau o asimetrie reală.
    - Opțiunea *regularizare spre planul inițial* evită salturi când sunt puțini markeri.
+   - Sub plan apare **incertitudinea**: cât se mută imaginea în oglindă a unui punct îndepărtat (condilul la mandibulă, punctul cel mai lateral la craniu) dacă markerii se mișcă cu zgomotul obișnuit de plasare (p50 / p95). E doar eroarea întâmplătoare. O eroare sistematică (marker pe alt reper, plan inițial greșit) nu apare aici.
+   - La mandibulă apare și **sensibilitatea la planul inițial**: cât se mută condilul oglindit între planul cu regularizare și cel fără. Peste ~3 mm, markerii simfizei nu fixează singuri rotația planului: o fixează planul inițial, care e arbitrar. Folosește atunci fosele (mai jos).
+
+   **Fosele mandibulare (când mandibula e parțială).** Markerii simfizei acoperă ~15 mm, iar condilul e la ~100 mm în spate, deci rotația planului mandibulei rămâne nedeterminată. Constrângerea cu fosele o fixează:
+   1. Pe craniu, plasează **Fosa mandibulară – centru** (centrul concavității glenoide, între marginea medială și cea laterală). O parte ajunge; cu ambele, programul folosește media și arată asimetria. Pe un craniu complet folosește fosele reale. Pe un craniu completat de model, folosește fosele prezise.
+   2. Pe mandibulă, **Sugerează automat** calculează **Capul condilian – centru** pe partea păstrată. Verifică-l și mută-l dacă nu stă pe centrul capului. Markerii de tip *referință* nu intră direct în plan.
+   3. Bifează *constrânge cu fosele mandibulare ale craniului* și alege σ: ~1.8 mm pentru fose reale, ~2.5 mm pentru fose prezise de model. Apoi **Calculează planul**. Centrul condilului va sta la aceeași distanță de plan ca centrul fosei față de planul craniului, iar regularizarea nu mai trage planul.
+   4. Citește raportul, dar ține cont de un lucru: cu markeri doar pe simfiză, lățimea dintre condili iese **prin construcție** de două ori distanța fosei. Raportul nu are cum să verifice fosa. Simfiza nu fixează rotația, deci acceptă orice distanță aproape fără cost. Pe datele din *New folder*, o schimbare de 4 mm a distanței a mutat RMS-ul markerilor cu doar 0.08 mm. Un reziduu mic al pârghiei sau un RMS neschimbat **nu** dovedesc potrivirea. Singurele verificări reale sunt asimetria dintre cele două fose (când le plasezi pe amândouă) și o pereche bilaterală autentică pe mandibulă.
+
+   Asocierea centrul fosei – centrul capului condilian nu a fost validată pe cranii de referință, de aceea σ e larg. Lățimea dintre condili devine practic de două ori distanța fosei, deci calitatea acestui marker decide rezultatul.
+
+   **Plasare repetată (runde oarbe).** Pentru incertitudinea reală a plasării tale: **Începe o rundă**. Pozițiile anterioare se ascund și plasezi din nou fiecare marker de la zero. **Închide runda**: poziția fiecărui marker devine media rundelor, iar coloana *Sursă* arată `manual ×n (±SD)`. Abaterea comună a rundelor înlocuiește valoarea presupusă de 0.5 mm în incertitudinea planului. Cât timp runda e deschisă, planul nu se calculează și runda nu se salvează. 2–3 runde la câteva ore distanță sunt suficiente. Rundele reduc eroarea întâmplătoare; fosele reduc eroarea sistematică de rotație. Sunt complementare.
 5. **Arată imaginea în oglindă.** Verifică vizual că imaginea în oglindă cade peste osul original pe linia mediană: dinții, simfiza, nasul.
 6. **Zone de excludere.** Bifează modul *Zonă de excludere*, alege raza și dă clic-dreapta. În interiorul sferei nu se adaugă os oglindit. Folosește-le acolo unde oglinda ar **dubla** structuri existente: dinți maxilari decalați, segmentul mandibular care trece de linia mediană.
 7. **Parametri**
@@ -195,6 +207,22 @@ Se face după oglindire. Modelul statistic livrat (referința A0225, ~440 de cra
 7. **Completare integrală.** Bifa *model statistic: completează integral, și lângă mandibulă* e activă implicit.
    - Modelul are doar craniul, fără mandibulă proprie, deci craniul se completează independent de poziția mandibulei.
    - Debifat, se păstrează regula veche: os nou doar la 3–12 mm de mandibulă.
+   - **Racordează sursa la osul păstrat** (experimental, debifat implicit; model statistic și șabloane).
+     - Modelul potrivit nu stă niciodată exact pe osul tău: abaterea e de câteva zecimi de mm în medie și de câțiva mm local.
+     - De aceea osul adăugat poate începe cu o treaptă la marginea defectului, sau ca un al doilea perete lângă osul păstrat.
+     - Cu bifa activă, înainte de fuziune sursa e lipită pe osul păstrat acolo unde îl acoperă: doar pe normală, maximum 2 mm. Deplasările mai mari sunt tratate ca nepotriviri și ignorate.
+     - Corecția se stinge treptat în defect, pe ~12 mm, deci mijlocul unui defect mare păstrează forma modelului.
+     - Nu are reguli pentru un anumit os: funcționează pentru orice os sau porțiune lipsă.
+     - Hărțile de incertitudine au fost validate fără racordare.
+   - **Morph pe osul păstrat** (experimental, debifat implicit; include racordarea).
+     - Pentru abateri prea mari pentru racordare: de ex. un model a cărui față stă cu 5–7 mm mai în față decât un maxilar real mai plat, deși orbitele se potrivesc.
+     - Sursa e deformată pe osul păstrat acolo unde abaterea e coerentă: se potrivește (la ≤ 2 mm) cu vecinii pe o rază de 6 mm. O groapă izolată sau cealaltă tablă a osului sunt ignorate.
+     - Restul sursei (ex. zigomaticul) urmează lin și nu se mișcă mai mult decât osul de care e prins; corecția se stinge în defect pe ~30 mm.
+     - Cei doi pereți ai unui os subțire (arcada zigomatică, tablele calotei, pereții sinusurilor) sunt legați prin grosimea osului și se mișcă împreună, ca osul să nu se subțieze.
+     - Validare pe 6 cranii × 8 tipare de defect, cu adevăr cunoscut: la defectele feței (maxilar, zigomatice) acuratețea osului adăugat s-a îmbunătățit în 6 din 6 cranii (mediana 1.06 → 0.98 mm cu ambele zigomatice lipsă, 1.42 → 1.31 mm cu maxilarul lipsă); cusătura s-a îmbunătățit la toate tiparele, iar completitudinea a rămas practic aceeași în mediană (cel mult 1.5 puncte procentuale; la câte un craniu până la 4).
+     - La găuri mici izolate mediana se îmbunătățește puțin, dar abaterile cele mai mari cresc.
+     - Hărțile de incertitudine au fost validate fără morph.
+   - **Netezire locală a cusăturii** (debifat implicit): netezire Taubin (nu micșorează osul) a osului adăugat aflat la ≤ 3 mm de osul păstrat; osul păstrat nu se mișcă. Lustruiește trecerea, dar nu corectează o treaptă mare; pentru asta e racordarea.
 8. **Mandibula față de craniul completat** (grupul de sub rezultat). Bifează **hartă de conflicte pe mandibulă**. Craniul devine semitransparent, iar mandibula se colorează:
 
    | Culoare | Semnificație |

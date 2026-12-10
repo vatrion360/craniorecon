@@ -57,8 +57,15 @@ def _catalog():
     return _CAT
 
 
+def _value(v: str) -> str:
+    """A template value in the current language; surrounding spaces kept (e.g. " ATENȚIE: …" appended to a label)."""
+    core = v.strip()
+    t = _one(core) if core else None
+    return v if t is None else v[:len(v) - len(v.lstrip())] + t + v[len(v.rstrip()):]
+
+
 def _fill(en: str, vals: list) -> str:
-    vals = [_one(v) or v for v in vals]
+    vals = [_value(v) for v in vals]
     if re.search(r"\{\d+\}", en):
         return re.sub(r"\{(\d+)\}", lambda m: vals[int(m.group(1))] if int(m.group(1)) < len(vals) else "", en)
     it = iter(vals)

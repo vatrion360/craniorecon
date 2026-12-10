@@ -295,13 +295,19 @@ def medoid(srcs: list, ctx: SpecimenContext, n=20000) -> tuple[int, np.ndarray]:
 
 
 def fuse_sources(ctx: SpecimenContext, sources: list, spacing=0.5, vote=0.5, exclude=None, midline_bridge=6.0,
-                 roi_kw=None):
+                 roi_kw=None, attach=None, seam_smooth=0):
     """Transplant bone from source meshes (cranial frame) into the specimen's missing zones, with the
     mirroring rules (no layer over existing bone, radial filter, seam bridge) inside the allowed ROI.
+    attach: True / dict of seam.attach_to_observed arguments -> each source is first attached to the preserved
+    bone (no step at the defect edge); seam_smooth: Taubin iterations on the reconstructed side of the seam (0 = off).
     Returns (mesh coloured by provenance (green = transplanted), mask of new vertices, stats)."""
     from .frame import Plane
     from .mirror import mirror_complete
     from .voxel import to_mesh, unsigned_distance_to_mesh
+    seam_st = None
+    if attach:
+        from .seam import attach_sources
+        sources, seam_st = attach_sources(sources, ctx.cranium, attach)
     res = mirror_complete(ctx.cranium, Plane([1.0, 0.0, 0.0], 0.0), spacing=spacing, source_meshes=sources, vote=vote,
                           roi=make_roi(ctx, **(roi_kw or {})), t_core=2.0, grow=4.0, radial_tol=6.0, exclude=exclude,
                           min_core_mm3=30.0, midline_bridge=midline_bridge,
@@ -317,19 +323,30 @@ def fuse_sources(ctx: SpecimenContext, sources: list, spacing=0.5, vote=0.5, exc
     col[new] = [0.3, 0.75, 0.35]
     full.vertex_colors = o3d.utility.Vector3dVector(col)
     stats = dict(res.stats); stats.pop("components", None)
+    if seam_st is not None:
+        stats["racordare"] = seam_st
+    if seam_smooth:
+        from .seam import smooth_seam
+        stats["netezire_cusatura"] = dict(iteratii=int(seam_smooth), banda_mm=3.0,
+                                          varfuri_mutate=smooth_seam(full, new, ctx.cranium, iters=int(seam_smooth)))
     return full, new, stats
 
 
 def complete(ctx: SpecimenContext, regs: list, lib=LIB, spacing=0.5, vote=0.5, exclude=None, mode="medoid",
-             geom_index=None, midline_bridge=6.0, roi_kw=None, log=print):
+             geom_index=None, midline_bridge=6.0, roi_kw=None, attach=None, seam_smooth=0, log=print):
     """Completion from registered templates. mode='medoid': geometry from the most central template
     (thin bones stay intact), the others give the uncertainty; mode='vot': voxel majority vote.
+    attach / seam_smooth: as in fuse_sources; every template is attached (the uncertainty compares them all).
     Returns (mesh coloured by provenance, uncertainty per vertex (mm), stats); cranial frame."""
     from .voxel import unsigned_distance_to_mesh
     t0 = time.time()
     srcs = []
     for r in regs:
         srcs.append(deformed_template(r["id"], r, lib)); log(f"  șablon {r['id']} deformat")
+    seam_st = None
+    if attach:
+        from .seam import attach_sources
+        srcs, seam_st = attach_sources(srcs, ctx.cranium, attach, log=log)
     geom, chosen = srcs, [r["id"] for r in regs]
     if geom_index is not None:                                 # user-chosen template
         geom, chosen = [srcs[geom_index]], [regs[geom_index]["id"]]
@@ -338,7 +355,9 @@ def complete(ctx: SpecimenContext, regs: list, lib=LIB, spacing=0.5, vote=0.5, e
         geom, chosen = [srcs[k]], [regs[k]["id"]]
         log(f"  șablon central (medoid): {regs[k]['id']} (distanță medie față de celelalte {Dm[k].sum()/(len(srcs)-1):.1f} mm)")
     full, new, res_stats = fuse_sources(ctx, geom, spacing=spacing, vote=vote, exclude=exclude,
-                                        midline_bridge=midline_bridge, roi_kw=roi_kw)
+                                        midline_bridge=midline_bridge, roi_kw=roi_kw, seam_smooth=seam_smooth)
+    if seam_st is not None:
+        res_stats["racordare"] = seam_st
     V = np.asarray(full.vertices)
     # uncertainty: mean distance of the new surface to each template surface
     unc = np.zeros(len(V))

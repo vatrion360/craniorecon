@@ -14,12 +14,14 @@ from pathlib import Path
 
 import numpy as np
 import open3d as o3d
+from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
 from .articulate import Articulator
 from .frame import Plane, axes_matrix, best_offset, msp_frame
-from .landmarks import MarkerSet, fit_plane, suggest_cranium, suggest_mandible
-from .mandible import condyle_top, keypoints, mirror_x
+from .landmarks import (Lever, MarkerSet, fit_plane, mirrored_point_spread, plane_uncertainty, suggest_cranium,
+                        suggest_mandible)
+from .mandible import condyle_head_centre, condyle_top, keypoints, mirror_x
 from .meshio import load_mesh, save_mesh, transformed
 from .mirror import mirror_complete, mirror_mesh, provenance_colors
 from .voxel import to_mesh
@@ -83,6 +85,21 @@ FRAMES = {"aliniat": M_IN_TO_RAS, "ras": np.eye(3)}
 UNITS = {1.0: "mm", 10.0: "cm", 1000.0: "m"}
 UNIT_FACTOR = {v: k for k, v in UNITS.items()}
 PLAUSIBLE_MM = (25.0, 400.0)      # diagonal of anything from a small cranial fragment to a whole skull
+
+
+def relocate(path, root: Path = ROOT):
+    """A path stored in a saved session, or the same file under `root` if the project folder was moved:
+    the part from the last 'results' folder onward is re-rooted at root/results. None stays None."""
+    if not path or Path(path).exists():
+        return path
+    parts = Path(path).parts
+    low = [p.lower() for p in parts]
+    if "results" in low:
+        k = len(low) - 1 - low[::-1].index("results")
+        cand = Path(root).joinpath(*parts[k:])
+        if cand.exists():
+            return str(cand)
+    return path
 
 
 def mesh_diagonal(mesh_or_points) -> float:
@@ -200,7 +217,9 @@ class Session:
         if cranium_path is None:
             raise ValueError("lipsește craniul")
         same_specimen = Path(cranium_path).resolve() == DEFAULT_CRANIUM.resolve()
-        stage1_plane = stage1_plane or (DEFAULT_PLANE if same_specimen else None)
+        # the stage-1 plane is in the 'aliniat' RAS frame: valid only when this session uses that frame
+        aliniat = (frame == "aliniat") if isinstance(frame, str) else np.allclose(np.asarray(frame, float), h(M_IN_TO_RAS))
+        stage1_plane = stage1_plane or (DEFAULT_PLANE if same_specimen and aliniat else None)
         self.frame = frame if isinstance(frame, str) else "matrice"
         raw = load_mesh(cranium_path)
         self.T_in, self.align_info = input_transform(raw, frame, log, units)   # file coordinates -> RAS mm
@@ -216,6 +235,7 @@ class Session:
         self.T_mand = np.eye(4)         # current pose of the mandible (RAS)
         self._art = None                # cached Articulator (built in the cranial anatomic frame)
         self.cond_local = None          # condyle top of the preserved hemi-mandible (local pose)
+        self._cc_auto = None            # (condylar head centre, side) computed from the mandible mesh (local)
         self.segments = {}              # part -> segment.SegmentSet (labels on Part.disp faces)
 
     def _new_part(self, name, m, p0, path):
@@ -256,18 +276,20 @@ class Session:
         for a in ("_disp_pv", "_res_disp", "_res_src"):          # display caches of the GUI
             P.__dict__.pop(a, None)
         if part == "mandibula":
-            self.T_mand = np.eye(4); self.cond_local = None
+            self.T_mand = np.eye(4); self.cond_local = None; self._cc_auto = None
         self._art = None
         return {"triunghiuri": len(m.triangles), "culori": m.has_vertex_colors()}
 
     @staticmethod
     def sources_of(folder):
         """(cranium, mandible, frame) a saved session was made from: sesiune.json, or – for sessions saved
-        before it existed inside this project – the project's specimen."""
+        before it existed inside this project – the project's specimen. Paths that no longer exist (the
+        project folder was moved) are looked up again under this project's results/ folder."""
         f = Path(folder) / "sesiune.json"
         if f.exists():
             d = json.load(open(f, encoding="utf-8"))
-            return d.get("craniu"), d.get("mandibula"), d.get("T_intrare_4x4") or d.get("cadru", "aliniat")
+            return (relocate(d.get("craniu")), relocate(d.get("mandibula")),
+                    d.get("T_intrare_4x4") or d.get("cadru", "aliniat"))
         if Path(folder).resolve().is_relative_to(ROOT.resolve()) and DEFAULT_CRANIUM.exists():
             return str(DEFAULT_CRANIUM), str(DEFAULT_MANDIBLE) if DEFAULT_MANDIBLE.exists() else None, "aliniat"
         return None, None, "aliniat"
@@ -276,11 +298,99 @@ class Session:
     def suggest(self, part: str) -> list:
         p = self.parts[part]
         f = suggest_cranium if part == "craniu" else suggest_mandible
-        return f(p.mesh, p.plane, p.markers)
+        keys = f(p.mesh, p.plane, p.markers)
+        if part == "mandibula":                  # condylar head centre of the preserved side (pairs with the fossa)
+            c, side, _ = self.condyle_centre_local(auto_only=True)
+            m = p.markers.get(f"cc_{'dr' if side > 0 else 'st'}")
+            if m is not None and m.source != "manual" and not p.markers.in_round:
+                m.pos, m.source, m.active, m.samples = c.tolist(), "auto", True, []
+                keys.append(m.key)
+        return keys
 
-    def fit(self, part: str, use_prior=True) -> dict:
+    def condyle_centre_local(self, auto_only=False) -> tuple:
+        """Condylar head centre of the preserved side, mandible local coordinates: the 'cc' marker if placed and
+        active, else computed from the mesh (condyle_head_centre). Returns (point, side +1 right / -1 left, source)."""
+        p = self.parts["mandibula"]
+        if not auto_only:
+            for m in p.markers.placed():
+                if m.code == "cc":
+                    return np.asarray(m.pos, float), (1.0 if m.side == "dr" else -1.0), m.source or "manual"
+        if self._cc_auto is None:
+            P = np.asarray(p.mesh.sample_points_uniformly(120000).points)
+            kp = keypoints(P)
+            c = condyle_head_centre(P, kp)
+            # side relative to the plane's normal (+x = right): geometric, so it agrees with the plane fit's sign
+            sd = float(p.plane0.signed(c[None])[0])
+            self._cc_auto = (c, float(np.sign(sd)) if abs(sd) > 5 else (1.0 if kp.side == "dreapta" else -1.0))
+        return self._cc_auto[0], self._cc_auto[1], "auto"
+
+    def fossa_info(self) -> dict | None:
+        """Distance of the fossa-centre markers ('fg', cranium) from the cranial plane: the half-width the
+        mirrored mandible must have. One fossa is enough; with both, h is their mean and asym_mm their difference."""
+        pc = self.parts["craniu"]
+        hs = {m.side: abs(float(pc.plane.signed(np.asarray(m.pos, float)[None])[0]))
+              for m in pc.markers.placed() if m.code == "fg"}
+        if not hs:
+            return None
+        return dict(h_mm=float(np.mean(list(hs.values()))), h_st_mm=hs.get("st"), h_dr_mm=hs.get("dr"),
+                    asym_mm=(hs["dr"] - hs["st"]) if len(hs) == 2 else None, n=len(hs))
+
+    def _far_point(self, part):
+        """Point whose mirror image measures the plane's uncertainty: the condylar head centre (mandible), or the
+        bone point farthest from the plane (cranium)."""
         p = self.parts[part]
-        plane, rep = fit_plane(p.markers, prior=p.plane0 if use_prior else None)
+        if part == "mandibula":
+            return self.condyle_centre_local()[0], "condil (centrul capului)"
+        V = np.asarray(p.disp.vertices)
+        return V[np.argmax(np.abs(p.plane.signed(V)))], "punctul cel mai lateral"
+
+    def fit(self, part: str, use_prior=True, use_fossae=False, sigma_h=1.8, unc_n=200) -> dict:
+        """Plane from the markers. Mandible + use_fossae: the condylar head centre must lie at the fossae's
+        distance from the cranial plane (Lever, sigma_h mm); the prior then no longer pulls the plane.
+        The report adds the plane's random uncertainty (Monte Carlo; noise = the pooled SD of repeated blind
+        placements, else 0.5 mm assumed) and, for the mandible, how far the mirrored condyle moves between the
+        markers-only plane with and without the prior: a large value means the markers do not fix the plane
+        and the (arbitrary) initial plane did."""
+        p = self.parts[part]
+        if p.markers.in_round:
+            raise ValueError("Rundă de plasare deschisă: închide-o sau anuleaz-o întâi.")
+        prior = p.plane0 if use_prior else None
+        levers, extra = [], {}
+        if part == "mandibula" and use_fossae:
+            fi = self.fossa_info()
+            if fi is None:
+                raise ValueError("Plasează pe craniu centrul fosei mandibulare (fg), măcar pe o parte, "
+                                 "apoi recalculează planul craniului dacă e cazul.")
+            c, side, src = self.condyle_centre_local()
+            levers = [Lever(c, side, fi["h_mm"], float(sigma_h), "condil–fosă")]
+            extra["fose"] = dict(fi, sigma_h_mm=float(sigma_h), condil_sursa=src, latime_condili_mm=2 * fi["h_mm"])
+        plane, rep = fit_plane(p.markers, prior=prior, levers=levers)
+        rep["prior_used"] = bool(prior is not None and not levers)
+        far, far_label = self._far_point(part)
+        if part == "mandibula":
+            try:
+                with_prior, _ = fit_plane(p.markers, prior=p.plane0)
+                without, rep0 = fit_plane(p.markers, prior=None)
+                rep["sensibilitate_prior_mm"] = float(mirrored_point_spread([without], with_prior, far)[0])
+                if levers:
+                    # what the fossae changed (vs. the same fit without them) and what they cost the markers.
+                    # Not a check of h: with symphysis-only markers a wrong h is absorbed by turning the plane at
+                    # almost no RMS cost; only fg asymmetry or a real bilateral pair can contradict it
+                    base = with_prior if use_prior else without
+                    rep["fata_de_markeri"] = dict(
+                        unghi_deg=float(np.degrees(np.arccos(np.clip(abs(plane.n @ base.n), -1, 1)))),
+                        condil_mm=float(mirrored_point_spread([plane], base, far)[0]),
+                        rms_markeri_singuri_mm=float(rep0["rms_mm"]),
+                        rms_crestere_mm=float(rep["rms_mm"] - rep0["rms_mm"]))
+            except ValueError:
+                pass
+            rep["latime_condili_mm"] = float(2 * abs(plane.signed(np.asarray(far)[None])[0]))
+        sp = p.markers.spread()
+        sigma = sp["sigma_mm"] or 0.5
+        unc = plane_uncertainty(p.markers, plane, far, sigma, prior=prior, levers=levers, n=unc_n)
+        rep["incertitudine"] = dict(unc, punct=far_label, pooled_sd_mm=sp["pooled_sd_mm"],
+                                    sigma_sursa="plasări repetate" if sp["sigma_mm"] else "presupus (o singură plasare)")
+        rep.update(extra)
         p.plane, p.plane_report = plane, rep
         return rep
 
@@ -420,6 +530,8 @@ class Session:
             if pl.exists():
                 d = json.load(open(pl, encoding="utf-8"))
                 p.plane = Plane(d["plane_RAS"]["normal"], d["plane_RAS"]["d"])
+                if "plane_initial_RAS" in d:        # the prior of the saved fit (else recomputed from a random
+                    p.plane0 = Plane(d["plane_initial_RAS"]["normal"], d["plane_initial_RAS"]["d"])   # sample)
                 p.plane_report = d.get("report", {}); p.exclude = [tuple(e) for e in d.get("exclude", [])]
                 p.mirror_stats = d.get("mirror_stats", {}); done.append(f"plan {name}")
             res = folder / f"{name}_cadru_aliniat.ply"
