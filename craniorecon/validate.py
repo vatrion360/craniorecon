@@ -100,14 +100,15 @@ def cranial_only(T: o3d.geometry.TriangleMesh, cid: str, max_mm=3.0) -> o3d.geom
 def specimen_observed_vertices(ctx: SpecimenContext, tol=2.5):
     """Which vertices of the cranial reference topology the specimen preserves (original + mirrored
     bone within tol of the SSM fitted to the specimen). Cached."""
-    from .ssm import fit_partial, load_model, observed_points, ref_dir
+    from .ssm import fit_partial, load_model, observed_points, ref_dir, require_usable_model
+    require_usable_model()                           # also for a cached result: it comes from that model
     f = ref_dir() / "specimen_observat.npz"
     fp = specimen_fingerprint(ctx, tol)
     if f.exists():
         d = np.load(f)
         if str(d["fingerprint"]) == fp:              # only the specimen (and tolerance) it was computed for
             return d["obs"]
-    model = load_model()
+    model = load_model(kernel=False)         # the cut pattern stays the one of the PCA model (cached, results/07)
     P, N = observed_points(ctx.cranium)
     Xw, _, _ = fit_partial(model, P, N)
     obs = unsigned_distance_to_mesh(ctx.cranium, Xw) <= tol

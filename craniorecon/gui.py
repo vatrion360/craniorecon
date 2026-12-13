@@ -102,6 +102,7 @@ class Worker(QtCore.QThread):
         super().__init__(); self.fn = fn; self._tid = None
 
     def run(self):
+        from .ssm import UnusableModel
         sig = self.log
         self._tid = threading.get_ident()
 
@@ -116,6 +117,8 @@ class Worker(QtCore.QThread):
             self.done.emit(r)
         except Cancelled:
             self.cancelled.emit()
+        except UnusableModel as e:                       # the reason is enough; no traceback
+            self.failed.emit(str(e))
         except Exception:
             self.failed.emit(traceback.format_exc())
 
@@ -155,6 +158,9 @@ def primary(b: QtWidgets.QPushButton) -> QtWidgets.QPushButton:
     return b
 
 
+# model completion: the model is the mean of this many fits on different draws of points on the bone (ssm.fit_draws).
+# results/26: 5 draws halve the draw-to-draw spread of the completion, same accuracy; ~1.5–2 min more than one draw.
+SSM_DRAWS = 5
 PROV_COL = {"observat": "#0ca30c", "oglindit": "#2a78d6", "model": "#b8701a", "reconstruit": "#b8701a"}
 SOURCE_RO = {"observat": "observat", "oglindit": "din oglindire", "model": "din model", "reconstruit": "din reconstrucție"}
 
@@ -645,6 +651,25 @@ class ArticulationPanel(QtWidgets.QWidget):
             f"superior {r['condyle_superior_mm']:.1f} mm")
 
 
+def k30_text(ref=None) -> str:
+    """The K30 kernel-mode status of a reference, as plain text (log)."""
+    from .ssm import kernel_status
+    ks = kernel_status(ref)
+    return ("testate pe această referință" if ks == "propriu" else
+            "parametri comuni, netestate pe această referință" if ks == "comun" else "absente")
+
+
+def model_problem(ref) -> str | None:
+    """Why the model of a reference cannot be used (log / dialog text), or None if it can (ssm.model_problem)."""
+    from .ssm import model_problem as problem
+    return problem(ref)
+
+
+K30_TIP = ("Modurile de nucleu K30 sunt deformări netede mici (nucleu gaussian, 30 mm, 2 mm) adăugate modelului la încărcare, "
+           "pe media referinței active. Au fost testate pe A0225 (analizele 30–31). Pe celelalte referințe folosesc aceiași parametri, "
+           "dar netestați: verifică referința cu python -m craniorecon.benchmark, cu și fără --fara-nucleu.")
+
+
 class ReferenceDialog(QtWidgets.QDialog):
     """Choice of the reference skull of the statistical shape model. The model depends only on the reference
     (not on the specimen): built once per reference (~45 min, separate process) and reused. The reference must
@@ -683,9 +708,20 @@ class ReferenceDialog(QtWidgets.QDialog):
 
     @staticmethod
     def model_built(ref) -> bool:
-        from .ssm import ref_dir
-        f = ref_dir(ref) / "corespondente.jsonl"
-        return f.exists() and sum(1 for _ in open(f, encoding="utf-8")) >= 400
+        """A usable model: the library's correspondences are done and enough skulls pass their QC (ssm.model_state)."""
+        from .ssm import model_state
+        return model_state(ref)["utilizabil"]
+
+    @staticmethod
+    def model_cell(ref) -> str:
+        from .ssm import kernel_status, model_state
+        st = model_state(ref)
+        if not st["construit"]:
+            return ""
+        if not st["utilizabil"]:
+            return f"nefolosibil · {st['trec_qc']}/{st['corespondente']} cranii trec QC"
+        ks = kernel_status(ref)
+        return "construit" + (" · K30 testat" if ks == "propriu" else " · K30 netestat" if ks == "comun" else "")
 
     def load_cached(self):
         from .ssm import SSM_ROOT
@@ -709,11 +745,13 @@ class ReferenceDialog(QtWidgets.QDialog):
         self.table.setRowCount(len(rows)); self._shown = rows
         for i, r in enumerate(rows):
             vals = (r["id"], f"{r['potrivire_specimen_mm']:.2f}", f"{r['arcada_stanga_mm']:.1f}", f"{r['arcada_dreapta_mm']:.1f}",
-                    "; ".join(r["probleme"]) or "—", "construit" if self.model_built(r["id"]) else "")
+                    "; ".join(r["probleme"]) or "—", self.model_cell(r["id"]))
             for c, v in enumerate(vals):
                 it = QtWidgets.QTableWidgetItem(v); it.setFlags(it.flags() & ~QtCore.Qt.ItemIsEditable)
-                if c == 4 and r["probleme"]:
+                if (c == 4 and r["probleme"]) or (c == 5 and v.startswith("nefolosibil")):
                     it.setForeground(QtGui.QColor("#b02020"))
+                if c == 5 and v.startswith("nefolosibil"):
+                    it.setToolTip(model_problem(r["id"]))
                 self.table.setItem(i, c, it)
         self.table.resizeColumnsToContents()
         self.lbl.setText(f"{len(rows)} cranii afișate din {len(self.rows)} evaluate.")
@@ -743,10 +781,15 @@ class ReferenceDialog(QtWidgets.QDialog):
         cid = self.selected()
         if cid is None:
             return
-        if not self.model_built(cid):
+        from .ssm import model_state
+        st = model_state(cid)
+        if not st["construit"]:
             self.lbl.setText(f"Modelul pentru {cid} nu e construit: apasă „Construiește modelul”."); return
+        if not st["utilizabil"]:
+            self.lbl.setText(model_problem(cid)); return
         set_active_ref(cid); self.panel.update_ref_label()
-        self.app.log(f"referința modelului statistic: {cid}"); self.accept()
+        self.app.log(f"referința modelului statistic: {cid}")
+        self.app.log(f"moduri de nucleu K30: {k30_text(cid)}"); self.accept()
 
     def build(self):
         cid = self.selected()
@@ -804,7 +847,7 @@ class CompletionPanel(QtWidgets.QWidget):
                                 "șablonul central (medoid) dintre cele bifate", "șablonul selectat în tabel",
                                 "vot majoritar al celor bifate"])
         self.cmb_mode.setToolTip("Sursa geometriei.\n"
-                                 "Model statistic: forma cea mai probabilă dintre variațiile reale ale celor ~450 de cranii, "
+                                 "Model statistic: forma cea mai probabilă dintre variațiile reale ale celor ~450 de cranii, plus deformări netede mici, "
                                  "potrivită doar pe osul tău; nu cere clasarea; incertitudinea = eroarea așteptată din validare.\n"
                                  "Medoid/selectat: un singur șablon deformat liber (CPD); votul poate pierde oasele subțiri. "
                                  "Pentru șabloane, incertitudinea vine din toate șabloanele bifate.")
@@ -888,11 +931,17 @@ class CompletionPanel(QtWidgets.QWidget):
 
     # ---- statistical-model reference
     def update_ref_label(self):
-        from .ssm import active_ref
+        from .ssm import active_ref, kernel_status, model_state
         ref = active_ref()
-        ok = ReferenceDialog.model_built(ref)
-        self.lbl_ref.setText(f"Model statistic: referința <b>{ref}</b>" +
-                             ("" if ok else " – <span style='color:#b02020'>modelul nu e construit</span>"))
+        st = model_state(ref)
+        ks = kernel_status(ref)
+        k30 = ("testate pe această referință" if ks == "propriu" else
+               "<span style='color:#a06000'>parametri comuni, netestate pe această referință</span>" if ks == "comun" else "absente")
+        warn = ("" if st["utilizabil"] else
+                " – <span style='color:#b02020'>modelul nu e construit</span>" if not st["construit"] else
+                f" – <span style='color:#b02020'>modelul nu e utilizabil</span> · {st['trec_qc']}/{st['corespondente']} cranii trec QC")
+        self.lbl_ref.setText(f"Model statistic: referința <b>{ref}</b>{warn} · moduri de nucleu K30: {k30}")
+        self.lbl_ref.setToolTip(K30_TIP)
 
     def build_model(self, ref: str):
         """Build the model of a reference in a separate process (~45 min); the GUI stays usable."""
@@ -912,6 +961,8 @@ class CompletionPanel(QtWidgets.QWidget):
             from .ssm import set_active_ref
             if code == 0 and ReferenceDialog.model_built(ref):
                 set_active_ref(ref); self.app.log(f"modelul cu referința {ref} e gata și activ")
+            elif code == 0 and model_problem(ref):
+                self.app.log(model_problem(ref))
             else:
                 self.app.log(f"construcția modelului {ref} a eșuat (cod {code})")
             self.update_ref_label()
@@ -1043,8 +1094,11 @@ class CompletionPanel(QtWidgets.QWidget):
         """Statistical shape model completion: no ranking needed; the specimen context is taken from the
         current session (mirrored cranium + articulated mandible)."""
         from .complete import specimen_context
-        from .ssm import complete_ssm, load_model
+        from .ssm import active_ref, complete_ssm, load_model
         S = self.app.S
+        problem = model_problem(active_ref())
+        if problem:
+            self.app.log(problem); return
         if S.parts["craniu"].result is None:
             self.app.log("Atenție: craniul nu e oglindit; se folosește osul original (rulează oglindirea în pasul 1).")
         excl_world = list(self.excl)
@@ -1057,13 +1111,21 @@ class CompletionPanel(QtWidgets.QWidget):
             excl = [((F[:3, :3] @ np.asarray(c) + F[:3, 3]).tolist(), r) for c, r in excl_world]
             full, unc, st, _ = complete_ssm(ctx, load_model(), spacing=sp, exclude=excl, midline_bridge=br,
                                             roi_kw=None if not full_skull else dict(use_mandible=False, max_dist=250.0),
-                                            attach=attach, seam_smooth=smooth, log=lambda *a: None)
+                                            attach=attach, seam_smooth=smooth, n_draws=SSM_DRAWS, log=lambda *a: None)
             st["fara_excludere_mandibula"] = full_skull
             return ctx, (full, unc, st, self.hybrid_of(full, F))
 
         def done(r):
             self.ctx = r[0]; self._done(r[1])
-        self.app.run_async(job, done, "completare cu modelul statistic de formă (~2–3 min)…")
+            st = r[1][2]
+            if st.get("moduri_nucleu_sursa") == "comun":
+                self.app.log(f"Atenție: modurile de nucleu K30 ({st.get('moduri_nucleu')}) sunt netestate pe referința {st.get('referinta')} "
+                             "(parametri comuni); verifică cu python -m craniorecon.benchmark")
+            if st.get("trageri_puncte", 1) > 1:
+                n, s0 = st["trageri_puncte"], st.get("samanta_puncte")
+                self.app.log(f"modelul e media a {n} potriviri pe trageri diferite de puncte, fără sămânță" if s0 is None else
+                             f"modelul e media a {n} potriviri pe trageri diferite de puncte (semințele {s0}–{s0 + n - 1})")
+        self.app.run_async(job, done, f"completare cu modelul statistic de formă (media a {SSM_DRAWS} potriviri, ~4–5 min)…")
 
     def hybrid_of(self, full_c, F):
         """(worker) Hybrid completed cranium: the original scan exactly + the added bone; how far the closed (voxel)

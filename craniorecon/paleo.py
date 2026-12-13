@@ -69,11 +69,12 @@ def load_atlas():
 
 def bone_labels(ssm=None, force=False, log=print) -> np.ndarray:
     """Bone index (into BONES, -1 = unknown) for each vertex of the statistical model of the active reference."""
-    from .ssm import load_model, nonrigid_icp, ref_dir, to_mesh
+    from .ssm import load_model, nonrigid_icp, ref_dir, require_usable_model, to_mesh
+    require_usable_model()                                 # also for cached labels: they come from that model
     f = ref_dir() / "etichete_oase.npz"
     if f.exists() and not force:
         return np.load(f)["labels"]
-    ssm = ssm or load_model()
+    ssm = ssm or load_model(kernel=False)                  # only the mean is used
     M = ssm.mean.reshape(-1, 3); target = to_mesh(M, ssm.F)
     Va, Fa, la = load_atlas()
     # similarity: vault-top centroids + scale from the vault extent, then ICP with scaling (atlas -> model)
@@ -115,8 +116,9 @@ def report_dir(S) -> Path:
 
 def fitted_model(S, cran_c: o3d.geometry.TriangleMesh, log=print):
     """Statistical model fitted on the specimen (observed bone: mirrored result if available, else original)."""
-    from .ssm import fit_partial, load_model, observed_points
-    ssm = load_model()
+    from .ssm import fit_partial, load_model, observed_points, require_usable_model
+    require_usable_model()
+    ssm = load_model(kernel=False)      # the PCA model: the labels and the departure screening were checked with it
     base = S.parts["craniu"].result if S.parts["craniu"].result is not None else None
     obs = cran_c
     if base is not None:

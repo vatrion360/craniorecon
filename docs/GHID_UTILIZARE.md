@@ -177,12 +177,14 @@ Se face după oglindire. Modelul statistic livrat (referința A0225, ~440 de cra
   - **Construiește modelul** rulează o singură dată pe referință, ~45 min, într-un proces separat; interfața rămâne utilizabilă.
   - La final, referința devine activă; data viitoare modelul se încarcă imediat.
   - **Folosește referința selectată** comută pe un model deja construit.
+  - Un model e utilizabil doar dacă cel puțin 400 de cranii ale bibliotecii trec controlul corespondențelor. Altfel coloana *Model* arată „nefolosibil” cu numărul lor, iar referința nu poate fi aleasă. Dacă ajunge totuși activă, completarea, segmentarea automată a oaselor, analiza antropologică și alinierea automată se opresc cu motivul în jurnal: biblioteca nu se potrivește pe ea (ex. A0471, 1 din 464).
 - După completare, dacă modelul are os doar pe o parte (semn de defect al referinței), eticheta rezultatului arată un avertisment cu regiunea.
 
 **Recomandat: model statistic de formă.** Este opțiunea implicită din *geometrie*.
-- Nu cere clasarea: apasă direct **▶ Completează** (~2–3 min). Dacă ai încărcat clasamentul, se folosește specimenul salvat atunci; altfel, sesiunea curentă.
-- Forma completată e cea mai probabilă dintre variațiile reale ale celor ~440 de cranii, potrivită doar pe osul tău. Referința implicită e A0225.
-- Incertitudinea afișată e **eroarea așteptată din validare** pe regiune (p95): ~2–4 mm.
+- Nu cere clasarea: apasă direct **▶ Completează** (~4–5 min). Dacă ai încărcat clasamentul, se folosește specimenul salvat atunci; altfel, sesiunea curentă.
+- Modelul e media a 5 potriviri, fiecare pe altă tragere de puncte de pe os (semințele 0–4). O singură tragere ține și de noroc: pe un specimen de test, media a redus la jumătate variația de la o tragere la alta, fără să schimbe precizia. Aceeași sesiune dă același rezultat la fiecare rulare.
+- Forma completată e cea mai probabilă dintre variațiile reale ale celor ~440 de cranii, potrivită doar pe osul tău. Referința implicită e A0225. Modelul A0225 are în plus deformări netede mici (moduri de nucleu gaussian, pe ~30 mm), care îl lasă să urmeze osul tău acolo unde diferă de craniile moderne: la joncțiunea maxilar–zigomatic a unui specimen medieval, eroarea mediană a scăzut de la 0,98 la 0,69 mm. Dacă alegi altă referință, primește aceleași moduri K30, dar netestate pe ea: eticheta de lângă „Referința modelului…” arată „parametri comuni, netestate pe această referință”, iar după completare jurnalul te avertizează.
+- Incertitudinea afișată e **eroarea așteptată din validare** (p95), pe regiune și pe distanța față de osul păstrat: ~2,5–4 mm lângă os, până la ~10 mm pe față la 10–20 mm de el. De la ~25 mm în sus, valorile nu sunt de încredere, în niciun sens. Incertitudinea nu mai crește când potrivirea pe os e slabă.
 - De ~2 ori mai precis decât șabloanele deformate (vezi validarea din README).
 
 **Alternativ, din șabloane** (pașii de mai jos):

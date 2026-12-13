@@ -1,0 +1,13 @@
+{
+ "tip": "nucleu gaussian a^2 exp(-|x-y|^2/(2 l^2)) pe fiecare axă, pe media modelului (ssm.kernel_modes)",
+ "lungime_corelatie_mm": 30.0,
+ "amplitudine_mm": 2.0,
+ "puncte_sprijin": 3000,
+ "prag_urma": 0.99,
+ "functii_proprii": 96,
+ "moduri_nucleu": 288,
+ "moduri_pca": 193,
+ "md5_bloc_nucleu_float32": "2a9545b6cff3c6ff35dc0fe29d00626c",
+ "sursa": "results/30_moduri_nucleu_gp (testul de ascundere), results/31_adoptare_K30 (cranii moderne, tabelul de incertitudine)",
+ "instalat": "2026-12-13; tabelele erori_distanta.json / erori_regiuni.json sunt cele pentru acest model; cele de dinainte: erori_*.v1_2_fara_nucleu.json"
+}

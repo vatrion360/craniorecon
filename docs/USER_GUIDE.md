@@ -140,9 +140,17 @@ Each part has **its own symmetry plane**.
 
 ![completion](screenshots/03_completion.png)
 
-**Recommended: statistical shape model** (default): press **▶ Complete** (~2–3 min). The completed shape is the most
-probable one among the real variations of ~440 MUG500+ skulls, fitted only to your bone (original + mirrored). The
-displayed uncertainty is the **expected error from the validation** per region (p95, ~2–4 mm).
+**Recommended: statistical shape model** (default): press **▶ Complete** (~4–5 min). The completed shape is the most
+probable one among the real variations of ~440 MUG500+ skulls, fitted only to your bone (original + mirrored); the
+A0225 model also has small smooth deformations (Gaussian-kernel modes over ~30 mm) that let it follow your bone where
+it departs from modern skulls (at the maxilla–zygoma junction of a medieval specimen the median error fell from 0.98
+to 0.69 mm). Another reference gets the same K30 modes, not tested on it: the label next to "Model reference…" shows
+"shared parameters, not tested on this reference" and the log warns after the completion. The
+displayed uncertainty is the **expected error from the validation** (p95) per region and distance to the preserved
+bone: ~2.5–4 mm next to the bone, up to ~10 mm on the face 10–20 mm away; from about 25 mm on it is not reliable, in either direction; it no longer grows when the fit to the bone is poor. The model is the mean
+of 5 fits, each on a different draw of points on the bone (seeds 0–4): one draw is partly luck, and on a test specimen
+the mean halved the draw-to-draw variation without changing the accuracy. The same session gives the same result on
+every run.
 
 - **Complete integrally** (default): everything that is missing, however far from the existing bone (e.g. a whole
   vault), independently of the mandible pose – so conflicts with the mandible become visible.
@@ -170,7 +178,10 @@ displayed uncertainty is the **expected error from the validation** per region (
 - **Model reference…:** the model is built on one reference skull; *what the reference lacks, the model can never
   reconstruct*. The dialog lists the library skulls with quality indicators (arch continuity, attached mandible or
   spine, one-sided gaps). Building a model for another reference takes ~45 min in the background and needs the
-  MUG500+ library (see the README).
+  MUG500+ library (see the README). A model is usable only if at least 400 library skulls pass the correspondence
+  check; otherwise the *Model* column shows "unusable" with their count, and the reference cannot be chosen. If it is
+  active anyway, completion, automatic bone segmentation, the anthropological analysis and auto-alignment stop with
+  the reason in the log: the library does not fit it (e.g. A0471, 1 of 464).
 - **Alternatively, from templates** (needs the MUG500+ library): *Rank the library* (~8 min, per specimen), check the
   templates (click = green preview), choose the geometry (medoid / selected / vote) and complete.
 - **Mandible against the completed cranium:** the **conflict map** colours the mandible – red = enters the bone

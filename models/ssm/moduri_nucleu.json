@@ -1,0 +1,11 @@
+{
+ "tip": "nucleu gaussian a^2 exp(-|x-y|^2/(2 l^2)) pe fiecare axă, pe media modelului (ssm.kernel_modes)",
+ "lungime_corelatie_mm": 30.0,
+ "amplitudine_mm": 2.0,
+ "puncte_sprijin": 3000,
+ "prag_urma": 0.99,
+ "rol": "parametrii K30 comuni: îi folosește orice referință din models/ssm fără moduri_nucleu.json propriu (ssm.kernel_file); modurile se refac la încărcare pe media modelului acelei referințe",
+ "testat": "doar pe A0225, care are fișierul propriu (results/30, 31). Pe celelalte referințe modurile sunt netestate: GUI-ul le arată ca „parametri comuni, netestate pe această referință”",
+ "cum_se_testeaza_o_referinta": "python -m craniorecon.benchmark --set results/benchmark_jonctiune --ref <ID> --out <folder nou> și același lucru cu --fara-nucleu; dacă trece regula, o copie a acestui fișier în ref_<ID>/ o marchează ca testată",
+ "creat": "2026-12-13, aceiași parametri ca ref_A0225/moduri_nucleu.json"
+}

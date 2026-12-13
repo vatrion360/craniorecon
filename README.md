@@ -75,7 +75,7 @@ py -3.12 -m venv .venv
 
 1. Start the program, choose `examples/demo_cranium_MUG500_A0277.ply` as the cranium, keep *align automatically*,
    **▶ Open the specimen**.
-2. Step **4 Completion** → **▶ Complete** (~2–3 min): the missing vault and arches are predicted, with their
+2. Step **4 Completion** → **▶ Complete** (~4–5 min): the missing vault and arches are predicted, with their
    expected error.
 3. Step **5 Segments** → **▶ Automatic bone segmentation**; correct a suture with *Line on suture* + *Fill*.
 4. Step **6 Report** → **▶ Analyse the original bone**, review the candidates, place or suggest landmarks,
@@ -87,7 +87,8 @@ The full walkthrough is in the [user guide](docs/USER_GUIDE.md).
 
 Leave-one-out on 30 MUG500+ skulls, each cut with the missing-region pattern of a real fragmentary specimen
 (zygomatic arches, temporal squamae and glenoid fossae, orbital walls, cranial base), reconstructed by the shape model built without that skull,
-compared with the real skull:
+compared with the real skull (model without the kernel modes, cuts with internal walls; the kernel-mode figures on
+fits to the visible surface follow below):
 
 | | Deformed templates (CPD, 10 skulls) | Statistical shape model (30 skulls) |
 |---|---|---|
@@ -98,13 +99,51 @@ compared with the real skull:
 
 Per skull the p95 error ranges from 2.6 to 12.9 mm: most skulls are rebuilt well, a few (about 1 in 5) much less so.
 
+**Kernel modes (since 2026-12-13).** The A0225 model adds to its 193 PCA modes 288 smooth Gaussian-kernel deformation
+modes (correlation length 30 mm, amplitude 2 mm, the augmentation of the Gaussian Process Morphable Models framework),
+rebuilt from `moduri_nucleu.json` when the model is loaded (~3 s), and used for the completion only (segmentation
+labels, the report's screening and auto-alignment keep the PCA model they were checked with). On the same 30 cuts fitted on their surface visible
+from outside, the median error goes 1.01 → 0.99 mm and the p95 4.22 → 4.17 mm; at the hold-out test below, the junction
+band goes from 0.98 to 0.69 mm median and from 15.0 to 10.6% of points over 3 mm. Other references use the same
+parameters from the shared `models/ssm/moduri_nucleu.json`, the modes rebuilt on their own mean but not tested on them:
+the GUI shows next to the reference "tested on this reference" or "shared parameters, not tested". A reference is
+checked with `python -m craniorecon.benchmark --ref <ID>`, with and without `--fara-nucleu`; a copy of the file in
+`ref_<ID>/` marks it as tested.
+
 **Uncertainty shown on reconstructed bone** = the p95 error of this validation for the vertex's region and its
-distance to the preserved bone (on the face it grows from ~2.5 mm next to the bone to ~10 mm at 10–15 mm). Checked
-leave-one-out, it covers on average 95.7% of the real errors of a skull it has not seen (worst skull 83.4%); the
-region-only value used in v1.0 covered 94.7% (worst 78.7%). It gives the right magnitude per zone, but does not tell
-which individual points are wrong. Bone farther from the preserved bone than the validated distances (~28 mm, e.g. a
-whole missing vault) is flagged as extrapolated. Reconstructed regions are plausible hypotheses, not observations;
+distance to the preserved bone (on the face it grows from ~2.5 mm next to the bone to ~10 mm at 10–15 mm). The
+validation cuts are voxel cuts with internal walls that a surface scan of a dry skull does not have, so the table is
+calibrated on fits to their surface visible from outside only (mean of 5 point draws, as the program does), with the
+model as installed (kernel modes included). Checked leave-one-out, it covers on average 95.6% of the real errors of a
+skull it has not seen (worst skull 78.5%). It does not grow when the fit to the preserved bone is poor: leave-one-out
+chose no such scaling, though only weakly (95.1–95.6% for any scaling). On a real medieval specimen with part of its
+own bone hidden and predicted (maxilla–zygoma junction and a control band), it covered 94.8–99.9% of the errors, and
+91.8–99.7% within 3 mm of the preserved bone (plain model without attaching: 92.7–99.8% and 88.9–99.6%); that face
+departs from the modern skulls, so 95% is not always reached there. It gives the right
+magnitude per zone, but does not tell which individual points are wrong. Bone farther from the preserved bone than the
+validated distances (~28 mm, e.g. a whole missing vault) is flagged as extrapolated and gets the largest value of its
+region; from about 25 mm on, the values rest on few skulls and are not reliable in either direction (on the face the
+30–45 mm cell is 3.1 mm, set by which test skulls happen to have bone that far; with the previous model it was 26.6 mm,
+from one skull). Reconstructed regions are plausible hypotheses, not observations;
 the report keeps them apart from the original bone.
+
+**Hold-out benchmark (local command).** The specimen figures above come from a hold-out test: real bone at the
+maxilla–zygoma junction (and a control band) is hidden, predicted with the program's model completion, and compared
+with the hidden bone. It can be rerun after any change, on the same points and with the same rule:
+
+```
+python -m craniorecon.benchmark --set <set folder> --out <new folder> --procese 3 [--compara <earlier output folder>]
+```
+
+It reports the error per band and seed and the coverage of the displayed uncertainty; `--compara` applies the
+adoption rule against an earlier run (every seed better at the junction, control band not worse, stable across seeds).
+About 8 min with 3 processes, about 3 min with `--rapid` (junction band, one seed; a quick check, it cannot decide).
+Each model fit is the mean of 5 point draws as in the program, but test seed s uses draws s, s+3, s+6, … (seed 0:
+0, 3, 6, 9, 12, not the program's 0–4), so that the seeds share no draws. It scores the fitted model and the
+attached and morph-attached surfaces on the cut skull, not the voxel fusion. It is tied to one specimen: the set (the
+skull and its hidden bands) is private and not part of this repository, and there is no command yet that builds a set
+from another specimen; the set format is described in `craniorecon/benchmark.py`. The slow test in
+`tests/test_benchmark.py` runs it when `CRANIO_BENCHMARK_SET` points to a set.
 
 ## Outputs
 
@@ -133,6 +172,7 @@ craniorecon/            the program (Python package)
   mirror.py, articulate.py, mandible.py      symmetry, articulation
   ssm.py, complete.py, validate.py, tmj.py   shape model, completion, validation, TMJ check
   provenance.py, uncertainty.py              hybrid cranium, provenance, expected error
+  benchmark.py                               hold-out benchmark (local command)
   seam.py                                    attaching the completion source to the preserved bone
   segment.py, paleo.py, craniometry.py, report.py, osteoware.py   segmentation, analysis, report
   i18n.py, locale/en.json                    languages
@@ -157,7 +197,7 @@ see [NOTICE](NOTICE) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md):
 - **Osteoware** (Smithsonian Institution, NMNH) – not included; craniorecon reads its code tables from your
   installation and writes CSVs with its field names.
 - The shape-model method follows **scalismo** / Gaussian Process Morphable Models (Lüthi et al. 2018), re-implemented
-  in Python (no scalismo code included).
+  in Python (no scalismo code included), including its Gaussian-kernel augmentation of the PCA model.
 - Python libraries: numpy, scipy, open3d, pyvista, VTK, PySide6 (LGPL-3.0), matplotlib, scikit-image, libigl;
   optional pynrrd, pycpd, pymeshlab (GPL-3.0, only for building new models).
 

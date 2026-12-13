@@ -75,7 +75,7 @@ py -3.12 -m venv .venv
 
 1. Pornește programul, alege `examples/demo_cranium_MUG500_A0277.ply` drept craniu, păstrează *aliniază automat*,
    **▶ Deschide specimenul**.
-2. Pasul **4 Completare** → **▶ Completează** (~2–3 min): calota și arcadele lipsă sunt prezise, cu eroarea așteptată.
+2. Pasul **4 Completare** → **▶ Completează** (~4–5 min): calota și arcadele lipsă sunt prezise, cu eroarea așteptată.
 3. Pasul **5 Segmente** → **▶ Segmentare automată a oaselor**; corectează o sutură cu *Linie pe sutură* + *Umple*.
 4. Pasul **6 Raport** → **▶ Analizează osul original**, verifică candidații, pune sau sugerează landmark-uri,
    **📄 Exportă raportul**.
@@ -83,7 +83,7 @@ py -3.12 -m venv .venv
 ## Validare
 
 Leave-one-out pe 30 de cranii MUG500+, fiecare tăiat după tiparul de lipsă al unui specimen fragmentar real (arcade
-zigomatice, scuame temporale și fose glenoide, pereți orbitari, baza craniului), reconstruit de modelul construit fără acel craniu și comparat cu craniul real:
+zigomatice, scuame temporale și fose glenoide, pereți orbitari, baza craniului), reconstruit de modelul construit fără acel craniu și comparat cu craniul real (model fără modurile de nucleu, tăieturi cu pereți interiori; cifrele cu modurile de nucleu, pe potriviri pe suprafața vizibilă, sunt mai jos):
 
 | | Șabloane deformate (CPD, 10 cranii) | Model statistic de formă (30 de cranii) |
 |---|---|---|
@@ -95,13 +95,50 @@ zigomatice, scuame temporale și fose glenoide, pereți orbitari, baza craniului
 Pe fiecare craniu, eroarea p95 variază între 2,6 și 12,9 mm: majoritatea craniilor se refac bine, câteva (cam unul din
 cinci) mult mai slab.
 
+**Moduri de nucleu (din 2026-12-13).** Modelul A0225 adaugă la cele 193 de moduri PCA 288 de moduri de deformare netedă
+cu nucleu gaussian (lungime de corelație 30 mm, amplitudine 2 mm; augmentarea din cadrul Gaussian Process Morphable
+Models), refăcute din `moduri_nucleu.json` la încărcarea modelului (~3 s) și folosite doar la completare (etichetele
+segmentării, screeningul din raport și alinierea automată rămân pe modelul PCA cu care au fost verificate). Pe aceleași 30 de tăieturi, potrivite pe
+suprafața vizibilă din exterior, eroarea mediană trece de la 1,01 la 0,99 mm și p95 de la 4,22 la 4,17 mm; la testul de
+ascundere de mai jos, banda joncțiunii trece de la 0,98 la 0,69 mm mediană și de la 15,0 la 10,6% puncte peste 3 mm.
+Celelalte referințe folosesc aceiași parametri din fișierul comun `models/ssm/moduri_nucleu.json`, cu modurile refăcute
+pe media lor, dar netestate pe ele: GUI-ul arată lângă referință „testate pe această referință” sau „parametri comuni,
+netestate”. O referință se verifică cu `python -m craniorecon.benchmark --ref <ID>`, cu și fără `--fara-nucleu`; o copie
+a fișierului în `ref_<ID>/` o marchează ca testată.
+
 **Incertitudinea arătată pe osul reconstruit** = eroarea p95 din această validare pentru regiunea vertexului și
-distanța lui față de osul păstrat (pe față crește de la ~2,5 mm lângă os la ~10 mm la 10–15 mm). Verificată
-leave-one-out, acoperă în medie 95,7% din erorile reale ale unui craniu nevăzut (cel mai slab craniu 83,4%); valoarea
-doar pe regiune din v1.0 acoperea 94,7% (cel mai slab 78,7%). Dă mărimea corectă pe zone, dar nu arată care puncte
-anume sunt greșite. Osul mai departe de osul păstrat decât distanțele validate (~28 mm, de exemplu o calotă lipsă
-întreagă) e marcat ca extrapolat. Zonele reconstruite sunt ipoteze plauzibile, nu observații; raportul le ține
+distanța lui față de osul păstrat (pe față crește de la ~2,5 mm lângă os la ~10 mm la 10–15 mm). Tăieturile validării
+sunt tăieturi voxel, cu pereți interiori pe care scanarea unui craniu uscat nu îi are, așa că tabelul e calibrat pe
+potriviri făcute doar pe suprafața lor vizibilă din exterior (media a 5 trageri de puncte, ca în program), cu modelul
+așa cum e instalat (cu modurile de nucleu). Verificată leave-one-out, acoperă în medie 95,6% din erorile reale ale unui
+craniu nevăzut (cel mai slab craniu 78,5%). Nu mai crește când potrivirea pe osul păstrat e slabă: leave-one-out nu a
+ales o astfel de scalare, dar la limită (95,1–95,6% pentru orice scalare). Pe un specimen medieval real, cu o parte din
+propriul os ascunsă și prezisă (joncțiunea maxilar–zigomatic și o bandă de control), a acoperit 94,8–99,9% din erori
+și 91,8–99,7% la sub 3 mm de osul păstrat (modelul simplu, fără racordare: 92,7–99,8% și 88,9–99,6%); fața lui se abate
+de la craniile moderne, deci acolo nu se ajunge mereu la 95%. Dă mărimea corectă pe zone,
+dar nu arată care puncte anume sunt greșite. Osul mai departe de osul păstrat decât distanțele validate (~28 mm, de
+exemplu o calotă lipsă întreagă) e marcat ca extrapolat și primește valoarea cea mai mare a regiunii lui; de la ~25 mm
+în sus, valorile se sprijină pe puține cranii și nu sunt de încredere în niciun sens (pe față, celula de 30–45 mm e
+3,1 mm, după ce cranii de test au os atât de departe; cu modelul de dinainte era 26,6 mm, de la un singur craniu). Zonele reconstruite sunt ipoteze plauzibile, nu observații; raportul le ține
 separat de osul original.
+
+**Testul de ascundere (comandă locală).** Cifrele de mai sus pentru specimen vin dintr-un test de ascundere: os real
+de la joncțiunea maxilar–zigomatic (și o bandă de control) e ascuns, prezis cu completarea cu model a programului și
+comparat cu osul ascuns. Testul se poate rula din nou după orice schimbare, pe aceleași puncte și cu aceeași regulă:
+
+```
+python -m craniorecon.benchmark --set <folderul setului> --out <folder nou> --procese 3 [--compara <folderul unei rulări anterioare>]
+```
+
+Dă eroarea pe bandă și sămânță și acoperirea incertitudinii afișate; `--compara` aplică regula de adoptare față de o
+rulare anterioară (fiecare sămânță mai bună la joncțiune, banda de control nu mai rea, stabilitate între semințe).
+Durează ~8 min cu 3 procese, ~3 min cu `--rapid` (banda joncțiunii, o sămânță; o verificare rapidă, nu poate decide).
+Fiecare potrivire e media a 5 trageri de puncte, ca în program, dar sămânța de test s folosește tragerile s, s+3, s+6, …
+(sămânța 0: 0, 3, 6, 9, 12, nu 0–4 ca în program), ca semințele să nu-și împartă tragerile. Evaluează modelul potrivit și
+suprafețele racordate (cu și fără morph) pe craniul tăiat, nu fuziunea voxel. E legat de un singur specimen: setul
+(craniul și benzile lui ascunse) e privat și nu face parte din acest depozit, iar o comandă care să facă un set din alt
+specimen nu există încă; formatul setului e descris în `craniorecon/benchmark.py`. Testul lent din
+`tests/test_benchmark.py` îl rulează când `CRANIO_BENCHMARK_SET` arată spre un set.
 
 ## Limite
 
@@ -123,6 +160,6 @@ craniorecon e open source, sub **[licența Apache 2.0](LICENSE)**. Datele inclus
 - **Osteoware** (Smithsonian Institution, NMNH) – nu e inclus; craniorecon citește tabelele de coduri din instalarea
   ta și scrie CSV-uri cu numele lui de câmp.
 - Metoda modelului statistic urmează **scalismo** / Gaussian Process Morphable Models (Lüthi et al. 2018),
-  reimplementată în Python (fără cod scalismo).
+  reimplementată în Python (fără cod scalismo), inclusiv augmentarea modelului PCA cu nucleu gaussian.
 - Biblioteci Python: numpy, scipy, open3d, pyvista, VTK, PySide6 (LGPL-3.0), matplotlib, scikit-image, libigl;
   opțional pynrrd, pycpd, pymeshlab (GPL-3.0, doar pentru construirea de modele noi).

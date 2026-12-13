@@ -131,8 +131,9 @@ def auto_align(mesh_mm: o3d.geometry.TriangleMesh, log=print, n_pts=6000):
     icosahedral rotation groups); score = 70th percentile of the specimen-to-model distance, so a partial
     specimen is not penalised for what it lacks. Returns (4x4, info)."""
     from scipy.spatial.transform import Rotation as Rot
-    from .ssm import load_model, to_mesh
-    ssm = load_model()
+    from .ssm import load_model, require_usable_model, to_mesh
+    require_usable_model()
+    ssm = load_model(kernel=False)                       # only the mean is used
     tgt_mesh = to_mesh(ssm.mean.reshape(-1, 3), ssm.F)
     tgt = tgt_mesh.sample_points_uniformly(30000)
     scene = o3d.t.geometry.RaycastingScene(); scene.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(tgt_mesh))

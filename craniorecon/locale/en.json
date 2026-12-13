@@ -145,7 +145,7 @@
 "Bifează primele K": "Check the first K",
 "fracțiunea minimă de șabloane care trebuie să aibă os într-un voxel": "minimum fraction of templates that must have bone in a voxel",
 "Sursa geometriei.": "Source of the geometry.",
-"Model statistic: forma cea mai probabilă dintre variațiile reale ale celor ~450 de cranii, potrivită doar pe osul tău; nu cere clasarea; incertitudinea = eroarea așteptată din validare.": "Statistical model: the most probable shape among the real variations of the ~450 skulls, fitted only to your bone; needs no ranking; uncertainty = expected error from the validation.",
+"Model statistic: forma cea mai probabilă dintre variațiile reale ale celor ~450 de cranii, plus deformări netede mici, potrivită doar pe osul tău; nu cere clasarea; incertitudinea = eroarea așteptată din validare.": "Statistical model: the most probable shape among the real variations of the ~450 skulls, plus small smooth deformations, fitted only to your bone; needs no ranking; uncertainty = expected error from the validation.",
 "Medoid/selectat: un singur șablon deformat liber (CPD); votul poate pierde oasele subțiri. Pentru șabloane, incertitudinea vine din toate șabloanele bifate.": "Medoid/selected: a single freely deformed template (CPD); the vote can lose thin bones. For templates, the uncertainty comes from all checked templates.",
 "punte pe linia mediană a calotei: închide fante până la 2× valoarea": "bridge on the vault midline: closes gaps up to 2× the value",
 "Șterge zonele": "Delete the zones",
@@ -173,7 +173,6 @@
 "clasare bibliotecă (~5–10 min)…": "ranking the library (~5–10 min)…",
 "zonă de excludere (completare)": "exclusion zone (completion)",
 "zone de excludere șterse (completare)": "exclusion zones deleted (completion)",
-"completare cu modelul statistic de formă (~2–3 min)…": "completion with the statistical shape model (~2–3 min)…",
 "ajustare mandibulă (completare)": "mandible adjustment (completion)",
 "hartă de conflicte mandibulă – craniu completat…": "conflict map mandible – completed cranium…",
 "Notă": "Note",
@@ -1038,7 +1037,16 @@
 "GATA": "DONE",
 "oglindit": "mirrored",
 "model": "model",
-"eroare așteptată din validare (p95 pe regiune și distanța față de osul păstrat, scalată cu potrivirea pe osul existent)": "expected error from the validation (p95 per region and distance to the preserved bone, scaled by the fit on the existing bone)"
+"eroare așteptată din validare (p95 pe regiune și distanța față de osul păstrat, scalată cu potrivirea pe osul existent)": "expected error from the validation (p95 per region and distance to the preserved bone, scaled by the fit on the existing bone)",
+"testate pe această referință": "tested on this reference",
+"parametri comuni, netestate pe această referință": "shared parameters, not tested on this reference",
+"absente": "absent",
+"moduri de nucleu K30:": "K30 kernel modes:",
+"K30 testat": "K30 tested",
+"K30 netestat": "K30 not tested",
+"Modurile de nucleu K30 sunt deformări netede mici (nucleu gaussian, 30 mm, 2 mm) adăugate modelului la încărcare, pe media referinței active. Au fost testate pe A0225 (analizele 30–31). Pe celelalte referințe folosesc aceiași parametri, dar netestați: verifică referința cu python -m craniorecon.benchmark, cu și fără --fara-nucleu.": "The K30 kernel modes are small smooth deformations (Gaussian kernel, 30 mm, 2 mm) added to the model when it is loaded, on the mean of the active reference. They were tested on A0225 (analyses 30–31). Other references use the same parameters, untested: check the reference with python -m craniorecon.benchmark, with and without --fara-nucleu.",
+"nefolosibil": "unusable",
+"modelul nu e utilizabil": "the model is not usable"
 },
 "templates": [
 [
@@ -1878,6 +1886,22 @@
 "[{}] median accuracy {} mm (p95 {}); {}% of the truth within ≤2 mm; bizygomatic {} -> {} mm; Spearman {} ({} s)"
 ],
 [
+"completare cu modelul statistic de formă (media a {} potriviri, ~4–5 min)…",
+"completion with the statistical shape model (mean of {} fits, ~4–5 min)…"
+],
+[
+"modelul e media a {} potriviri pe trageri diferite de puncte (semințele {}–{})",
+"the model is the mean of {} fits on different draws of points (seeds {}–{})"
+],
+[
+"modelul e media a {} potriviri pe trageri diferite de puncte, fără sămânță",
+"the model is the mean of {} fits on different draws of points, unseeded"
+],
+[
+"potrivirea {}/{} (sămânța punctelor {})",
+"fit {}/{} (point seed {})"
+],
+[
 "tau {}: {} puncte potrivite, rezid. median {} mm, s {}",
 "tau {}: {} points fitted, median resid. {} mm, s {}"
 ],
@@ -2068,6 +2092,26 @@
 [
 "morph pe osul păstrat: {}% din sursă pe osul păstrat, deplasare mediană {} mm (max {} mm), {}% perechi respinse ca incoerente",
 "morph onto the preserved bone: {}% of the source on the preserved bone, median shift {} mm (max {} mm), {}% of the pairs rejected as incoherent"
+],
+[
+"moduri de nucleu K30: {}",
+"K30 kernel modes: {}"
+],
+[
+"Atenție: modurile de nucleu K30 ({}) sunt netestate pe referința {} (parametri comuni); verifică cu python -m craniorecon.benchmark",
+"Warning: the K30 kernel modes ({}) are not tested on reference {} (shared parameters); check with python -m craniorecon.benchmark"
+],
+[
+"{}/{} cranii trec QC",
+"{}/{} skulls pass QC"
+],
+[
+"Modelul pentru {} nu e construit: construiește-l din „Referința modelului…”.",
+"The model for {} is not built: build it in “Model reference…”."
+],
+[
+"Modelul pentru {} nu e utilizabil: doar {} din {} cranii ale bibliotecii trec controlul corespondențelor (trebuie cel puțin {}); referința nu se potrivește bibliotecii, alege altă referință.",
+"The model for {} is not usable: only {} of {} library skulls pass the correspondence check (at least {} are needed); the reference does not fit the library, choose another reference."
 ]
 ]
 }
