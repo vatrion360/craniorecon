@@ -4,4 +4,4 @@ Steps: open (units, automatic alignment) -> symmetry plane + mirroring (cranium,
 completion with a statistical shape model -> segmentation -> anthropological report (inventory, pathology,
 taphonomy, craniometry; Osteoware-compatible CSV).
 """
-__version__ = "1.2.0"
+__version__ = "1.2.1"
