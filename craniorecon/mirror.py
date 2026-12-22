@@ -52,16 +52,21 @@ def mirror_complete(mesh: o3d.geometry.TriangleMesh, plane: Plane, spacing: floa
                     seam_band: float = 2.0, seam_close: float = 1.2, max_contact_ratio: float = 0.22,
                     radial_tol: float = 7.0, centre=None, exclude=None, midline_bridge: float = 0.0,
                     midline_band: float = 8.0, source_meshes=None, vote: float = 0.5, roi=None,
-                    grid_margin: float = 12.0, bridge_vault_z: float | None = None, verbose: bool = True) -> MirrorResult:
+                    grid_margin: float = 3.0, bridge_vault_z: float | None = None, verbose: bool = True) -> MirrorResult:
     """Fill missing bone of `mesh` from a source: its mirror image about `plane` (default), or the
-    majority vote of `source_meshes` (registered templates) restricted to `roi(grid) -> bool mask`."""
+    majority vote of `source_meshes` (registered templates) restricted to `roi(grid) -> bool mask`.
+    grid_margin: free space around the bone and the sources (mm), more when the midline bridge needs it."""
     log = print if verbose else (lambda *a, **k: None)
     closed = close_holes(mesh)
     src_prob = None
+    # The bridge is a closing: where the grid ends before it does, it fills everything up to the limit of the grid (a flat
+    # block over the bone of the crown). The margin grows by whole voxels, so the voxels of the bone stay in place.
+    extra = np.ceil((midline_bridge + 2 * spacing - grid_margin) / spacing - 1e-6)
+    margin = grid_margin + spacing * max(0, int(extra))
     if source_meshes is None:                       # symmetry: the source is the mirror image
         mir = mirror_mesh(closed, plane)
         pts = np.vstack([np.asarray(closed.vertices), np.asarray(mir.vertices)])
-        grid = Grid.around(pts, spacing, margin=3.0)
+        grid = Grid.around(pts, spacing, margin=margin)
         log(f"  grilă {grid.shape} @ {spacing} mm ({np.prod(grid.shape)/1e6:.0f} M voxeli)")
         O = occupancy(closed, grid, verbose=verbose)
         M = occupancy(mir, grid, verbose=verbose)
@@ -69,7 +74,7 @@ def mirror_complete(mesh: o3d.geometry.TriangleMesh, plane: Plane, spacing: floa
         # the grid must hold the sources too: a specimen without its vault would otherwise get the
         # transplanted vault cut flat at the specimen's own extent
         pts = np.vstack([np.asarray(closed.vertices)] + [np.asarray(sm.vertices) for sm in source_meshes])
-        grid = Grid.around(pts, spacing, margin=3.0)
+        grid = Grid.around(pts, spacing, margin=margin)
         log(f"  grilă {grid.shape} @ {spacing} mm ({np.prod(grid.shape)/1e6:.0f} M voxeli), {len(source_meshes)} surse")
         O = occupancy(closed, grid, verbose=verbose)
         acc = np.zeros(grid.shape, np.float32)
